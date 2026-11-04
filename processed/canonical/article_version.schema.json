@@ -18,6 +18,9 @@
   ],
   "properties": {
     "article_number": {"type": "string", "minLength": 1},
+    "provision_id": {"type": "string", "minLength": 1},
+    "provision_type": {"type": "string", "minLength": 1},
+    "parent_provision_id": {"type": ["string", "null"]},
     "version_id": {"type": "string", "minLength": 1},
     "text": {"type": ["string", "null"]},
     "effective_from": {"type": "string", "format": "date"},

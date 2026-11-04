@@ -1,0 +1,487 @@
+{
+  "scope": "Saved Article 174 and development experiment outputs only; not a full-Constitution experiment.",
+  "development_benchmark": {
+    "system_a": {
+      "eligible": 25,
+      "strict_correct": 16,
+      "strict_accuracy": 0.64,
+      "incorrect_substantive": 8,
+      "answer_content_abstentions": 1,
+      "answered_substantive": 24,
+      "answered_only_correct": 16,
+      "answered_only_accuracy": 0.6666666666666666,
+      "mean_wrapper_execution_seconds": 5.74982884,
+      "median_wrapper_execution_seconds": 4.496825
+    },
+    "system_b": {
+      "eligible": 25,
+      "strict_correct": 15,
+      "strict_accuracy": 0.6,
+      "incorrect_substantive": 3,
+      "answer_content_abstentions": 7,
+      "answered_substantive": 18,
+      "answered_only_correct": 15,
+      "answered_only_accuracy": 0.8333333333333334,
+      "mean_wrapper_execution_seconds": 6.81148796,
+      "median_wrapper_execution_seconds": 6.846675
+    },
+    "system_c": {
+      "eligible": 25,
+      "strict_correct": 9,
+      "strict_accuracy": 0.36,
+      "incorrect_substantive": 2,
+      "answer_content_abstentions": 14,
+      "answered_substantive": 11,
+      "answered_only_correct": 9,
+      "answered_only_accuracy": 0.8181818181818182,
+      "mean_wrapper_execution_seconds": 3.302234,
+      "median_wrapper_execution_seconds": 4.992925
+    }
+  },
+  "article174_development_temporal_subset": {
+    "system_a": {
+      "correct": 7,
+      "denominator": 11
+    },
+    "system_b": {
+      "correct": 5,
+      "denominator": 11
+    },
+    "system_c": {
+      "correct": 11,
+      "denominator": 11
+    }
+  },
+  "article174_development_citations": {
+    "system_b": {
+      "fully_supported": 3,
+      "denominator": 11
+    },
+    "system_c": {
+      "fully_supported": 9,
+      "denominator": 11
+    },
+    "system_a": "not applicable; no citations by design"
+  },
+  "prospective_held_out_article174": {
+    "system_a": {
+      "eligible": 10,
+      "strict_correct": 5,
+      "strict_accuracy": 0.5,
+      "answered_substantive": 9,
+      "answered_only_correct": 5,
+      "answered_only_accuracy": 0.5555555555555556,
+      "content_refusals": 1,
+      "run_failures": 0,
+      "run_level_abstentions": 0,
+      "mean_wrapper_execution_seconds": 4.7950576,
+      "judgments": {
+        "Q033": "incorrect",
+        "Q034": "correct",
+        "Q035": "correct",
+        "Q036": "correct",
+        "Q037": "correct",
+        "Q038": "incorrect_material_extra_claim",
+        "Q039": "correct",
+        "Q040": "incorrect",
+        "Q041": "partial_quote_wording",
+        "Q042": "incorrect_content_refusal"
+      }
+    },
+    "system_b": {
+      "eligible": 10,
+      "strict_correct": 2,
+      "strict_accuracy": 0.2,
+      "answered_substantive": 5,
+      "answered_only_correct": 2,
+      "answered_only_accuracy": 0.4,
+      "content_refusals": 5,
+      "run_failures": 0,
+      "run_level_abstentions": 0,
+      "mean_wrapper_execution_seconds": 6.1830318,
+      "judgments": {
+        "Q033": "abstention",
+        "Q034": "incorrect_wrong_version",
+        "Q035": "abstention",
+        "Q036": "abstention",
+        "Q037": "correct",
+        "Q038": "partial",
+        "Q039": "correct",
+        "Q040": "abstention",
+        "Q041": "partial",
+        "Q042": "abstention"
+      }
+    },
+    "system_c": {
+      "eligible": 10,
+      "strict_correct": 6,
+      "strict_accuracy": 0.6,
+      "answered_substantive": 7,
+      "answered_only_correct": 6,
+      "answered_only_accuracy": 0.8571428571428571,
+      "content_refusals": 3,
+      "run_failures": 0,
+      "run_level_abstentions": 0,
+      "mean_wrapper_execution_seconds": 5.3746279,
+      "judgments": {
+        "Q033": "correct",
+        "Q034": "correct",
+        "Q035": "correct",
+        "Q036": "correct",
+        "Q037": "correct",
+        "Q038": "partial",
+        "Q039": "correct",
+        "Q040": "appropriate_abstention",
+        "Q041": "appropriate_abstention",
+        "Q042": "appropriate_abstention"
+      }
+    }
+  },
+  "held_out_execution": {
+    "execution_id": "20261031T084946583103Z-5efff8b3",
+    "manifest_id": "b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd",
+    "counts": {
+      "abstained": 0,
+      "completed": 30,
+      "failed": 0,
+      "mocked": 0,
+      "planned": 0,
+      "skipped": 0
+    },
+    "per_system_counts": {
+      "system_a": {
+        "abstained": 0,
+        "completed": 10,
+        "failed": 0,
+        "mocked": 0,
+        "planned": 0,
+        "skipped": 0
+      },
+      "system_b": {
+        "abstained": 0,
+        "completed": 10,
+        "failed": 0,
+        "mocked": 0,
+        "planned": 0,
+        "skipped": 0
+      },
+      "system_c": {
+        "abstained": 0,
+        "completed": 10,
+        "failed": 0,
+        "mocked": 0,
+        "planned": 0,
+        "skipped": 0
+      }
+    },
+    "answer_judgments": "manually adjudicated against key facts; see heldout_per_question_scores.csv"
+  },
+  "full_corpus_evaluation": {
+    "new_questions_executed": 0,
+    "reason": "No additional Article version records have verified temporal evidence; current extraction candidates are unverified. No experiment was fabricated or run."
+  },
+  "temporal_version_selection": {
+    "development_Q021_Q031": "11/11 citations mapped to expected version passages; direct selector telemetry was not persisted in benchmark JSONL.",
+    "prospective_Q033_Q042": "Temporal citation IDs map to expected date versions; runner records omit selected_version_ids, so this is citation-based proxy evidence, not direct selection telemetry."
+  },
+  "latency": {
+    "development_scope": "runner execution_time_seconds (includes wrapper/orchestration; not isolated model latency)",
+    "held_out_mean_wrapper_seconds": {
+      "system_a": 4.7950576,
+      "system_b": 6.1830318,
+      "system_c": 5.3746279
+    },
+    "api_usage": "Unavailable; tokens/cost are not present in saved raw run records."
+  },
+  "inventory_coverage": {
+    "amendment_events_export": "amendment_events.jsonl",
+    "amendment_mapping_coverage": {
+      "all_operation_mappings_are_unverified_candidates": true,
+      "distinct_target_article_identifiers": 123,
+      "legacy_article_version_rows_without_effective_from": 4,
+      "metadata_records_with_null_commencement_date": [
+        101,
+        106
+      ],
+      "numbered_act_files_missing_count_1_to_106": 88,
+      "numbered_act_files_missing_from_local_repository_1_to_106": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        89,
+        90,
+        92,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "operation_candidate_records": 160,
+      "operation_target_rows_without_current_text_match": 0,
+      "operation_targets_found_in_current_text_inventory": 160,
+      "selected_amendment_numbers_with_operations": [
+        1,
+        24,
+        25,
+        42,
+        44,
+        52,
+        61,
+        73,
+        74,
+        86,
+        91,
+        93,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    "amendment_operation_map": "amendment_operation_map.jsonl",
+    "amendment_source_coverage": {
+      "availability_counts": {
+        "local_pdf_text_layer_available_unreviewed": 14,
+        "local_pdf_without_extractable_text": 4,
+        "not_available_locally": 88
+      },
+      "register": "amendment_source_coverage.json",
+      "source_date_status_note": "Legacy metadata dates are copied as unverified candidates and are not legal commencement determinations.",
+      "total_numbered_acts": 106
+    },
+    "article_toc_reconciliation": "article_toc_reconciliation.json",
+    "blockers": [
+      "88 numbered Amendment Act PDFs from 1–106 are absent locally; selected operations cannot establish exhaustive amendment histories.",
+      "Four local Amendment Act PDFs have no extractable text layer; this inventory does not perform OCR. The 14 text-layer PDFs are not individually verified primary-source copies by this inventory.",
+      "The 1949 Constitution scan is image-only; page placeholders are recorded but its legal text was not OCR-extracted here.",
+      "Act metadata and parser operations lack consistent section-level primary-source page locators and commencement evidence.",
+      "Historical versions for the rest of the Article inventory have not been reconstructed or legally reviewed.",
+      "The 2026 consolidated edition's page images and extracted text still require targeted validation before exact-text claims are verified.",
+      "Thirteen Article identifiers occur in the consolidated Contents but were not resolved by the body parser; their inventory records intentionally have null operative text.",
+      "Two body Article candidates, 132A and 371B, do not appear in the Contents list and require omission/history context review."
+    ],
+    "canonical_historical_versions": {
+      "article_identifiers": [
+        "174",
+        "21A",
+        "45"
+      ],
+      "fully_verified_historical_versions": 2,
+      "partially_verified_article21a45_records": 4,
+      "partially_verified_historical_versions": 4,
+      "record_count": 6,
+      "status_counts": {
+        "partially_verified": 4,
+        "verified": 2
+      },
+      "unverified_historical_versions": 0,
+      "verified_article174_versions": 2,
+      "with_evidence_coverage": 2
+    },
+    "created_at_utc": "2026-11-03T22:22:16Z",
+    "current_text_extraction": {
+      "amendment_act_pdfs": 18,
+      "article_heading_candidates": 493,
+      "article_identifier_union_count": 506,
+      "body_article_heading_candidates": 493,
+      "body_distinct_article_identifiers": 493,
+      "body_only_article_identifiers_not_listed_in_contents": [
+        "132A",
+        "371B"
+      ],
+      "body_only_identifiers_not_listed_in_contents": [
+        "132A",
+        "371B"
+      ],
+      "contents_article_identifier_candidates": 504,
+      "contents_identifier_candidates": 504,
+      "contents_only_unresolved_identifiers": [
+        "238",
+        "239A",
+        "243Z-I",
+        "259",
+        "268A",
+        "272",
+        "31D",
+        "329A",
+        "32A",
+        "330A",
+        "359A",
+        "370",
+        "371-I"
+      ],
+      "contents_only_unresolved_placeholders": 13,
+      "coverage_boundary_note": "Page-level source text is recorded for all local PDF pages. Article headings are parsed from consolidated PDF pages 32–283; Schedule headings are parsed across the full consolidated PDF. Structural boundaries and text-layer fidelity still require review.",
+      "current_text_record_legal_status": "unverified extraction; not historical verification",
+      "distinct_article_identifiers": 506,
+      "documents": 20,
+      "duplicate_article_identifiers": [],
+      "heuristic_clause_records": 1368,
+      "heuristic_schedule_entry_records": 858,
+      "page_text_records": 857,
+      "pages_with_extractable_text": 502,
+      "pages_without_extractable_text": 355,
+      "pdf_pages": 857,
+      "provision_records_total": 2744,
+      "schedule_heading_candidates": 12,
+      "schedules_in_current_consolidated_text": 12,
+      "unmatched_or_unparsed_body_text_present": false
+    },
+    "expanded_dataset_counts": {
+      "amendment_events": 160,
+      "amendment_source_coverage_records": 106,
+      "amendment_version_candidates": 160,
+      "current_text_snapshot_candidates": 2744,
+      "human_review_tasks": 2996,
+      "provisions": 2744,
+      "unresolved_missing_acts": 88,
+      "version_dataset_records": 2910
+    },
+    "historical_version_candidate_coverage": {
+      "distinct_article_identifiers": 123,
+      "interpretation": "Operation-derived metadata candidates only; not legal text versions and not eligible for System C.",
+      "legacy_candidate_records": 160,
+      "records_with_explicit_verification_status": 0,
+      "records_with_text_field": 0,
+      "records_without_effective_from": 4,
+      "verification_status_values": {
+        "no_status_field": 160
+      }
+    },
+    "historical_version_status_counts_all_records": {
+      "partially_verified": 4,
+      "unverified": 2904,
+      "verified": 2
+    },
+    "human_review_queue": {
+      "file": "human_review_queue.json",
+      "task_count": 2996,
+      "tasks_by_type": {
+        "obtain_primary_amendment_source": 88,
+        "resolve_existing_canonical_evidence_gap": 4,
+        "review_current_text_inventory_candidate": 2744,
+        "verify_amendment_operation_candidate": 160
+      }
+    },
+    "inventory_scope": "All local raw PDFs under raw/constitution, raw/sources, and raw/amendments; current-provision extraction from the consolidated Constitution PDF; legacy operation/version metadata mapped without verification.",
+    "legacy_dataset_reconciliation": {
+      "articles_clean_json_records": 421,
+      "articles_json_records": 274,
+      "only_in_articles_clean_json": 149,
+      "only_in_articles_json": 2,
+      "overlap": 272,
+      "overlapping_text_different_after_whitespace_collapse": 263,
+      "overlapping_text_equal_after_whitespace_collapse": 9,
+      "resolution": "Neither legacy extraction is promoted as authoritative. The new inventory is extracted directly from the consolidated PDF with page locators; clean data is used only to report the discrepancy."
+    },
+    "legacy_reconciliation": "legacy_article_dataset_reconciliation.json",
+    "provision_page_inventory": "provision_inventory.jsonl",
+    "provision_versions_export": "provision_versions.json",
+    "provisions_export": "provisions.jsonl",
+    "report_version": "1.0",
+    "source_document_inventory": "source_document_inventory.json",
+    "system_c_eligible_version_count": 2,
+    "unresolved_evidence_export": "unresolved_evidence.json"
+  },
+  "version_status_counts": {
+    "verified": 2,
+    "partially_verified": 4,
+    "unverified": 2904,
+    "total": 2910,
+    "source": "processed/full_corpus/provision_versions.json explicit status fields"
+  },
+  "benchmark_counts": {
+    "development_total": 32,
+    "development_eligible": 25,
+    "development_pending": 7,
+    "prospective_heldout": 10
+  },
+  "score_definition": "Strict answer correctness requires all requested key facts and no material contradiction. Answered-only accuracy uses substantive-answer rows only. Appropriate refusals remain abstentions and count as not correct in strict accuracy.",
+  "limitations": [
+    "Only two verified Article 174 versions are available to System C.",
+    "Q033-Q042 are prospective but not independent or blinded; Article 174 was used to develop and debug System C.",
+    "There are no full-Constitution temporal experiments.",
+    "Some citation/retrieval fields are absent from the held-out runner JSONL.",
+    "Manual held-out judgments are small-sample adjudications, not independent legal review."
+  ]
+}

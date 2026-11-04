@@ -1,0 +1,7 @@
+﻿system,dataset,eligible,strict_correct,strict_accuracy,answered_only_correct,answered_only_accuracy,run_level_abstentions,content_refusals,citation_support
+system_a,development eligible Q001-Q032,25,16,0.64,16,0.6666666666666666,not reported as a count in summary,1,see per-system/source scope; not a common A/B/C metric
+system_a,prospective held-out Q033-Q042,10,5,0.5,5,0.5555555555555556,0,1,retrieval/citation completeness not fully measurable from wrapper output
+system_b,development eligible Q001-Q032,25,15,0.6,15,0.8333333333333334,not reported as a count in summary,7,see per-system/source scope; not a common A/B/C metric
+system_b,prospective held-out Q033-Q042,10,2,0.2,2,0.4,0,5,retrieval/citation completeness not fully measurable from wrapper output
+system_c,development eligible Q001-Q032,25,9,0.36,9,0.8181818181818182,not separately reported,14,see per-system/source scope; not a common A/B/C metric
+system_c,prospective held-out Q033-Q042,10,6,0.6,6,0.8571428571428571,0,3,retrieval/citation completeness not fully measurable from wrapper output

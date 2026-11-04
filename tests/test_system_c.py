@@ -4,12 +4,15 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from systems.generation_settings import GenerationSettings
 from systems.system_c import _temporal_abstention_reason, run_experiment
-from systems.system_c import identify_article_numbers
+from systems.system_c import identify_article_numbers, identify_provision_ids
 from systems.temporal_corpus import (
     TemporalCorpus,
+    DEFAULT_DATASET_PATH,
+    configured_dataset_path,
     load_temporal_corpus,
 )
 from systems.temporal_index import TemporalArticleIndex
@@ -94,6 +97,91 @@ class SystemCTests(unittest.TestCase):
         rows = corpus(version(start="2000-01-01", end="2010-01-01"))
         selected = rows.select("2005-06-01", ["45"])
         self.assertEqual([item["version_id"] for item in selected], ["45_v1"])
+
+    def test_generic_provision_identifiers_resolve_articles_clauses_and_schedules(self):
+        self.assertEqual(identify_provision_ids("What does Article 21A provide?"), ["article:21A"])
+        self.assertEqual(identify_provision_ids("What does clause (1) of Article 174 say?"), ["article:174/(1)"])
+        self.assertEqual(identify_provision_ids("What is in the Second Schedule?"), ["schedule:second"])
+        self.assertEqual(
+            identify_provision_ids("Compare Article 174 with the Second Schedule and the Seventh Schedule."),
+            ["article:174", "schedule:second", "schedule:seventh"],
+        )
+
+    def test_inserted_and_hyphenated_article_identifiers_are_preserved(self):
+        question = "Compare Article 21A with Article 243Z-I and Article 371-I."
+        self.assertEqual(identify_article_numbers(question), ["21A", "243Z-I", "371-I"])
+        self.assertEqual(identify_provision_ids(question), [
+            "article:21A", "article:243Z-I", "article:371-I",
+        ])
+
+    def test_temporal_dataset_configuration_is_backward_compatible(self):
+        self.assertEqual(configured_dataset_path(), DEFAULT_DATASET_PATH)
+        with patch.dict("os.environ", {"TEMPORAL_DATASET_PATH": "processed/full_corpus/provision_versions.json"}):
+            self.assertEqual(
+                configured_dataset_path(),
+                Path(__file__).resolve().parents[1] / "processed" / "full_corpus" / "provision_versions.json",
+            )
+
+    def test_temporal_index_retrieves_a_generic_schedule_provision(self):
+        row = version(article="174", version_id="synthetic-second-schedule", text="Synthetic Schedule entry.")
+        row.pop("article_number")
+        row["provision_id"] = "schedule:second/(1)"
+        row["provision_type"] = "schedule_entry"
+        index = TemporalArticleIndex([row], "2020-01-01")
+        evidence = index.search("Schedule entry", provision_ids=["schedule:second/(1)"])
+        self.assertEqual(len(evidence), 1)
+        self.assertEqual(evidence[0].metadata["provision_id"], "schedule:second/(1)")
+
+    def test_generic_dataset_loader_accepts_verified_non_article_provision_with_coverage(self):
+        row = version(article="174", version_id="synthetic-schedule-version", text="Synthetic schedule entry.")
+        row.pop("article_number")
+        row.update({
+            "provision_id": "schedule:second/(1)",
+            "provision_type": "schedule_entry",
+            "parent_provision_id": "schedule:second",
+        })
+        dataset = {
+            "dataset_id": "indian-constitution-temporal-provisions-v1",
+            "schema_file": "temporal_provision_versions.schema.json",
+            "interval_convention": "[effective_from, effective_to)",
+            "coverage_note": "Synthetic test data only; no legal evidence is asserted.",
+            "records": [row],
+        }
+        path = Path(self.temp_dir.name) / "generic-provisions.json"
+        path.write_text(json.dumps(dataset), encoding="utf-8")
+        loaded = load_temporal_corpus(path)
+        chosen = loaded.select("2020-01-01", provision_ids=["schedule:second"])
+        self.assertEqual([item["version_id"] for item in chosen], ["synthetic-schedule-version"])
+
+    def test_generic_dataset_rejects_verified_provision_without_coverage(self):
+        row = version(article="174", version_id="synthetic-schedule-no-coverage")
+        row.pop("article_number")
+        row.pop("evidence_coverage")
+        row.update({"provision_id": "schedule:second/(1)", "provision_type": "schedule_entry"})
+        dataset = {
+            "dataset_id": "indian-constitution-temporal-provisions-v1",
+            "schema_file": "temporal_provision_versions.schema.json",
+            "interval_convention": "[effective_from, effective_to)",
+            "coverage_note": "Synthetic test data only.",
+            "records": [row],
+        }
+        path = Path(self.temp_dir.name) / "generic-provisions-no-coverage.json"
+        path.write_text(json.dumps(dataset), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "verified provision requires evidence_coverage"):
+            load_temporal_corpus(path)
+
+    def test_full_corpus_candidate_dataset_loads_but_only_verified_pilot_is_eligible(self):
+        full_path = Path(__file__).resolve().parents[1] / "processed" / "full_corpus" / "provision_versions.json"
+        if not full_path.is_file():
+            self.skipTest("Phase 1 full-corpus export has not been built")
+        expanded = load_temporal_corpus(full_path)
+        self.assertEqual(expanded.dataset_id, "indian-constitution-full-provision-candidates-v1")
+        self.assertEqual([r["version_id"] for r in expanded.select("1951-06-17", provision_ids=["article:174/(1)"])],
+                         ["174_original_1949"])
+        self.assertEqual([r["version_id"] for r in expanded.select("2026-05-01", provision_ids=["article:174/(1)"])],
+                         ["174_first_amendment_s8"])
+        self.assertEqual(expanded.select("2026-05-01", provision_ids=["article:1"]), [])
+        self.assertEqual(expanded.select("2020-01-01", provision_ids=["article:21A"]), [])
 
     def test_excludes_version_before_effective_from(self):
         rows = corpus(version(start="2000-01-01"))
@@ -323,6 +411,52 @@ class SystemCTests(unittest.TestCase):
                             for item in result["excluded_candidate_versions"]))
         logged = json.loads(output.read_text(encoding="utf-8").splitlines()[0])
         self.assertEqual(logged["run_status"], "abstained")
+
+    def test_ambiguous_natural_question_abstains_instead_of_using_all_verified_versions(self):
+        calls = []
+        resolved = {"status": "ambiguous", "provision_ids": ["article:174", "article:175"],
+                    "candidates": [], "basis": "synthetic test routing only"}
+        result = run_experiment(
+            "NATURAL-AMBIGUOUS", "Explain the Governor's constitutional role", "1951-02-01",
+            GenerationSettings(model_name="test-model"), "test-key", corpus(version(article="174", version_id="174_v1")),
+            generate=lambda *args: calls.append(args) or "must not run",
+            output_path=self.output_dir / "natural-ambiguous.jsonl", provision_resolution=resolved,
+        )
+        self.assertEqual(result["run_status"], "abstained")
+        self.assertEqual(result["abstention_reason"], "provision_ambiguous")
+        self.assertEqual(result["selected_version_ids"], [])
+        self.assertEqual(result["retrieved_chunks"], [])
+        self.assertEqual(calls, [])
+
+    def test_resolved_natural_question_scopes_to_resolved_version_only(self):
+        selected = version(article="174", version_id="174_v1")
+        unrelated = version(article="175", version_id="175_v1")
+        resolved = {"status": "resolved", "provision_ids": ["article:174"],
+                    "candidates": [], "basis": "synthetic test routing only"}
+        result = run_experiment(
+            "NATURAL-RESOLVED", "Explain the Governor's powers", "2020-02-01",
+            GenerationSettings(model_name="test-model"), "test-key", corpus(selected, unrelated),
+            generate=lambda prompt, *args: "Synthetic answer [" + selected["version_id"] + "]",
+            output_path=self.output_dir / "natural-resolved.jsonl", provision_resolution=resolved,
+        )
+        self.assertEqual(result["selected_version_ids"], ["174_v1"])
+        self.assertTrue(all(item["version_id"] == "174_v1" for item in result["retrieved_chunks"]))
+
+    def test_unresolved_natural_question_fails_closed_without_selecting_all_records(self):
+        calls = []
+        result = run_experiment(
+            "NATURAL-UNRESOLVED", "Explain an unfamiliar constitutional topic", "1951-02-01",
+            GenerationSettings(model_name="test-model"), "test-key", corpus(version(article="174", version_id="174_v1")),
+            generate=lambda *args: calls.append(args) or "must not run",
+            output_path=self.output_dir / "natural-unresolved.jsonl",
+            provision_resolution={"status": "unresolved", "provision_ids": [], "candidates": [],
+                                  "basis": "synthetic test routing only"},
+        )
+        self.assertEqual(result["run_status"], "abstained")
+        self.assertEqual(result["abstention_reason"], "provision_unresolved")
+        self.assertEqual(result["selected_version_ids"], [])
+        self.assertEqual(result["retrieved_chunks"], [])
+        self.assertEqual(calls, [])
 
     def test_in_force_version_with_null_text_abstains_without_current_text_fallback(self):
         not_in_force = version(

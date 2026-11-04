@@ -1,0 +1,83 @@
+{
+  "run_id": "20261104T010831507289Z-842edf63",
+  "mode": "live",
+  "dataset_id": "current_constitution_extraction_diagnostic_v1",
+  "question_set_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_evaluation_v1\\questions.json",
+  "question_set_sha256": "66171062e6ef5863adb13d55c7d03ef5a1fa8df2232782fe8534fccd532f6678",
+  "question_count": 1,
+  "questions": [
+    {
+      "question_id": "CT001",
+      "question": "What constitutional rule is stated under the topic Discharge President's functions other contingencies?",
+      "reference_date": "2026-05-01"
+    }
+  ],
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "outputs": {
+    "A": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010831507289Z-842edf63\\system_A.jsonl",
+    "B": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010831507289Z-842edf63\\system_B.jsonl",
+    "C": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010831507289Z-842edf63\\system_C.jsonl"
+  },
+  "generation_model": "gemini-3.5-flash-lite",
+  "generation_settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 1024,
+    "request_timeout_seconds": 45,
+    "max_retries": 2,
+    "retry_backoff_seconds": 1.0
+  },
+  "current_text_index_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\full_corpus\\current_text_candidates.sqlite3",
+  "current_text_index_sha256": "47503ea3e71605df4abd5e5e6afe7fd1c1948cb167c4b9931d21990dce837974",
+  "static_index_snapshot": "current-text candidate index only; frozen index not used or rebuilt",
+  "canonical_dataset_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\canonical\\article_versions_pilot.json",
+  "canonical_dataset_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "temporal_dataset_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\canonical\\article_versions_pilot.json",
+  "temporal_dataset_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "answer_correctness": "not adjudicated: current-text passage set is from an unverified extraction layer",
+  "api_usage": "SDK token counts are recorded when present; otherwise unavailable",
+  "api_key_configured": true,
+  "started_at_utc": "2026-11-04T01:08:33.923Z",
+  "finished_at_utc": "2026-11-04T01:09:38.308Z",
+  "per_system_counts": {
+    "A": {
+      "completed": 1,
+      "failed": 0,
+      "abstained": 0
+    },
+    "B": {
+      "completed": 1,
+      "failed": 0,
+      "abstained": 0
+    },
+    "C": {
+      "completed": 0,
+      "failed": 0,
+      "abstained": 1
+    }
+  },
+  "answer_correctness_counts": {
+    "adjudicated": 0,
+    "not_adjudicated": 3
+  },
+  "system_b_retrieval": {
+    "all_targets_retrieved": 1,
+    "some_target_retrieved": 0,
+    "target_not_retrieved": 0
+  },
+  "citation_resolution_counts_system_b": {
+    "no_chunk_citations": 0,
+    "all_resolve_to_retrieved_chunks": 1,
+    "one_or_more_unresolved": 0
+  },
+  "system_c_temporal_status_counts": {
+    "expected_version_selected": 0,
+    "expected_verified_version_unavailable": 1,
+    "unexpected_selection_or_status": 0
+  },
+  "score_diagnostics_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010831507289Z-842edf63\\score_diagnostics.jsonl",
+  "run_directory": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010831507289Z-842edf63"
+}

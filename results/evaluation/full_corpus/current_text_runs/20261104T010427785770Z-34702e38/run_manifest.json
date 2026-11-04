@@ -1,0 +1,46 @@
+{
+  "run_id": "20261104T010427785770Z-34702e38",
+  "mode": "dry-run",
+  "dataset_id": "current_constitution_extraction_diagnostic_v1",
+  "question_set_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_evaluation_v1\\questions.json",
+  "question_set_sha256": "66171062e6ef5863adb13d55c7d03ef5a1fa8df2232782fe8534fccd532f6678",
+  "question_count": 3,
+  "questions": [
+    {
+      "question_id": "CT001",
+      "question": "What constitutional rule is stated under the topic Discharge President's functions other contingencies?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT002",
+      "question": "What does the provision discuss about amount authorised any law made accordance provisions?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT003",
+      "question": "What does the Ninth Schedule state about Madhya Pradesh Ceiling Agricultural Holdings Second Amendment?",
+      "reference_date": "2026-05-01"
+    }
+  ],
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "outputs": {
+    "A": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010427785770Z-34702e38\\system_A.jsonl",
+    "B": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010427785770Z-34702e38\\system_B.jsonl",
+    "C": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T010427785770Z-34702e38\\system_C.jsonl"
+  },
+  "generation_model": null,
+  "generation_settings": null,
+  "current_text_index_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\full_corpus\\current_text_candidates.sqlite3",
+  "current_text_index_sha256": "47503ea3e71605df4abd5e5e6afe7fd1c1948cb167c4b9931d21990dce837974",
+  "static_index_snapshot": "current-text candidate index only; frozen index not used or rebuilt",
+  "canonical_dataset_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\canonical\\article_versions_pilot.json",
+  "canonical_dataset_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "temporal_dataset_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\canonical\\article_versions_pilot.json",
+  "temporal_dataset_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "answer_correctness": "not adjudicated: current-text passage set is from an unverified extraction layer",
+  "api_usage": "SDK token counts are recorded when present; otherwise unavailable"
+}

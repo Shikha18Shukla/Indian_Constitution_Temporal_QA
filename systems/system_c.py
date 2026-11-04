@@ -29,28 +29,62 @@ from systems.system_a import (
     load_dotenv_file,
 )
 from systems.temporal_corpus import (
-    DEFAULT_DATASET_PATH,
     TemporalCorpus,
+    configured_dataset_path,
     load_temporal_corpus,
 )
 from systems.temporal_index import TemporalArticleIndex
+from systems.provision_resolver import ProvisionResolver
 
 
 SYSTEM_NAME = "System C — Temporal RAG"
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_PATH = ROOT / "results" / "system_c" / "runs.jsonl"
 DEFAULT_TOP_K = 5
-ARTICLE_IDENTIFIER = re.compile(r"\b(?:article|art\.?)\s*(\d{1,3})\s*([a-z]?)\b", re.I)
+ARTICLE_IDENTIFIER = re.compile(
+    r"\b(?:article|art\.?)\s*(\d{1,3}[a-z]{0,3}(?:-[a-z])?)\b", re.I,
+)
+CLAUSE_IDENTIFIER = re.compile(r"\b(?:clause|subclause|paragraph)\s*\(\s*([0-9a-zivxlcdm]+)\s*\)", re.I)
+SCHEDULE_IDENTIFIER = re.compile(r"\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\s+schedule\b", re.I)
 
 
 def identify_article_numbers(question: str) -> list[str]:
-    """Extract explicit Article numbers, retaining alphabetic insertion suffixes."""
+    """Extract explicit Article identifiers, including inserted and hyphenated forms."""
     identifiers = []
     for match in ARTICLE_IDENTIFIER.finditer(question):
-        number = f"{match.group(1)}{match.group(2)}".upper()
+        number = match.group(1).upper()
         if number not in identifiers:
             identifiers.append(number)
     return identifiers
+
+
+def identify_provision_ids(question: str) -> list[str]:
+    """Resolve explicit Article/clause or Schedule references to generic IDs.
+
+    Bare Article references retain the historic ``article:<number>`` identity.
+    Clause and Schedule labels are selectors only; unknown identifiers fail
+    closed because the corpus must contain a verified record for them.
+    """
+    found = []
+    clauses = list(CLAUSE_IDENTIFIER.finditer(question))
+    article_matches = list(ARTICLE_IDENTIFIER.finditer(question))
+    if article_matches:
+        for article in article_matches:
+            # ARTICLE_IDENTIFIER captures the complete identifier, including
+            # inserted/hyphenated suffixes, in its first and only group.
+            number = article.group(1).upper()
+            nearby_clause = next((clause for clause in clauses
+                if abs(clause.start() - article.end()) < 80 or abs(article.start() - clause.end()) < 80), None)
+            provision_id = f"article:{number}"
+            if nearby_clause:
+                provision_id += f"/({nearby_clause.group(1)})"
+            if provision_id not in found:
+                found.append(provision_id)
+    for schedule in SCHEDULE_IDENTIFIER.finditer(question):
+        provision_id = f"schedule:{schedule.group(1).casefold()}"
+        if provision_id not in found:
+            found.append(provision_id)
+    return found
 
 
 def build_temporal_prompt(question: str, reference_date: str, evidence: list) -> str:
@@ -69,6 +103,10 @@ def build_temporal_prompt(question: str, reference_date: str, evidence: list) ->
                     f"(date={evidence['effective_date']})"
                 )
         boundary_note = "; ".join(boundary_evidence)
+        provision_label = (
+            f"Article {metadata['article_number']}"
+            if metadata.get("article_number") else f"Provision {metadata.get('provision_id')}"
+        )
         act_note = ""
         if amendment:
             act_note = (
@@ -76,7 +114,7 @@ def build_temporal_prompt(question: str, reference_date: str, evidence: list) ->
                 "(provenance only, not the effective date)"
             )
         blocks.append(
-            f"[{metadata['chunk_id']}] [Evidence | Article {metadata['article_number']} | "
+            f"[{metadata['chunk_id']}] [Evidence | {provision_label} | "
             f"version={metadata['version_id']} | interval=[{metadata['effective_from']}, {interval_end}) | "
             f"evidence verified through={metadata['evidence_coverage']['verified_through']} inclusive | "
             f"verification={metadata['verification_status']} | source={metadata['source_document']} | "
@@ -128,6 +166,17 @@ def _temporal_abstention_reason(excluded: list[dict]) -> str:
     return "no_verified_legal_version"
 
 
+def _resolve_without_explicit_identifier(question: str) -> dict:
+    """Route natural-language queries from headings only, never as answer evidence."""
+    try:
+        return ProvisionResolver.load().resolve(question)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return {
+            "status": "unresolved", "provision_ids": [], "candidates": [],
+            "basis": "heading_only_lexical", "warning": "Provision heading inventory unavailable.",
+        }
+
+
 def run_experiment(
     question_id: str,
     question: str,
@@ -140,23 +189,46 @@ def run_experiment(
     output_path: Path = RESULTS_PATH,
     top_k: int = DEFAULT_TOP_K,
     timestamp: str | None = None,
+    provision_resolution: dict | None = None,
 ) -> dict:
     """Run one temporal QA experiment; date/status filtering precedes retrieval."""
     _validate_question(question_id, question, reference_date)
     requested = identify_article_numbers(question)
+    explicit_provisions = identify_provision_ids(question)
+    resolution = provision_resolution
+    if not requested and not explicit_provisions and resolution is None:
+        resolution = _resolve_without_explicit_identifier(question)
+    requested_provisions = explicit_provisions or (
+        list(resolution.get("provision_ids", []))
+        if resolution and resolution.get("status") == "resolved" else []
+    )
+    resolution_failed = bool(
+        not requested and not explicit_provisions and resolution
+        and resolution.get("status") in {"ambiguous", "unresolved"}
+    )
     run_timestamp = timestamp or _utc_timestamp()
     retrieval_started_at = _utc_timestamp()
     retrieval_started = time.perf_counter()
-    eligible, excluded = corpus.select_with_exclusions(reference_date, requested or None)
+    if resolution_failed:
+        eligible, excluded = [], []
+    else:
+        eligible, excluded = corpus.select_with_exclusions(
+            reference_date, requested or None, requested_provisions or None,
+        )
     selected_ids, intervals, statuses = _eligible_log_fields(eligible)
     evidence = []
     index = TemporalArticleIndex(eligible, reference_date, embedder=embedder)
     if eligible:
-        evidence = index.search(question, top_k=top_k, article_numbers=requested or None)
+        evidence = index.search(
+            question, top_k=top_k, article_numbers=requested or None,
+            provision_ids=requested_provisions or None,
+        )
     retrieval_elapsed = round(time.perf_counter() - retrieval_started, 6)
     retrieval_completed_at = _utc_timestamp()
 
-    if requested and not eligible:
+    if resolution_failed:
+        reason = "provision_ambiguous" if resolution.get("status") == "ambiguous" else "provision_unresolved"
+    elif requested and not eligible:
         reason = _temporal_abstention_reason(excluded)
     elif not eligible:
         reason = _temporal_abstention_reason(excluded)
@@ -176,6 +248,8 @@ def run_experiment(
         "dataset_id": corpus.dataset_id,
         "requested_article_identifier": requested[0] if requested else None,
         "requested_article_identifiers": requested,
+        "requested_provision_ids": requested_provisions,
+        "provision_resolution": resolution,
         "selected_version_ids": selected_ids,
         "effective_intervals": intervals,
         "verification_statuses": statuses,
@@ -196,7 +270,7 @@ def run_experiment(
         ],
         "source_provenance": [
             {key: item.metadata.get(key) for key in (
-                "chunk_id", "version_id", "article_number", "effective_from", "effective_to",
+                "chunk_id", "version_id", "provision_id", "provision_type", "article_number", "effective_from", "effective_to",
                 "verification_status", "evidence_coverage", "source_document", "source_locator", "source_section",
                 "source_amendment", "source_reference",
             )}
@@ -291,7 +365,7 @@ def main(argv=None) -> int:
     ask.add_argument("--question", required=True)
     ask.add_argument("--reference-date", required=True, help="YYYY-MM-DD date used for half-open interval selection")
     ask.add_argument("--top-k", type=_positive_int, default=DEFAULT_TOP_K)
-    ask.add_argument("--dataset-path", type=Path, default=DEFAULT_DATASET_PATH)
+    ask.add_argument("--dataset-path", type=Path, default=None)
     ask.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     args = parser.parse_args(argv)
     try:
@@ -299,9 +373,21 @@ def main(argv=None) -> int:
         _validate_question(question_id, args.question, args.reference_date)
         load_dotenv_file()
         settings = GenerationSettings.from_environment()
-        corpus = load_temporal_corpus(args.dataset_path)
+        corpus = load_temporal_corpus(configured_dataset_path(args.dataset_path))
         requested = identify_article_numbers(args.question)
-        date_eligible = corpus.select(args.reference_date, requested or None)
+        requested_provisions = identify_provision_ids(args.question)
+        provision_resolution = None
+        if not requested and not requested_provisions:
+            provision_resolution = _resolve_without_explicit_identifier(args.question)
+        if provision_resolution and provision_resolution.get("status") != "resolved":
+            date_eligible = []
+        else:
+            routed_provisions = requested_provisions or (
+                list(provision_resolution.get("provision_ids", [])) if provision_resolution else []
+            )
+            date_eligible = corpus.select(
+                args.reference_date, requested or None, routed_provisions or None,
+            )
         has_text = any(
             row["provision_status"] == "in_force" and isinstance(row.get("text"), str)
             and row["text"].strip() for row in date_eligible
@@ -318,6 +404,7 @@ def main(argv=None) -> int:
             corpus=corpus,
             embedder=encoder,
             top_k=args.top_k,
+            provision_resolution=provision_resolution,
         )
     except (ValueError, MissingApiKeyError, RateLimitError, ApiRequestError, RuntimeError, OSError) as exc:
         print(f"System C error: {exc}", file=sys.stderr)

@@ -206,6 +206,14 @@ class SystemBTests(unittest.TestCase):
         self.assertTrue(all(hit.metadata["article_number"] != "21A" for hit in article_21 if hit.article_match))
         self.assertTrue(all(hit.metadata["article_number"] != "21" for hit in article_21a if hit.article_match))
 
+    def test_inserted_article_identifiers_with_multiple_suffix_letters_are_detected(self):
+        self.assertEqual(
+            SQLiteVectorIndex._explicit_article_numbers(
+                "Compare Article 243ZF with Article 243Z-I and Article 21A."
+            ),
+            ["243ZF", "243Z-I", "21A"],
+        )
+
     def test_article_45_question_retrieves_the_consolidated_operative_provision(self):
         hits = self.index.search("What is the purpose of Article 45?", top_k=5)
         self.assertEqual(hits[0].metadata["article_number"], "45")

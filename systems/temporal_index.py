@@ -117,7 +117,9 @@ class TemporalArticleIndex:
                 chunk_id = "temporal-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
                 self.chunks.append({
                     "chunk_id": chunk_id,
-                    "article_number": record["article_number"],
+                    "article_number": record.get("article_number"),
+                    "provision_id": record.get("provision_id") or f"article:{record['article_number']}",
+                    "provision_type": record.get("provision_type") or ("article" if record.get("article_number") else "provision"),
                     "version_id": record["version_id"],
                     "effective_from": record["effective_from"],
                     "effective_to": record["effective_to"],
@@ -188,6 +190,7 @@ class TemporalArticleIndex:
         question: str,
         top_k: int = 5,
         article_numbers: list[str] | None = None,
+        provision_ids: list[str] | None = None,
     ) -> list[TemporalEvidence]:
         if not isinstance(question, str) or not question.strip():
             raise ValueError("Search question must not be empty")
@@ -197,10 +200,27 @@ class TemporalArticleIndex:
             return []
 
         targets = {number.upper() for number in article_numbers} if article_numbers else None
+        provision_targets = None
+        if provision_ids:
+            provision_targets = set()
+            for provision_id in provision_ids:
+                provision_targets.add(provision_id)
+                parts = provision_id.split("/")
+                for end in range(1, len(parts)):
+                    provision_targets.add("/".join(parts[:end]))
+        if provision_targets:
+            matches = [index for index, chunk in enumerate(self.chunks)
+                       if chunk["provision_id"] in provision_targets]
+            matches.sort(key=lambda index: (
+                self.chunks[index]["provision_id"], self.chunks[index]["effective_from"],
+                self.chunks[index]["text_offsets"][0], self.chunks[index]["chunk_id"],
+            ))
+            if matches:
+                return [TemporalEvidence(self.chunks[index], 1.0, True) for index in matches]
         if targets:
             matches = [
                 index for index, chunk in enumerate(self.chunks)
-                if chunk["article_number"].upper() in targets
+                if (chunk.get("article_number") or "").upper() in targets
             ]
             matches.sort(key=lambda index: (
                 self.chunks[index]["article_number"].upper(),

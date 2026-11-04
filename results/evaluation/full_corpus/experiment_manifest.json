@@ -1,0 +1,120 @@
+{
+  "manifest_version": "1.0",
+  "generated_from_saved_runs_only": true,
+  "live_api_calls": 0,
+  "static_index_rebuilt": false,
+  "provenance_refresh_note": "The coverage report hash below was refreshed after deterministic inventory regeneration on 2026-11-04. Saved experiment runs and calculated metrics were not changed.",
+  "source_files": [
+    {
+      "path": "results/evaluation/final_summary.json",
+      "sha256": "b5c3dc5538caf45b0d12454e825bbf458470de51b434c2f7b474e47e0f89f027"
+    },
+    {
+      "path": "results/evaluation/article174_temporal_comparison.md",
+      "sha256": "f5e8b61d42a2fd0bacb80fc11913a3cad4d852fde184e06e8b58e2af4acae9fc"
+    },
+    {
+      "path": "results/evaluation/adjudicated_per_question_scores.csv",
+      "sha256": "dbbf2542a098e6bfaa3eeca6de5c7a175b7fdd3e120e7a3f341447967fb77ff8"
+    },
+    {
+      "path": "results/evaluation/teacher_demonstration_report.md",
+      "sha256": "a884387742393745d5a7c01cdadc53d08f1bbed0c784de219d6cb0024667dc78"
+    },
+    {
+      "path": "benchmark/held_out_article174_questions.json",
+      "sha256": "b02f76053afb96ec56477c3097e683eac0b4c3af7ad2de97bb3fdca6cdcfd7a9"
+    },
+    {
+      "path": "results/benchmark_runs/held_out_article174/b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd/20261031T084946583103Z-5efff8b3/manifest.json",
+      "sha256": "705656842ca1cf02f56d2c96fe8fa615324a492ba1c0a56679872d63944bca39"
+    },
+    {
+      "path": "results/benchmark_runs/held_out_article174/b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd/20261031T084946583103Z-5efff8b3/summary.json",
+      "sha256": "df7d61aaa0d7eda0bcb2f8198768711d11f556c1b14fbdf80ab23ce3bb692797"
+    },
+    {
+      "path": "results/benchmark_runs/held_out_article174/b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd/20261031T084946583103Z-5efff8b3/system_a.jsonl",
+      "sha256": "7cd98e3602ac4b5339bc45f23acddf4284b0ca98080370f72f2ad4f760c86cef"
+    },
+    {
+      "path": "results/benchmark_runs/held_out_article174/b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd/20261031T084946583103Z-5efff8b3/system_b.jsonl",
+      "sha256": "9797c5f71c8cb0a62f6902b7e811451947fffd9383c712540d27b2281dc0151d"
+    },
+    {
+      "path": "results/benchmark_runs/held_out_article174/b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd/20261031T084946583103Z-5efff8b3/system_c.jsonl",
+      "sha256": "02391e60e8a653cfe803c1c3f45234efc7c75f3ebe183b6adbedcc220cbe6dc3"
+    },
+    {
+      "path": "processed/canonical/article_versions_pilot.json",
+      "sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611"
+    },
+    {
+      "path": "processed/full_corpus/coverage_report.json",
+      "sha256": "1a65e7b35475152016fe1be713ddadcb398996c4874318ee48eea1826a0bdf48"
+    }
+  ],
+  "development_execution_id": "20261031T073135193342Z-58165fa8",
+  "development_manifest_id": "e6546e0d74b90e3e05a0581954ea0163fcab80033552d23bcec9b16c54ad3f6d",
+  "prospective_execution_id": "20261031T084946583103Z-5efff8b3",
+  "prospective_manifest_id": "b87ac71c2a5b1c9190a270aadf61302942ae422dad5acf40bb8a601dea2809cd",
+  "static_index_snapshot": "6bb6c11f1d96dba6041ed6657a0306bc0c67c7b0095b7fa80407b3cf2add1424",
+  "development_eligible_ids": [
+    "Q001",
+    "Q002",
+    "Q003",
+    "Q004",
+    "Q005",
+    "Q006",
+    "Q007",
+    "Q008",
+    "Q009",
+    "Q010",
+    "Q011",
+    "Q019",
+    "Q020",
+    "Q021",
+    "Q022",
+    "Q023",
+    "Q024",
+    "Q025",
+    "Q026",
+    "Q027",
+    "Q028",
+    "Q029",
+    "Q030",
+    "Q031",
+    "Q032"
+  ],
+  "development_pending_ids": [
+    "Q012",
+    "Q013",
+    "Q014",
+    "Q015",
+    "Q016",
+    "Q017",
+    "Q018"
+  ],
+  "prospective_heldout_ids": [
+    "Q033",
+    "Q034",
+    "Q035",
+    "Q036",
+    "Q037",
+    "Q038",
+    "Q039",
+    "Q040",
+    "Q041",
+    "Q042"
+  ],
+  "system_configuration": "Gemini shared configuration recorded in existing run manifests; no new generation settings were introduced.",
+  "selection_caveat": "Prospective set is not independent/blinded. No full-corpus experiment was executed.",
+  "output_paths": [
+    "metrics.json",
+    "comparison.csv",
+    "error_analysis.md",
+    "result_analysis.md",
+    "heldout_per_question_scores.csv",
+    "charts/"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "body_article_heading_candidates": 493,
+  "body_identifiers_also_listed_in_contents": 491,
+  "body_only_count": 2,
+  "body_only_not_listed_in_contents": [
+    {
+      "article_number": "132A",
+      "extraction_status": "article_heading_candidate_title_matched_to_legacy_locator",
+      "pdf_pages": [
+        50
+      ],
+      "source_locator": "PDF p. 50",
+      "verification_note": "Exact PDF text-layer extraction; not visually reviewed and not a historical version assertion."
+    },
+    {
+      "article_number": "371B",
+      "extraction_status": "article_heading_candidate_needs_review",
+      "pdf_pages": [
+        267,
+        268
+      ],
+      "source_locator": "PDF p. 267; PDF p. 268",
+      "verification_note": "Exact PDF text-layer extraction; not visually reviewed and not a historical version assertion."
+    }
+  ],
+  "contents_article_identifier_candidates": 504,
+  "contents_explanatory_annotation_excluded": "The Contents text includes an explanatory note beginning '232. Articles 230, 231 and 232 substituted by articles 230 and 231'; it is not counted as a distinct Article heading.",
+  "contents_only_unresolved": [
+    {
+      "article_number": "31D",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "31D. Saving of laws in respect of anti-national activities.—Omitted.] Right to Constitutional Remedies",
+      "pdf_page": 6,
+      "source_contents_identifier": "31D",
+      "source_locator": "Contents listing, PDF p. 6 (1-based)"
+    },
+    {
+      "article_number": "32A",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "32A. Constitutional validity of State laws not to be considered in proceedings under article",
+      "pdf_page": 6,
+      "source_contents_identifier": "32A",
+      "source_locator": "Contents listing, PDF p. 6 (1-based)"
+    },
+    {
+      "article_number": "238",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "238. Omitted.] PART VIII THE UNION TERRITORIES",
+      "pdf_page": 17,
+      "source_contents_identifier": "238",
+      "source_locator": "Contents listing, PDF p. 17 (1-based)"
+    },
+    {
+      "article_number": "239A",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "239A. Creation of local Legislatures or Council of Ministers or both for certain Union territories.",
+      "pdf_page": 17,
+      "source_contents_identifier": "239A",
+      "source_locator": "Contents listing, PDF p. 17 (1-based)"
+    },
+    {
+      "article_number": "243Z-I",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "243Z-I. Incorporation of co-operative societies.",
+      "pdf_page": 19,
+      "source_contents_identifier": "243Z-I",
+      "source_locator": "Contents listing, PDF p. 19 (1-based)"
+    },
+    {
+      "article_number": "259",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "259. Armed Forces in States in Part B of the First Schedule.⎯ Omitted.]",
+      "pdf_page": 21,
+      "source_contents_identifier": "259",
+      "source_locator": "Contents listing, PDF p. 21 (1-based)"
+    },
+    {
+      "article_number": "268A",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "268A. Service tax levied by Union and collected by the Union and the States.⎯Omitted.]",
+      "pdf_page": 21,
+      "source_contents_identifier": "268A",
+      "source_locator": "Contents listing, PDF p. 21 (1-based)"
+    },
+    {
+      "article_number": "272",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "272. Taxes which are levied and collected by the Union and may be distributed between the Union and the States.⎯Omitted.]",
+      "pdf_page": 21,
+      "source_contents_identifier": "272",
+      "source_locator": "Contents listing, PDF p. 21 (1-based)"
+    },
+    {
+      "article_number": "329A",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "329A. Special provision as to elections to Parliament in the case of Prime Minister and Speaker.⎯Omitted.] PART XVI SPECIAL PROVISIONS RELATING TO CERTAIN CLASSES",
+      "pdf_page": 25,
+      "source_contents_identifier": "329A",
+      "source_locator": "Contents listing, PDF p. 25 (1-based)"
+    },
+    {
+      "article_number": "330A",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "330A. Reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the People. Reservation of seats for women in the House of the People.",
+      "pdf_page": 25,
+      "source_contents_identifier": "330A",
+      "source_locator": "Contents listing, PDF p. 25 (1-based)"
+    },
+    {
+      "article_number": "359A",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "359A. Application of this Part to the State of Punjab.⎯Omitted.]",
+      "pdf_page": 27,
+      "source_contents_identifier": "359A",
+      "source_locator": "Contents listing, PDF p. 27 (1-based)"
+    },
+    {
+      "article_number": "370",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "370. Temporary provisions with respect to the State of Jammu and Kashmir.",
+      "pdf_page": 28,
+      "source_contents_identifier": "370",
+      "source_locator": "Contents listing, PDF p. 28 (1-based)"
+    },
+    {
+      "article_number": "371-I",
+      "body_text_status": "not_resolved_by_current_body_parser",
+      "contents_heading_excerpt": "371-I. Special provision with respect to the State of Goa.",
+      "pdf_page": 28,
+      "source_contents_identifier": "371-I",
+      "source_locator": "Contents listing, PDF p. 28 (1-based)"
+    }
+  ],
+  "contents_only_unresolved_count": 13,
+  "contents_pdf_pages": [
+    4,
+    30
+  ],
+  "identifier_union_count": 506,
+  "limitation": "Contents entries establish only that the identifier is listed in this edition. Null-text placeholders make no claim about operative wording, current legal status, or historical validity. Article identifiers printed with hyphens are normalized only for set comparison; their printed form is preserved in source_contents_identifier.",
+  "reconciliation_version": "1.0",
+  "source_document": "raw/constitution/Constitution_of_India_2024.pdf",
+  "source_sha256": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+  "status": "automated_identifier_comparison_complete_manual_body_and_page_review_pending"
+}

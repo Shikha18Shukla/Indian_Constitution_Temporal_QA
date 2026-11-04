@@ -1,0 +1,17 @@
+{
+  "created_at_utc": "2026-11-04T00:24:39Z",
+  "probe_sha256": "89dc46f1c87b7cb58865f3f416a2839bde87a1f65858604ca291b5d8369d64a1",
+  "index_sha256": "47503ea3e71605df4abd5e5e6afe7fd1c1948cb167c4b9931d21990dce837974",
+  "corpus_snapshot": "2ff6e95ee88a5df03ccc66b513ab43e04ab7c0b28f3629c6a5b630cc454e555f",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "top_k": 5,
+  "probe_count": 100,
+  "target_retrieved_count": 89,
+  "target_retrieval_rate": 0.89,
+  "queries_with_complete_top_k_chunk_provenance": 100,
+  "answer_correctness": "not evaluated; probes derive from unverified extraction candidates",
+  "systems_tested": [
+    "System B retrieval component only"
+  ],
+  "results_file": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\full_corpus\\diagnostics\\retrieval_probe_results.jsonl"
+}

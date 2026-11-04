@@ -1,0 +1,1176 @@
+{
+  "decision_rule": "A discovered URL is not an obtained source. No record is upgraded based on a search result or legacy parser metadata.",
+  "generated_on": "2026-11-04",
+  "local_acquisition_result": {
+    "downloaded_documents_this_run": 0,
+    "note": "Search-index discovery is recorded separately; no local PDF page, hash, text, or visual inspection is claimed for URLs discovered in this run.",
+    "observed_error": "No such host is known (DNS resolution failure for the official source host).",
+    "result": "blocked_before_download"
+  },
+  "missing_acts": [
+    {
+      "amendment_number": 2,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": "https://www.legislative.gov.in/static/uploads/2025/07/38ef0247f825a631d62ae585a9bf529c.pdf",
+      "official_act_url_status": "discovered_from_official_domain_search_not_downloaded_or_compared",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 3,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 4,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 5,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 6,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 7,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 8,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 9,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 10,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 11,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 12,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 13,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 14,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 15,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 16,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 17,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 18,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 19,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 20,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 21,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 22,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 23,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 26,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 27,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 28,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 29,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 30,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 31,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 32,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 33,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 34,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 35,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 36,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 37,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 38,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 39,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 40,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 41,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 43,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 45,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 46,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 47,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 48,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 49,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 50,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 51,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 53,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 54,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 55,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 56,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 57,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 58,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 59,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 60,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 62,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 63,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 64,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 65,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 66,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 67,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 68,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 69,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 70,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 71,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 72,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 75,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 76,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 77,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 78,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 79,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 80,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 81,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 82,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 83,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 84,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 85,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 87,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 88,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 89,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 90,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 92,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 94,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 95,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 96,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 97,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 98,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 99,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    },
+    {
+      "amendment_number": 100,
+      "legal_metadata_status": "unverified_metadata_candidate",
+      "local_status": "not_available_locally",
+      "official_act_url": null,
+      "official_act_url_status": "not_individually_discovered",
+      "required_sources": [
+        "official complete Amendment Act PDF",
+        "official commencement notification if commencement is delegated"
+      ],
+      "title_candidate": null,
+      "year_candidate": null
+    }
+  ],
+  "missing_count": 88,
+  "ocr_availability": {
+    "blocked_pages": 355,
+    "note": "No OCR dependencies were installed. Image-only source pages remain represented but untranscribed.",
+    "ocr_performed": false,
+    "python_ocr_packages_available": false,
+    "tesseract_executable": false
+  },
+  "official_catalog_discovery": {
+    "discovery_basis": "Official Legislative Department page surfaced in official-domain search results; page itself did not expose readable lines to this tool.",
+    "displayed_item_count_as_indexed": 114,
+    "displayed_publication_date_as_indexed": "2025-04-26",
+    "observed_on": "2026-11-04",
+    "scope_limit": "The displayed collection count is not a demonstrated one-to-one inventory of Constitution Amendment Acts 1–106 and does not establish that all numbered Acts or commencement notifications are available.",
+    "title_as_indexed": "The Constitution (Amendment) Acts",
+    "url": "https://www.legislative.gov.in/documents"
+  },
+  "official_catalog_reference": "https://www.legislative.gov.in/documents",
+  "report_version": "1.0",
+  "scope": "Numbered Constitution Amendment Acts 1–106 absent from the local repository at generation time."
+}

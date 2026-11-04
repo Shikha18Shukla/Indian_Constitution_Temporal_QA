@@ -1,0 +1,578 @@
+{
+  "run_id": "20261104T011003813474Z-c7744ee9",
+  "mode": "live",
+  "dataset_id": "current_constitution_extraction_diagnostic_v1",
+  "question_set_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_evaluation_v1\\questions.json",
+  "question_set_sha256": "66171062e6ef5863adb13d55c7d03ef5a1fa8df2232782fe8534fccd532f6678",
+  "question_count": 100,
+  "questions": [
+    {
+      "question_id": "CT001",
+      "question": "What constitutional rule is stated under the topic Discharge President's functions other contingencies?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT002",
+      "question": "What does the provision discuss about amount authorised any law made accordance provisions?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT003",
+      "question": "What does the Ninth Schedule state about Madhya Pradesh Ceiling Agricultural Holdings Second Amendment?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT004",
+      "question": "What constitutional rule is stated under the topic Council Ministers aid advise President?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT005",
+      "question": "What does the provision discuss about laid before both Houses Parliament cease operate?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT006",
+      "question": "What does the provision discuss about estimates expenditure embodied annual financial statement show?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT007",
+      "question": "What does the provision discuss about all seats Legislative Assembly existence date coming?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT008",
+      "question": "Compare Article 243ZF (Continuance existing laws Municipalities) with Article 194 (Powers privileges etc Houses Legislatures members committees) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT009",
+      "question": "What does the Ninth Schedule state about Coal Mines Nationalisation Act Central Act Foreign?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT010",
+      "question": "What constitutional rule is stated under the topic Power Governor grant pardons etc suspend remit?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT011",
+      "question": "What does the First Schedule state about Assam territories immediately before commencement Constitution were?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT012",
+      "question": "What constitutional rule is stated under the topic Audit accounts co-operative societies?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT013",
+      "question": "What constitutional rule is stated under the topic Appointment district judges?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT014",
+      "question": "What constitutional rule is stated under the topic Effect failure comply give effect directions given?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT015",
+      "question": "What constitutional rule is stated under the topic Speaker Deputy Speaker not preside while resolution?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT016",
+      "question": "What constitutional rule is stated under the topic Savings?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT017",
+      "question": "What does the provision discuss about after Finance Commission has been constituted prescribed?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT018",
+      "question": "What does the Ninth Schedule state about Sreepadam Lands Enfranchisement Act Kerala Act?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT019",
+      "question": "What constitutional rule is stated under the topic Other provisions Ministers?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT020",
+      "question": "What does the Ninth Schedule state about Kerala Land Reforms Amendment Act Kerala Act?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT021",
+      "question": "What constitutional rule is stated under the topic Protection life personal liberty?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT022",
+      "question": "What constitutional rule is stated under the topic Powers privileges etc Houses Parliament members committees?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT023",
+      "question": "Compare Article 293 (Borrowing) with Article 17 (Abolition Untouchability) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT024",
+      "question": "What constitutional rule is stated under the topic Time holding election fill vacancy office President?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT025",
+      "question": "What does the provision discuss about Chairman Union Public Service Commission ineligible for?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT026",
+      "question": "What constitutional rule is stated under the topic Power extend functions Public Service Commissions?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT027",
+      "question": "What does the Ninth Schedule state about Gujarat Tenancy Laws Amendment Act Gujarat Act?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT028",
+      "question": "What constitutional rule is stated under the topic Oath affirmation Vice-President?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT029",
+      "question": "What does the Seventh Schedule state about Trade commerce foreign countries import export across?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT030",
+      "question": "What does the provision discuss about iii grants-in-aid Municipalities Consolidated Fund?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT031",
+      "question": "What does the provision discuss about case duties are leviable within any Union?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT032",
+      "question": "What does the provision discuss about case involves substantial question law general importance?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT033",
+      "question": "What constitutional rule is stated under the topic Rights Ministers Advocate-General respects Houses?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT034",
+      "question": "What does the provision discuss about law aforesaid deemed amendment Constitution for purposes?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT035",
+      "question": "What does the provision discuss about Nothing affect operation any existing law prevent?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT036",
+      "question": "What does the Seventh Schedule state about Subs Assam Reorganisation Meghalaya Act Fourth Sch?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT037",
+      "question": "Compare Article 6 (Rights citizenship certain persons who have migrated) with Article 208 (Rules procedure) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT038",
+      "question": "What does the provision discuss about may any time writing his hand addressed?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT039",
+      "question": "What does the provision discuss about operation executive authority Union extend giving directions?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT040",
+      "question": "What does the Ninth Schedule state about Rajasthan Colonisation Amendment Act Rajasthan Act?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT041",
+      "question": "What constitutional rule is stated under the topic Finance Commission?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT042",
+      "question": "What constitutional rule is stated under the topic Voting Houses power Houses act notwithstanding vacancies?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT043",
+      "question": "What constitutional rule is stated under the topic Appointment conditions office Judge High Court?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT044",
+      "question": "What does the provision discuss about who was born territory India?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT045",
+      "question": "What constitutional rule is stated under the topic Power Deputy Speaker other person perform duties?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT046",
+      "question": "What does the provision discuss about High Court for not have any powers?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT047",
+      "question": "What does the provision discuss about establishment separate development board for Hyderabad- Karnataka?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT048",
+      "question": "What constitutional rule is stated under the topic Interpretation?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT049",
+      "question": "What constitutional rule is stated under the topic Official language languages?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT050",
+      "question": "What does the provision discuss about body whether incorporated not wholly partially owned?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT051",
+      "question": "What constitutional rule is stated under the topic Power Legislature make provision respect elections Legislature?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT052",
+      "question": "What constitutional rule is stated under the topic Power President amend First Fourth Schedules certain?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT053",
+      "question": "What constitutional rule is stated under the topic Penalty for sitting voting before making oath?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT054",
+      "question": "What constitutional rule is stated under the topic Administrative tribunals?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT055",
+      "question": "What does the provision discuss about distribution between Municipalities net proceeds taxes duties?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT056",
+      "question": "What constitutional rule is stated under the topic Salaries etc Judges?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT057",
+      "question": "Compare Article 267 (Contingency Fund) with Article 119 (Regulation law procedure Parliament relation financial business) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT058",
+      "question": "What does the provision discuss about representatives each Council elected elected members Legislative?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT059",
+      "question": "What does the Second Schedule state about There paid Speaker House People Chairman Council?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT060",
+      "question": "What does the Third Schedule state about Subs ibid for Form III having been?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT061",
+      "question": "What does the provision discuss about Union Minister charge Law Justice Member officio?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT062",
+      "question": "What constitutional rule is stated under the topic National Commission for Backward Classes?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT063",
+      "question": "What constitutional rule is stated under the topic Powers authority responsibilities Panchayats?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT064",
+      "question": "What does the provision discuss about assign Municipality taxes duties tolls fees levied?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT065",
+      "question": "What constitutional rule is stated under the topic Decision questions disqualifications members?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT066",
+      "question": "What constitutional rule is stated under the topic Definition Money Bills?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT067",
+      "question": "Compare Article 58 (Qualifications for election President) with Article 302 (Power Parliament impose restrictions trade commerce intercourse) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT068",
+      "question": "What constitutional rule is stated under the topic Continuance existing laws?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT069",
+      "question": "What does the Second Schedule state about There also paid President Governors allowances were?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT070",
+      "question": "What does the provision discuss about Unless Parliament law otherwise provides after expiration?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT071",
+      "question": "What constitutional rule is stated under the topic Courts authorities officers continue function subject provisions?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT072",
+      "question": "What constitutional rule is stated under the topic Provision President?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT073",
+      "question": "What constitutional rule is stated under the topic Participation workers management industries?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT074",
+      "question": "Compare Article 241 (High Courts for Union territories) with Article 343 (Official language Union) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT075",
+      "question": "What constitutional rule is stated under the topic Seat Supreme Court?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT076",
+      "question": "Compare Article 390 (Money received raised expenditure incurred between commencement) with Article 39 (Certain principles policy followed) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT077",
+      "question": "What does the provision discuss about value preserve rich heritage our composite culture?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT078",
+      "question": "What does the Ninth Schedule state about Tamil Nadu Land Reforms Fixation Ceiling Land?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT079",
+      "question": "What does the provision discuss about rules proceedings Court for enforcement any rights?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT080",
+      "question": "What does the Ninth Schedule state about Tripura Land Revenue Land Reforms Act Central?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT081",
+      "question": "What does the Ninth Schedule state about Tamil Nadu Land Reforms Fixation Ceiling Land?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT082",
+      "question": "What does the Ninth Schedule state about Madhya Pradesh Ceiling Agricultural Holdings Amendment?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT083",
+      "question": "What does the Twelfth Schedule state about Public health sanitation conservancy solid waste management?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT084",
+      "question": "What does the provision discuss about member other than Chairman Public Service Commission?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT085",
+      "question": "What constitutional rule is stated under the topic Saving existing laws laws providing for monopolies?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT086",
+      "question": "What does the provision discuss about appropriation moneys out Consolidated Fund?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT087",
+      "question": "What constitutional rule is stated under the topic Special provisions disposal questions relating constitutional validity?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT088",
+      "question": "Compare Article 31A (Saving laws providing for acquisition estates etc) with Article 73 (Extent executive power Union) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT089",
+      "question": "What does the provision discuss about amendment Constitution may initiated only introduction Bill?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT090",
+      "question": "Compare Article 378 (Provisions Public Service Commissions) with Article 187 (Secretariat Legislature) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT091",
+      "question": "What does the provision discuss about Union Public Service Commission Public Service all?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT092",
+      "question": "What does the provision discuss about Not less than one-third total number seats?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT093",
+      "question": "What does the provision discuss about right guaranteed not suspended except otherwise provided?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT094",
+      "question": "What does the provision discuss about Without prejudice generality foregoing provision supreme command?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT095",
+      "question": "What constitutional rule is stated under the topic Appointment hoc Judges?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT096",
+      "question": "What constitutional rule is stated under the topic Supreme Court court record?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT097",
+      "question": "What does the Seventh Schedule state about Citizenship naturalisation aliens?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT098",
+      "question": "What constitutional rule is stated under the topic Committee for Metropolitan planning?",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT099",
+      "question": "Compare Article 24 (Prohibition employment children factories etc) with Article 264 (Interpretation) by their stated subjects.",
+      "reference_date": "2026-05-01"
+    },
+    {
+      "question_id": "CT100",
+      "question": "What does the Ninth Schedule state about Kerala Chitties Act Kerala Act?",
+      "reference_date": "2026-05-01"
+    }
+  ],
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "outputs": {
+    "A": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9\\system_A.jsonl",
+    "B": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9\\system_B.jsonl",
+    "C": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9\\system_C.jsonl"
+  },
+  "generation_model": "gemini-3.5-flash-lite",
+  "generation_settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 1024,
+    "request_timeout_seconds": 45,
+    "max_retries": 2,
+    "retry_backoff_seconds": 1.0
+  },
+  "current_text_index_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\full_corpus\\current_text_candidates.sqlite3",
+  "current_text_index_sha256": "47503ea3e71605df4abd5e5e6afe7fd1c1948cb167c4b9931d21990dce837974",
+  "static_index_snapshot": "current-text candidate index only; frozen index not used or rebuilt",
+  "canonical_dataset_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\canonical\\article_versions_pilot.json",
+  "canonical_dataset_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "temporal_dataset_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\canonical\\article_versions_pilot.json",
+  "temporal_dataset_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "answer_correctness": "not adjudicated: current-text passage set is from an unverified extraction layer",
+  "api_usage": "SDK token counts are recorded when present; otherwise unavailable",
+  "api_key_configured": true,
+  "started_at_utc": "2026-11-04T01:10:05.802Z",
+  "finished_at_utc": "2026-11-04T01:23:35.944Z",
+  "per_system_counts": {
+    "A": {
+      "completed": 69,
+      "failed": 31,
+      "abstained": 0
+    },
+    "B": {
+      "completed": 69,
+      "failed": 31,
+      "abstained": 0
+    },
+    "C": {
+      "completed": 0,
+      "failed": 0,
+      "abstained": 100
+    }
+  },
+  "answer_correctness_counts": {
+    "adjudicated": 0,
+    "not_adjudicated": 300
+  },
+  "system_b_retrieval": {
+    "all_targets_retrieved": 90,
+    "some_target_retrieved": 0,
+    "target_not_retrieved": 10
+  },
+  "citation_resolution_counts_system_b": {
+    "no_chunk_citations": 46,
+    "all_resolve_to_retrieved_chunks": 52,
+    "one_or_more_unresolved": 2
+  },
+  "system_c_temporal_status_counts": {
+    "expected_version_selected": 0,
+    "expected_verified_version_unavailable": 100,
+    "unexpected_selection_or_status": 0
+  },
+  "score_diagnostics_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9\\score_diagnostics.jsonl",
+  "run_directory": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9"
+}

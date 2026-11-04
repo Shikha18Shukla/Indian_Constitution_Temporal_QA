@@ -61,23 +61,22 @@ This is a hypothesis to investigate, not a conclusion presumed in advance. The s
 
 ## Academic Foundation: Base Research Paper
 
-**The exact academic base paper is not identifiable from the current repository.** The checked-in files contain no research-paper PDF, bibliography entry, DOI, author/title citation, research proposal, or literature-review document naming the paper. The generic RAG descriptions in the previous README do not establish which paper, if any, was used as the academic foundation.
-
-> **Citation required from the project author:** `[Full title; author(s); year; journal/conference or repository; DOI or official URL]`.
-
-This placeholder is intentional. No generic RAG paper is substituted or attributed to the project. Until the exact reference and source are supplied, this README cannot accurately summarize that paper’s research problem, findings, algorithms, equations, or adopted concepts.
+The project uses Rose Cymbler, Daniel Guez, and Laurent Fabre, “Temporal Misgrounding in Legal RAG: A Versioned-Corpus Benchmark for French Tax Law,” arXiv:2608.09393 (10 August 2026), as a methodological reference. The paper treats legal QA as date-indexed retrieval, builds a source-provenanced version corpus, compares parametric-only, static-current-corpus, and version-aware retrieval conditions, and scores its temporal track with deterministic answer nuggets plus retrieval-provenance checks. This project adapts those principles to Indian constitutional provisions, half-open legal intervals, and a separate evidence-coverage cutoff. It does not reproduce the French tax corpus, the paper’s 209-question expert-reviewed benchmark, its multi-model setup, or its statistical design. See [the methodology mapping](docs/base_paper_methodology_mapping.md) and [the paper PDF](https://arxiv.org/pdf/2608.09393).
 
 ### Original Base-Paper Architecture and Methodology
 
-The original paper’s architecture is **not documented here** because the paper has not been identified. A generic retrieval-and-generation diagram would risk misrepresenting the source. The placeholder below marks the missing source; it is not an architecture claim.
+The cited paper constructs a versioned legal corpus from official sources, conditions retrieval on the reference date, and evaluates retrieved-version provenance separately from answer content. The outline below summarizes only the principles relevant to this project; it is not a reproduction of the paper’s complete pipeline.
 
 ```mermaid
 flowchart LR
-    paper["Exact base-paper citation and source not present in repository"]
-    paper --> pending["Original architecture, methodology, algorithms, and findings require source inspection"]
+    source["Official legal source"] --> versions["Provenanced article versions"]
+    versions --> dates["Reference-date eligibility"]
+    dates --> evidence["Retrieve applicable version evidence"]
+    evidence --> answer["Generate grounded answer"]
+    answer --> scores["Score answer facts and retrieved-version provenance separately"]
 ```
 
-Once the paper is provided, replace this placeholder with a source-checked diagram of the paper’s actual components and data flow. Keep that diagram separate from the implemented project architecture below.
+This summary follows Sections 4–6 of the paper. The implemented Indian project architecture is documented separately below and in [the detailed mapping](docs/base_paper_methodology_mapping.md).
 
 ## Question Sources and Benchmark Construction
 
@@ -142,7 +141,7 @@ The implementation does **not** include exhaustive amendment coverage, adjudicat
 
 ## Proposed Temporal Legal QA Architecture
 
-The following diagrams describe the **implemented repository**, not the unidentified academic base paper.
+The following diagrams describe the **implemented repository**, not the base paper’s architecture or experiment.
 
 ### Data preparation and indexes
 
@@ -173,7 +172,7 @@ flowchart TD
     B --> sqlite["Frozen SQLite index"]
     sqlite --> Bctx["Static evidence context + chunk IDs"]
     Bctx --> gemini
-    api --> C["System C: identify explicit Article where possible"]
+    api --> C["System C: identify supported provision ID where possible"]
     C --> eligible{"verified + legal interval + evidence coverage?"}
     eligible -->|No| abstain["Explicit temporal abstention; no evidence to generator"]
     eligible -->|Yes| tindex["Temporal retrieval over eligible version passage(s)"]
@@ -219,7 +218,7 @@ System B does not receive a date argument in its retrieval function. The date is
 
 ### System C — Temporal RAG
 
-System C identifies an explicit Article identifier when possible, then loads the canonical dataset and validates it. It excludes records below the `verified` threshold, checks the legal interval `[effective_from, effective_to)`, checks inclusive evidence coverage, and only then creates/searches the temporal index. A candidate outside coverage is excluded even when `effective_to` is `null`. The temporal index uses the same embedding model and lexical/dense retrieval approach; it is built in memory from eligible versions and does not modify the Static RAG index.
+System C identifies explicit Article, clause/subclause or Schedule IDs where possible, then loads and validates the configured dataset. The Article pilot remains the default. A separate generic provision dataset contract is available at `processed/full_corpus/temporal_provision_versions.schema.json` for provision IDs such as `article:174/(1)` and `schedule:second/(1)`. This runtime capability does not mean histories for those provisions have been reconstructed. System C excludes records below the `verified` threshold, checks the legal interval `[effective_from, effective_to)`, checks inclusive evidence coverage, and only then creates/searches the temporal index. A candidate outside coverage is excluded even when `effective_to` is `null`. The temporal index uses the same embedding model and lexical/dense retrieval approach; it is built in memory from eligible versions and does not modify the Static RAG index.
 
 The generated context includes temporal citation IDs and the selected record’s provenance. If no verified version covers the date, a provision is not in force, coverage is absent/expired, or evidence is insufficient, System C records an abstention and does not send Article text to Gemini. It never silently falls back to the current Constitution text.
 
@@ -318,6 +317,9 @@ For the development run, the saved summary records mean wrapper execution of 5.7
 - PDF extraction and intermediate Article/amendment processing scripts are present.
 - A fixed source manifest, page-level static chunk metadata, SQLite index, and canonical version schemas/validator are present.
 - Two Article 174 versions are verified with bounded evidence coverage.
+- A reproducible extraction-only full-corpus inventory is available under [`processed/full_corpus/`](processed/full_corpus/). It contains 2,744 provision candidates, 506 Article identifier candidates (493 body-heading candidates plus 13 unresolved Contents entries), 1,368 heuristic clause/subclause candidates, 12 Schedule heading candidates and 858 heuristic Schedule-entry candidates. These are not counts of legally reviewed provisions.
+- The amendment register spans Act numbers 1–106. Eighteen PDFs are local (14 with text layers, four without), and 88 are missing. Three official-domain URL leads are recorded for Acts 1, 2 and 106, but none was downloaded or compared during the latest source-acquisition attempt; local DNS failed. The official catalogue's indexed count is not treated as complete Act coverage.
+- OCR remains unavailable in the current environment. The inventory preserves pages without text and labels unresolved headings rather than supplying guessed wording.
 - Article 21A and Article 45 records remain partially verified; no complete amendment history is claimed.
 
 ### Retrieval, generation, and provenance
@@ -333,7 +335,7 @@ For the development run, the saved summary records mean wrapper execution of 5.7
 
 ### Tests
 
-The repository’s most recently documented milestone is **95 passing Python tests** and a successful frontend production build. Re-run the commands below in your environment; test results are not a substitute for legal-source verification.
+The latest local verification passed **102 project tests**, **9 full-corpus inventory tests**, and **19 canonical-versioning tests**. Both development and prospective benchmark validators passed, and the frontend production build completed with TypeScript and Vite. These software checks are not a substitute for legal-source verification.
 
 ## Application and API
 
@@ -377,6 +379,7 @@ Interactive API documentation is available at [`http://127.0.0.1:8000/docs`](htt
 ├── frontend/                              # React + TypeScript + Vite + Tailwind UI
 ├── processed/
 │   ├── canonical/                          # Version schemas, records, ledger, validator
+│   ├── full_corpus/                        # Frozen extraction inventory, amendment register, unresolved evidence
 │   └── static_rag/index.sqlite3           # Frozen System B index used by default
 ├── raw/
 │   ├── amendments/                         # Selected amendment Act PDFs
@@ -513,7 +516,15 @@ Expected SHA-256: `9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38
 
 ## Limitations and Future Work
 
-- **Academic citation gap:** the exact base paper and its original architecture are absent. The paper title, authors, publication details, DOI/URL, and any claimed adopted methodology need author confirmation.
+### Local application and expanded current-text candidate retrieval
+
+Run the FastAPI and Vite interface using the commands in [DEPLOYMENT.md](DEPLOYMENT.md). The app uses the existing A/B/C systems. If the separate full-corpus candidate index exists, the web app uses it for System B; otherwise it uses the frozen 1,123-chunk index. The benchmark runner and System B CLI continue to use their existing frozen default unless explicitly configured. The new index is a distinct SQLite file and never overwrites the frozen snapshot.
+
+The expanded index is reproducibly built with `python -m systems.current_text_index`. It has 2,998 chunks from 2,731 text-bearing current Constitution extraction candidates across Article/clause/subclause/Schedule hierarchies; 13 textless candidates remain inventoried but are not embedded. Duplicate identifiers are retained as distinct source candidates; the builder flags replacement characters and found zero such characters in this index run. These are **not validated legal provisions**. No current candidate has undergone complete visual/legal verification, so this project currently has zero full-Constitution-validated provisions for a source-backed 100-question answer-quality benchmark. The seeded `generate_retrieval_probes.py` / `run_retrieval_probes.py` tools create/run retrieval-only diagnostics from unverified candidates; they do not evaluate A/C, legal answer correctness, or temporal retrieval.
+
+System C's natural-language provision routing compares question terms to extracted headings only. It supplies IDs for routing, never passage text. If heading matches are ambiguous or absent, System C abstains rather than searching every verified version; explicit Article/clause/Schedule references remain supported. See [DEPLOYMENT.md](DEPLOYMENT.md) for BGE model caching, persistent storage, Vercel/Render steps, and warnings.
+
+- **Methodology scope:** the base paper is identified and mapped in `docs/base_paper_methodology_mapping.md`; the Indian project adapts selected principles and does not claim exact reproduction.
 - **Narrow legal scope:** only Article 174 has two verified historical records. Four Article 21A/45 records remain partially verified and excluded by System C.
 - **Incomplete amendment coverage:** the repository contains selected amendment Acts, not a complete audited amendment sequence for every Article. Some PDFs have no extractable text and are excluded without OCR.
 - **Finite evidence endpoint:** Article 174 replacement evidence ends at 2026-05-01. This is an evidence cutoff, not a legal cessation date.
@@ -524,13 +535,13 @@ Expected SHA-256: `9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38
 - **Evaluation scope:** the held-out run has not been assigned a formal accuracy score file. Whole-development accuracy mixes current-text items and temporal abstentions; do not use it alone to claim a temporal benefit.
 - **No legal advice:** the system is a research prototype. A generated answer is not a substitute for checking the cited authoritative source or obtaining legal advice.
 
-Future work should first identify and cite the base research paper, obtain teacher review, independently verify more Article histories and their dates, improve run records to preserve retrieval/selector telemetry, and prospectively evaluate a broader set without changing the approved three-system comparison. New legal text and dates should be added only with source evidence.
+Future work should obtain teacher review, independently verify more Article histories and their dates, improve run records to preserve retrieval/selector telemetry, and prospectively evaluate a broader set without changing the approved three-system comparison. New legal text and dates should be added only with source evidence.
 
 ## References and Source Records
 
 ### Academic papers
 
-- **Base research paper:** **not identified in the repository**. Add the verified full citation and DOI/official URL here after the project author supplies it. No substitute paper is claimed.
+- **Base research paper:** Rose Cymbler, Daniel Guez, and Laurent Fabre, “Temporal Misgrounding in Legal RAG: A Versioned-Corpus Benchmark for French Tax Law,” arXiv:2608.09393, [paper PDF](https://arxiv.org/pdf/2608.09393). Methodology comparison only; exact reproduction is not claimed.
 - **Question-source paper:** no separate question-source paper was found. Benchmark source references point to primary constitutional and amendment documents as summarized above.
 
 ### Legal materials and research records

@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: indian-constitution-temporal-qa-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python deploy/start_backend.py
+    healthCheckPath: /api/health
+    disk:
+      name: temporal-qa-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.9
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL_NAME
+        value: gemini-3.5-flash-lite
+      - key: GENERATION_TEMPERATURE
+        value: "0.0"
+      - key: MAX_OUTPUT_TOKENS
+        value: "1024"
+      - key: GEMINI_REQUEST_TIMEOUT_SECONDS
+        value: "45"
+      - key: GEMINI_MAX_RETRIES
+        value: "2"
+      - key: GEMINI_RETRY_BACKOFF_SECONDS
+        value: "1.0"
+      - key: SYSTEM_B_MAX_CONTEXT_TOKENS
+        value: "4000"
+      - key: SYSTEM_B_INDEX_PATH
+        value: /var/data/current_text_candidates.sqlite3
+      - key: FASTEMBED_CACHE_PATH
+        value: /var/data/fastembed-cache
+      - key: WEBAPP_HISTORY_PATH
+        value: /var/data/comparison_history.jsonl
+      - key: CORS_ORIGINS
+        value: https://YOUR-PROJECT.vercel.app
+      - key: TEMPORAL_DATASET_PATH
+        value: processed/canonical/article_versions_pilot.json

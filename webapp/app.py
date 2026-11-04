@@ -9,17 +9,23 @@ import json
 import os
 from pathlib import Path
 import re
-import tempfile
 import threading
 import time
 from typing import Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from systems.generation_settings import GenerationSettings
-from systems.static_index import DEFAULT_EMBEDDING_MODEL, FastEmbedEncoder, SQLiteVectorIndex
+from systems.static_index import (
+    DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_FASTEMBED_CACHE_PATH,
+    FastEmbedEncoder,
+    SQLiteVectorIndex,
+)
+from systems.current_text_index import DEFAULT_CURRENT_TEXT_INDEX_PATH
 from systems.system_a import (
     RESULTS_PATH as SYSTEM_A_RESULTS,
     _validate_question,
@@ -35,13 +41,25 @@ from systems.system_c import (
     DEFAULT_TOP_K,
     RESULTS_PATH as SYSTEM_C_RESULTS,
     identify_article_numbers,
+    identify_provision_ids,
     run_experiment as run_system_c,
 )
-from systems.temporal_corpus import DEFAULT_DATASET_PATH, load_temporal_corpus
+from systems.temporal_corpus import configured_dataset_path, load_temporal_corpus
+from systems.provision_resolver import ProvisionResolver
+
+# Load non-secret application configuration before CORS and path constants are
+# initialized. The API key remains in the environment and is never displayed.
+try:
+    load_dotenv_file()
+except RuntimeError:
+    pass
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HISTORY_PATH = ROOT / "results" / "web_interface" / "comparison_history.jsonl"
+_history_config = os.getenv("WEBAPP_HISTORY_PATH", "").strip()
+HISTORY_PATH = Path(_history_config).expanduser() if _history_config else ROOT / "results" / "web_interface" / "comparison_history.jsonl"
+if _history_config and not HISTORY_PATH.is_absolute():
+    HISTORY_PATH = ROOT / HISTORY_PATH
 SYSTEM_RESULT_PATHS = {
     "A": SYSTEM_A_RESULTS,
     "B": SYSTEM_B_RESULTS,
@@ -86,6 +104,16 @@ app = FastAPI(
     version="1.0.0",
     description="Local interface for the existing Base LLM, Static RAG, and Temporal RAG systems.",
 )
+_cors_origins = [origin.strip() for origin in os.getenv(
+    "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173",
+).split(",") if origin.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
+)
 
 
 def _api_key_is_configured() -> bool:
@@ -118,9 +146,7 @@ def _embedding_model_cached(model_name: str = DEFAULT_EMBEDDING_MODEL) -> bool:
         repo_id = description.get("sources", {}).get("hf")
         if not repo_id:
             return False
-        cache_dir = Path(os.getenv(
-            "FASTEMBED_CACHE_PATH", str(Path(tempfile.gettempdir()) / "fastembed_cache"),
-        ))
+        cache_dir = Path(os.getenv("FASTEMBED_CACHE_PATH", str(DEFAULT_FASTEMBED_CACHE_PATH))).expanduser()
         repo_cache = cache_dir / repo_folder_name(repo_id=repo_id, repo_type="model")
         snapshots = repo_cache / "snapshots"
         if snapshots.is_dir():
@@ -147,13 +173,14 @@ def _health_systems() -> dict[str, bool]:
     fastembed_present = _module_available("fastembed")
     embedding_cached = fastembed_present and _embedding_model_cached()
     try:
-        static_index_available = DEFAULT_INDEX_PATH.is_file() and bool(
-            SQLiteVectorIndex(DEFAULT_INDEX_PATH, embedder=None).metadata
+        static_index_path = _configured_static_index_path()
+        static_index_available = static_index_path.is_file() and bool(
+            SQLiteVectorIndex(static_index_path, embedder=None).metadata
         )
     except Exception:
         static_index_available = False
     try:
-        load_temporal_corpus(DEFAULT_DATASET_PATH)
+        load_temporal_corpus(configured_dataset_path())
         temporal_data_available = True
     except Exception:
         temporal_data_available = False
@@ -161,6 +188,37 @@ def _health_systems() -> dict[str, bool]:
         "A": key_present and genai_present,
         "B": key_present and genai_present and embedding_cached and static_index_available,
         "C": key_present and genai_present and embedding_cached and temporal_data_available,
+    }
+
+
+def _configured_static_index_path() -> Path:
+    configured = os.getenv("SYSTEM_B_INDEX_PATH", "").strip()
+    if not configured:
+        if DEFAULT_CURRENT_TEXT_INDEX_PATH.is_file():
+            return DEFAULT_CURRENT_TEXT_INDEX_PATH
+        return DEFAULT_INDEX_PATH
+    path = Path(configured).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
+def _static_index_health_metadata() -> dict:
+    path = _configured_static_index_path()
+    try:
+        metadata = SQLiteVectorIndex(path, embedder=None).metadata
+    except Exception as exc:
+        return {"path": str(path), "available": False, "error": str(exc)}
+    candidate_index = any(
+        "candidate" in str(item.get("source_role", "")).casefold()
+        for item in metadata.get("source_manifest", [])
+    )
+    return {
+        "path": str(path),
+        "available": True,
+        "chunk_count": metadata.get("chunk_count"),
+        "corpus_snapshot": metadata.get("corpus_snapshot"),
+        "embedding_model": metadata.get("embedding_model"),
+        "legal_status_note": "Candidate index; extracted passages are not legally verified."
+        if candidate_index else None,
     }
 
 
@@ -173,20 +231,29 @@ def health():
         "all_systems_available": all_available,
         "systems_available": systems,
         "gemini_api_key_configured": _api_key_is_configured(),
+        "embedding_model": DEFAULT_EMBEDDING_MODEL,
+        "embedding_model_cached": _module_available("fastembed") and _embedding_model_cached(),
+        "static_index": _static_index_health_metadata(),
         "availability_note": "Checks local prerequisites and cached embedding files only; no API call or model download is attempted.",
     }
 
 
 @lru_cache(maxsize=1)
 def _get_static_index() -> SQLiteVectorIndex:
-    metadata = SQLiteVectorIndex(DEFAULT_INDEX_PATH, embedder=None).metadata
+    path = _configured_static_index_path()
+    metadata = SQLiteVectorIndex(path, embedder=None).metadata
     encoder = FastEmbedEncoder(metadata.get("embedding_model", DEFAULT_EMBEDDING_MODEL))
-    return SQLiteVectorIndex(DEFAULT_INDEX_PATH, encoder)
+    return SQLiteVectorIndex(path, encoder)
 
 
 @lru_cache(maxsize=1)
 def _get_temporal_corpus():
-    return load_temporal_corpus(DEFAULT_DATASET_PATH)
+    return load_temporal_corpus(configured_dataset_path())
+
+
+@lru_cache(maxsize=1)
+def _get_provision_resolver():
+    return ProvisionResolver.load()
 
 
 @lru_cache(maxsize=1)
@@ -195,7 +262,7 @@ def _get_encoder(model_name: str = DEFAULT_EMBEDDING_MODEL):
 
 
 def _read_latest_system_record(system: str, question_id: str) -> dict | None:
-    path = SYSTEM_RESULT_PATHS[system]
+    path = _configured_result_path(system)
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
     except OSError:
@@ -210,23 +277,44 @@ def _read_latest_system_record(system: str, question_id: str) -> dict | None:
     return None
 
 
+def _configured_result_path(system: str) -> Path:
+    variable = f"SYSTEM_{system}_RUNS_PATH"
+    configured = os.getenv(variable, "").strip()
+    if not configured:
+        return SYSTEM_RESULT_PATHS[system]
+    path = Path(configured).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
 def _run_selected_system(system: str, question: str, reference_date: str, question_id: str) -> dict:
     """Call one existing experiment function and return its persisted record."""
     _validate_question(question_id, question, reference_date)
     load_dotenv_file()
     settings = GenerationSettings.from_environment()
     api_key = os.getenv("GEMINI_API_KEY")
+    result_path = _configured_result_path(system)
     if system == "A":
-        return run_system_a(question_id, question, reference_date, settings, api_key)
+        return run_system_a(question_id, question, reference_date, settings, api_key, output_path=result_path)
     if system == "B":
         return run_system_b(
             question_id, question, reference_date, settings, api_key,
             index=_get_static_index(),
+            output_path=result_path,
         )
     if system == "C":
         corpus = _get_temporal_corpus()
         requested = identify_article_numbers(question)
-        eligible = corpus.select(reference_date, requested or None)
+        requested_provisions = identify_provision_ids(question)
+        provision_resolution = None
+        if not requested and not requested_provisions:
+            provision_resolution = _get_provision_resolver().resolve(question)
+        if provision_resolution and provision_resolution.get("status") != "resolved":
+            eligible = []
+        else:
+            routed_provisions = requested_provisions or (
+                list(provision_resolution.get("provision_ids", [])) if provision_resolution else []
+            )
+            eligible = corpus.select(reference_date, requested or None, routed_provisions or None)
         has_in_force_text = any(
             row.get("provision_status") == "in_force"
             and isinstance(row.get("text"), str)
@@ -237,6 +325,8 @@ def _run_selected_system(system: str, question: str, reference_date: str, questi
         return run_system_c(
             question_id, question, reference_date, settings, api_key,
             corpus=corpus, embedder=encoder, top_k=DEFAULT_TOP_K,
+            provision_resolution=provision_resolution,
+            output_path=result_path,
         )
     raise ValueError(f"Unsupported system: {system}")
 
@@ -290,6 +380,8 @@ def _format_system_result(system: str, record: dict | None, error: str | None, e
         "retrieval_used": record.get("retrieval_used"),
         "temporal_filtering_used": record.get("temporal_filtering_used"),
         "requested_article_identifier": record.get("requested_article_identifier"),
+        "requested_provision_ids": record.get("requested_provision_ids", []),
+        "provision_resolution": record.get("provision_resolution"),
         "selected_version_id": selected_ids[0] if len(selected_ids) == 1 else None,
         "selected_version_ids": selected_ids,
         "effective_dates": intervals,

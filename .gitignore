@@ -7,6 +7,9 @@ results/web_interface/comparison_history.jsonl
 frontend/node_modules/
 frontend/dist/
 frontend/.env.local
+processed/full_corpus/embedding_model_cache/
+processed/full_corpus/current_text_candidates.sqlite3
+processed/full_corpus/current_text_candidates.sqlite3.building
 
 # Large original source PDF (kept locally, not committed)
 /raw/sources/Constitution_of_India_English_1949.pdf

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -18,6 +19,8 @@ from systems.static_corpus import CorpusChunk
 
 DEFAULT_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 INDEX_SCHEMA_VERSION = "1"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_FASTEMBED_CACHE_PATH = PROJECT_ROOT / "processed" / "full_corpus" / "embedding_model_cache"
 
 
 class FastEmbedEncoder:
@@ -29,7 +32,11 @@ class FastEmbedEncoder:
         except ImportError as exc:
             raise RuntimeError("FastEmbed is required for System B; install requirements.txt") from exc
         self.model_name = model_name
-        self.model = TextEmbedding(model_name=model_name, threads=threads, cuda=False)
+        cache_dir = Path(os.getenv("FASTEMBED_CACHE_PATH", str(DEFAULT_FASTEMBED_CACHE_PATH))).expanduser()
+        self.cache_dir = cache_dir
+        self.model = TextEmbedding(
+            model_name=model_name, cache_dir=str(cache_dir), threads=threads, cuda=False,
+        )
 
     def embed_documents(self, texts: list[str]) -> list[np.ndarray]:
         return [np.asarray(vector, dtype=np.float32) for vector in self.model.passage_embed(texts)]
@@ -143,9 +150,15 @@ class SQLiteVectorIndex:
     def _explicit_article_numbers(question: str) -> list[str]:
         """Return explicit Article IDs without conflating a number and its suffix."""
         identifiers = []
-        pattern = re.compile(r"\b(?:article|art\.?)\s*(\d{1,3})\s*([a-z]?)\b", re.IGNORECASE)
+        # Inserted Article identifiers can contain multiple letters (for
+        # example 243ZF), and some use a hyphenated suffix (for example
+        # 243Z-I). Capture the whole token so it is not silently missed.
+        pattern = re.compile(
+            r"\b(?:article|art\.?)\s*(\d{1,3}[a-z]{0,3}(?:-[a-z])?)\b",
+            re.IGNORECASE,
+        )
         for match in pattern.finditer(question):
-            identifier = f"{match.group(1)}{match.group(2)}".upper()
+            identifier = match.group(1).upper()
             if identifier not in identifiers:
                 identifiers.append(identifier)
         return identifiers

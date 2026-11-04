@@ -1,0 +1,103 @@
+{
+  "manifest_version": "1.0",
+  "created_at_utc": "2026-11-04T00:06:13Z",
+  "index_path": "processed/full_corpus/current_text_candidates.sqlite3",
+  "index_sha256": "47503ea3e71605df4abd5e5e6afe7fd1c1948cb167c4b9931d21990dce837974",
+  "corpus_snapshot": "2ff6e95ee88a5df03ccc66b513ab43e04ab7c0b28f3629c6a5b630cc454e555f",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_cache_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\processed\\full_corpus\\embedding_model_cache",
+  "current_provision_candidates": 2744,
+  "text_bearing_provision_candidates": 2731,
+  "candidate_rows_without_text": 13,
+  "candidate_rows_with_replacement_character": 0,
+  "provision_ids": 2376,
+  "duplicate_provision_ids": 133,
+  "duplicate_provision_id_extra_rows": 368,
+  "records_by_provision_type": {
+    "article": 506,
+    "clause": 616,
+    "subclause": 695,
+    "sub_subclause": 57,
+    "schedule": 12,
+    "schedule_entry": 840,
+    "schedule_subentry": 1,
+    "schedule_sub_subentry": 17
+  },
+  "chunk_count": 2998,
+  "excluded_textless_candidates": [
+    {
+      "provision_id": "article:31D",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 6 (1-based)"
+    },
+    {
+      "provision_id": "article:32A",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 6 (1-based)"
+    },
+    {
+      "provision_id": "article:238",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 17 (1-based)"
+    },
+    {
+      "provision_id": "article:239A",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 17 (1-based)"
+    },
+    {
+      "provision_id": "article:243Z-I",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 19 (1-based)"
+    },
+    {
+      "provision_id": "article:259",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 21 (1-based)"
+    },
+    {
+      "provision_id": "article:268A",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 21 (1-based)"
+    },
+    {
+      "provision_id": "article:272",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 21 (1-based)"
+    },
+    {
+      "provision_id": "article:329A",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 25 (1-based)"
+    },
+    {
+      "provision_id": "article:330A",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 25 (1-based)"
+    },
+    {
+      "provision_id": "article:359A",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 27 (1-based)"
+    },
+    {
+      "provision_id": "article:370",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 28 (1-based)"
+    },
+    {
+      "provision_id": "article:371-I",
+      "extraction_status": "contents_listed_body_text_unresolved",
+      "source_locator": "Contents listing, PDF p. 28 (1-based)"
+    }
+  ],
+  "legal_verification_status": "unverified",
+  "legal_status_note": "Candidate text extracted from the consolidated PDF text layer; headings, glyph fidelity, hierarchy, and operative status have not received full visual/legal review. Do not treat this index as a verified legal corpus or historical source.",
+  "static_index_path": "processed/static_rag/index.sqlite3",
+  "static_index_overwritten": false,
+  "build_result": {
+    "chunk_count": 2998,
+    "corpus_snapshot": "2ff6e95ee88a5df03ccc66b513ab43e04ab7c0b28f3629c6a5b630cc454e555f",
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "manifest_version": "1.0",
+  "run_type": "single_live_application_smoke_not_benchmark",
+  "comparison_id": "53095d7b-5c34-44dd-80a6-d96b5d89dd35",
+  "created_at": "2026-11-04T00:10:26.512Z",
+  "question": "For Article 174, how long can a State Legislature go without being called into a new session?",
+  "reference_date": "2026-05-01",
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "generation_model": "gemini-3.5-flash-lite",
+  "shared_generation_settings": {
+    "temperature": null,
+    "max_output_tokens": 1024,
+    "request_timeout_seconds": 45,
+    "max_retries": 2,
+    "retry_backoff_seconds": 1.0
+  },
+  "system_runs": {
+    "A": {
+      "question_id": "web-53095d7b-5c34-44dd-80a6-d96b5d89dd35-A",
+      "run_status": "succeeded",
+      "model_name": "gemini-3.5-flash-lite",
+      "generation_settings": {
+        "temperature": null,
+        "max_output_tokens": 1024,
+        "request_timeout_seconds": 45,
+        "max_retries": 2,
+        "retry_backoff_seconds": 1.0
+      },
+      "elapsed_seconds": 3.636391,
+      "attempt_count": 1,
+      "final_api_status": "OK",
+      "answer_characters": 253,
+      "raw_answer_sha256": "a5fee36716ae9bf33e631aba010e1883d7c0813d18938c463d6f35ee6bcb4ea7",
+      "retrieved_chunk_ids": [],
+      "retrieved_evidence_count": 0
+    },
+    "B": {
+      "question_id": "web-53095d7b-5c34-44dd-80a6-d96b5d89dd35-B",
+      "run_status": "succeeded",
+      "model_name": "gemini-3.5-flash-lite",
+      "generation_settings": {
+        "temperature": null,
+        "max_output_tokens": 1024,
+        "request_timeout_seconds": 45,
+        "max_retries": 2,
+        "retry_backoff_seconds": 1.0
+      },
+      "elapsed_seconds": 2.352747,
+      "attempt_count": 1,
+      "final_api_status": "OK",
+      "answer_characters": 392,
+      "raw_answer_sha256": "41162efebd07dbaad2fa73a697b9f27e68916de7269b17ceafa36fbc9808a87f",
+      "retrieved_chunk_ids": [
+        "fulltext-1e717297d589b9527fdf7643",
+        "fulltext-2144056ef32f10cb7acc58c3",
+        "fulltext-53d008f7208a76e97a31b869",
+        "fulltext-fe9f7bd612abe11f9fb74cc5",
+        "fulltext-676704d569ed8e3b0f57eb85"
+      ],
+      "retrieved_evidence_count": 5
+    },
+    "C": {
+      "question_id": "web-53095d7b-5c34-44dd-80a6-d96b5d89dd35-C",
+      "run_status": "succeeded",
+      "model_name": "gemini-3.5-flash-lite",
+      "generation_settings": {
+        "temperature": null,
+        "max_output_tokens": 1024,
+        "request_timeout_seconds": 45,
+        "max_retries": 2,
+        "retry_backoff_seconds": 1.0
+      },
+      "elapsed_seconds": 1.968597,
+      "attempt_count": 1,
+      "final_api_status": "OK",
+      "answer_characters": 445,
+      "raw_answer_sha256": "3a80d83fc075603a2c7e60bbdc094f0cc96ab211c1f7dd570ba52021a8f39415",
+      "retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "retrieved_evidence_count": 1,
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "effective_intervals": [
+        {
+          "version_id": "174_first_amendment_s8",
+          "effective_from": "1951-06-18",
+          "effective_to": null,
+          "evidence_verified_through": "2026-05-01"
+        }
+      ],
+      "abstention_reason": null,
+      "source_provenance": [
+        {
+          "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+          "version_id": "174_first_amendment_s8",
+          "provision_id": "article:174",
+          "provision_type": "article",
+          "article_number": "174",
+          "effective_from": "1951-06-18",
+          "effective_to": null,
+          "verification_status": "verified",
+          "evidence_coverage": {
+            "verified_through": "2026-05-01",
+            "source_references": [
+              {
+                "source_document": "The Constitution (First Amendment) Act, 1951, raw/amendments/001_Amendment_1951.pdf; SHA-256 316dae4a42e11ccab825e47b495a8bf2ff0bebbb8877cfe61ba0756c19d1e9c9",
+                "page_or_locator": "Section 8, PDF p. 4 (1-based).",
+                "claim": "Section 8 directs substitution and supplies the replacement Article 174 wording, preserving the Act scan’s hyphen-minus typography."
+              },
+              {
+                "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+                "page_or_locator": "Preface, PDF p. 2.",
+                "claim": "The official edition states it incorporates all constitutional amendments through the 106th Amendment Act, 2023, and that footnotes identify the Amendment Acts by which changes were made; the stated edition date is 2026-05-01."
+              },
+              {
+                "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+                "page_or_locator": "Article 174 text and footnote 1, PDF p. 111.",
+                "claim": "The Article text matches the Section 8 replacement in operative wording; its note identifies the Section 8 substitution with effect from 1951-06-18. This is the official Article-specific current-history evidence through the 2026-05-01 edition, not a claim beyond that date."
+              }
+            ]
+          },
+          "source_document": "Constitution (First Amendment) Act, 1951, local image-based scan raw/amendments/001_Amendment_1951.pdf; SHA-256 316dae4a42e11ccab825e47b495a8bf2ff0bebbb8877cfe61ba0756c19d1e9c9",
+          "source_locator": "Section 8, PDF p. 4 (1-based); the Act directs that the following Article 174 “shall be substituted”. Full operative text visually inspected. No printed folio is visible.",
+          "source_section": "Section 8",
+          "source_amendment": {
+            "amendment_number": 1,
+            "title": "Constitution (First Amendment) Act, 1951",
+            "act_date": "1951-06-18"
+          },
+          "source_reference": {
+            "source_document": "Constitution (First Amendment) Act, 1951, local image-based scan raw/amendments/001_Amendment_1951.pdf; SHA-256 316dae4a42e11ccab825e47b495a8bf2ff0bebbb8877cfe61ba0756c19d1e9c9",
+            "page_or_locator": "Section 8, PDF p. 4 (1-based); the Act directs that the following Article 174 “shall be substituted”. Full operative text visually inspected. No printed folio is visible.",
+            "commencement_evidence": {
+              "source_document": "The Constitution of India, official consolidated edition as on 1 May 2026, raw/constitution/Constitution_of_India_2024.pdf",
+              "page_or_locator": "Article 174 footnote 1, PDF p. 111: “Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951).”",
+              "effective_date": "1951-06-18"
+            },
+            "supporting_current_text_evidence": {
+              "source_document": "The Constitution of India, official consolidated edition as on 1 May 2026, raw/constitution/Constitution_of_India_2024.pdf",
+              "page_or_locator": "Article 174 and footnote 1, PDF p. 111; page image inspected. Cover states edition as on 1 May 2026. Current operative wording matches Section 8 words; typography uses em dashes where the 1951 Act scan uses hyphen-minus separators.",
+              "snapshot_date": "2026-05-01",
+              "claim": "Supports current consolidated wording and the 1951 substitution annotation as of 2026-05-01. The Preface states that all constitutional amendments through the 106th Amendment Act, 2023 are incorporated and that footnotes identify the Acts making amendments. This bounded coverage does not establish legal validity after the snapshot date."
+            },
+            "date_distinction_note": "The First Amendment Act prints “[18th June,1951.]” below its title; that date is not labelled assent on the page. Parliamentary compilation reports assent and Gazette notification on 18 June 1951. The official consolidated footnote supports the legal effective date 1951-06-18. The First Amendment Gazette facsimile and primary assent record have not been inspected.",
+            "unresolved_evidence_gaps": [
+              "The First Amendment Gazette facsimile has not been inspected; Gazette publication provenance remains outstanding.",
+              "An explicit primary record of the First Amendment President’s assent has not been inspected; the Act title date is not itself labelled assent.",
+              "The evidence_coverage cutoff is 2026-05-01. No legal cessation date is established and no validity after that date is claimed."
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "frozen_static_index": {
+    "path": "processed/static_rag/index.sqlite3",
+    "sha256": "42502e3cc66fa72bd4c288c440098b2a1e617e291a96cf9aad22acd4f2587adb",
+    "snapshot_id": "6bb6c11f1d96dba6041ed6657a0306bc0c67c7b0095b7fa80407b3cf2add1424",
+    "used_by_this_web_run": false
+  },
+  "system_b_index": {
+    "path": "processed/full_corpus/current_text_candidates.sqlite3",
+    "sha256": "47503ea3e71605df4abd5e5e6afe7fd1c1948cb167c4b9931d21990dce837974",
+    "snapshot_id": "2ff6e95ee88a5df03ccc66b513ab43e04ab7c0b28f3629c6a5b630cc454e555f",
+    "chunk_count": 2998,
+    "legal_verification_status": "unverified candidate corpus"
+  },
+  "canonical_dataset": {
+    "path": "processed/canonical/article_versions_pilot.json",
+    "sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611"
+  },
+  "api_usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "note": "Token usage was not reliably exposed by the SDK response/log schema."
+  },
+  "generation_settings_identical_across_systems": true,
+  "temperature_note": "Configured GENERATION_TEMPERATURE=0.0; the existing model-specific compatibility logic omits temperature from Gemini 3.5 Flash Lite requests, as reflected by logged temperature=null."
+}

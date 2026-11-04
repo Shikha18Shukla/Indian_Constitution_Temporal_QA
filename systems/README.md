@@ -95,7 +95,22 @@ System B tests use temporary PDFs, deterministic mocked embeddings, and mocked g
 
 ## System C — Temporal RAG
 
-System C is a separate date-aware pipeline. It loads and validates `processed/canonical/article_versions_pilot.json` with the dataset schema and canonical semantic validator. **Only records whose `verification_status` is exactly `verified` are eligible** (`VERIFIED_STATUS_THRESHOLD` in `systems/temporal_corpus.py`). `partially_verified` and `unverified` records are excluded before the temporal index is built. The current four-record pilot remains useful for inspection, but all four records are partially verified, so it currently supplies no evidence to answer generation; System C abstains without calling Gemini.
+### Natural-language routing and current-text app index
+
+The web API uses `systems.provision_resolver.ProvisionResolver` only when a question has no explicit Article/clause/Schedule identifier. It compares against extracted titles/headings as routing metadata; unverified candidate titles never enter the evidence prompt. A unique heading match scopes the verified corpus to that provision. Ambiguous or unresolved heading matches produce a clear abstention, preventing an unrelated verified Article from being selected by default. System C still requires `verification_status == "verified"`, legal interval eligibility, and evidence coverage before retrieval.
+
+The separate `systems.current_text_index` builder indexes the text-bearing rows from `processed/full_corpus/provision_inventory.jsonl` into `processed/full_corpus/current_text_candidates.sqlite3` with the existing BGE model and SQLite schema. It records source SHA-256, PDF page(s), candidate ID, hierarchy, extraction status, replacement-glyph flags, and `legal_verification_status: unverified`. It refuses the frozen System B index path. The web app selects this candidate index when it exists, unless `SYSTEM_B_INDEX_PATH` specifies another index; the System B CLI and benchmark defaults remain unchanged. System B's candidate-index prompt warns that extracted passages are unverified, and the web UI exposes this status.
+
+For a reproducible retrieval-only probe suite (not gold-answer evaluation):
+
+```powershell
+python processed/full_corpus/generate_retrieval_probes.py --count 100 --seed 174
+python processed/full_corpus/run_retrieval_probes.py --top-k 5
+```
+
+These probes intentionally remain marked unverified and do not establish legal-answer correctness or historical performance. A source-reviewed full-Constitution QA benchmark cannot be generated until current provisions receive visual/legal verification.
+
+System C is a separate date-aware pipeline. By default it loads and validates `processed/canonical/article_versions_pilot.json` with the Article dataset schema and canonical semantic validator. It also accepts a separate generic dataset using `processed/full_corpus/temporal_provision_versions.schema.json` and dataset ID `indian-constitution-temporal-provisions-v1`; records use stable IDs such as `article:174/(1)` or `schedule:second/(1)`. **Only records whose `verification_status` is exactly `verified` are eligible** (`VERIFIED_STATUS_THRESHOLD` in `systems/temporal_corpus.py`). The two Article 174 versions are eligible only within their legal intervals and evidence cutoffs. The four Article 21A/45 records remain partially verified and are excluded before the temporal index is built. The full-corpus extraction inventory is not automatically converted into this generic legal-version dataset.
 
 For each question, the reference date is checked against the half-open interval `[effective_from, effective_to)`: start is inclusive, end is exclusive, and `effective_to: null` has no recorded end. Only the selected verified version records enter `TemporalArticleIndex`; date filtering therefore happens before chunk retrieval and ranking. An explicit Article identifier narrows this verified set first, including exact suffix matching (`21` is distinct from `21A`). Article chunks retain version ID, interval, verification status, source document, locator, amendment, and section. Multi-chunk versions are returned together for explicit Article questions and list/comprehensive questions. The temporal index uses the same `BAAI/bge-small-en-v1.5` CPU embedder and BM25 plus weighted RRF configuration as System B when eligible text exists; no new model is introduced. It builds its small selected-version index in memory and does not alter System B's fixed SQLite index.
 
@@ -104,13 +119,13 @@ For each question, the reference date is checked against the half-open interval 
 Run System C from the repository root:
 
 ```powershell
-python -m systems.system_c ask --question-id Q001 --reference-date 2011-01-01 --question "What does Article 21A provide?"
-python -m systems.system_c ask --question-id Q005 --reference-date 2011-01-01 --question "What is the purpose of Article 45?"
+python -m systems.system_c ask --question-id Q021 --reference-date 1951-06-17 --question "What did Article 174 provide on 17 June 1951?"
+python -m systems.system_c ask --question-id Q021 --reference-date 2026-05-02 --question "What does Article 174 provide?"
 ```
 
-The CLI accepts `--dataset-path`, `--embedding-model`, and `--top-k`. It uses the shared `.env` Gemini key and shared generation settings, and appends one success, failure, or abstention record to `results/system_c/runs.jsonl`. The run includes requested Article identifiers, selected version IDs and intervals, verification states, excluded candidate summaries, retrieved chunk IDs and provenance, model settings, abstention reason, and retrieval/generation timings. An abstention is logged and printed without a Gemini request.
+The CLI accepts `--dataset-path`, `--embedding-model`, and `--top-k`. An optional `TEMPORAL_DATASET_PATH` environment variable selects another validated temporal dataset for the CLI and API; relative paths resolve from the repository root. The default remains the canonical pilot. The generated full-corpus candidate dataset can also be selected with `TEMPORAL_DATASET_PATH=processed/full_corpus/provision_versions.json`, but its extracted records remain unverified and ineligible. The system uses the shared `.env` Gemini key and generation settings, and appends one success, failure, or abstention record to `results/system_c/runs.jsonl`. The run includes requested provision identifiers, selected version IDs and intervals, verification states, excluded candidate summaries, retrieved chunk IDs and provenance, model settings, abstention reason, and retrieval/generation timings. An abstention is logged and printed without a Gemini request.
 
-The canonical pilot is **not historical gold evidence**: its four records remain `partially_verified`, and System C will not answer from them. The unresolved issues documented in `processed/canonical/README.md` remain: original Constitution page evidence for Article 21A's prior absence, page-image verification of the Act and Gazette, and complete Article 45 history/source edition evidence. Verify these sources and change a record's status only through separate evidence review before expecting the corresponding historical dates to become answerable.
+System C supports Article, clause/subclause, and Schedule provision IDs when corresponding version records exist, including multiple explicit Article/Schedule references and hierarchical parent/child provision IDs. Article identifiers with inserted or hyphenated suffixes are retained. Only the two Article 174 records currently meet the verification threshold; Article 21A and Article 45 remain blocked by evidence gaps. The full-corpus inventory and its current-text/operation candidates are engineering data, not historical gold evidence. No clause or Schedule historical records have yet been legally reconstructed.
 
 Run all tests, including synthetic verified temporal fixtures:
 

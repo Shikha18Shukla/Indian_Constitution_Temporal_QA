@@ -110,6 +110,10 @@ def _format_evidence(position: int, hit) -> str:
         labels.append(f"article={metadata['article_number']}")
     if metadata.get("section_or_heading"):
         labels.append(f"heading={metadata['section_or_heading']}")
+    if metadata.get("legal_verification_status"):
+        labels.append(f"legal_verification_status={metadata['legal_verification_status']}")
+    if metadata.get("extraction_status"):
+        labels.append(f"extraction_status={metadata['extraction_status']}")
     return f"[Evidence {position} | {' | '.join(labels)}]\n{metadata['chunk_text']}"
 
 
@@ -149,6 +153,17 @@ def prepare_static_prompt(
         context = "[No retrieved passages fit within the configured context budget.]"
     elif not context:
         context = "[No passages were retrieved.]"
+    candidate_warning = ""
+    if any(
+        hit.metadata.get("legal_verification_status")
+        and hit.metadata.get("legal_verification_status") != "verified"
+        for hit in selected
+    ):
+        candidate_warning = (
+            "Corpus limitation: at least one retrieved provision is marked unverified extraction. "
+            "Its PDF text layer has not completed visual and legal review. State this limitation, "
+            "avoid presenting the extracted wording as fully verified, and do not supply missing wording.\n\n"
+        )
     prompt = (
         "Answer the Indian constitutional law question using the retrieved context below. "
         "Treat the retrieved passages as the only documentary evidence available. Cite each "
@@ -158,6 +173,7 @@ def prepare_static_prompt(
         "date is question context only: this is a fixed static corpus and passages have not been "
         "selected or filtered by effective date. Do not claim that a passage was legally in force "
         "on that date unless the provided passage itself establishes that fact.\n\n"
+        f"{candidate_warning}"
         f"Reference date: {reference_date}\n"
         f"Question: {question}\n\n"
         f"Retrieved context:\n{context}"

@@ -36,6 +36,25 @@ class WebApiTests(unittest.TestCase):
         self.assertFalse(result["all_systems_available"])
         self.assertEqual(result["systems_available"], {"A": True, "B": False, "C": True})
 
+    def test_local_frontend_cors_origin_is_configured(self):
+        middleware_config = next(item for item in web_api.app.user_middleware
+                                 if item.cls.__name__ == "CORSMiddleware")
+        self.assertIn("http://localhost:5173", middleware_config.kwargs["allow_origins"])
+        self.assertIn("GET", middleware_config.kwargs["allow_methods"])
+        self.assertIn("POST", middleware_config.kwargs["allow_methods"])
+        self.assertFalse(middleware_config.kwargs["allow_credentials"])
+
+    def test_web_app_prefers_expanded_candidate_index_when_present(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+
+        with TemporaryDirectory() as temporary:
+            candidate = Path(temporary) / "candidate.sqlite3"
+            candidate.touch()
+            with patch.dict("os.environ", {"SYSTEM_B_INDEX_PATH": ""}), \
+                    patch.object(web_api, "DEFAULT_CURRENT_TEXT_INDEX_PATH", candidate):
+                self.assertEqual(web_api._configured_static_index_path(), candidate)
+
     def test_compare_runs_only_selected_systems_and_saves_actual_result_shape(self):
         calls = []
 

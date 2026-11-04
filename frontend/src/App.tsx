@@ -74,7 +74,9 @@ function citationPage(evidence: Evidence | null): string {
 function CitationDisclosure({ citation }: { citation: SystemResult['citations'][number] }) {
   const evidence = citation.evidence
   const passage = evidence?.chunk_text || evidence?.text
-  const articleOrSection = evidence?.article_number
+  const articleOrSection = evidence?.provision_id
+    ? evidence.provision_id
+    : evidence?.article_number
     ? `Article ${evidence.article_number}`
     : evidence?.source_section || evidence?.section_or_heading
   const version = evidence?.version_id
@@ -162,8 +164,12 @@ function EvidenceItem({ evidence, index, context = false }: { evidence: Evidence
         {text ? <p className="whitespace-pre-wrap text-[13px] leading-6 text-slate-700">{text}</p> : <p className="text-xs italic text-slate-500">Passage text was not included in this record.</p>}
         <div className="mt-3 flex flex-wrap gap-2">
           {evidence.article_number && <MetaPill>Article {evidence.article_number}</MetaPill>}
+          {evidence.provision_id && <MetaPill>{evidence.provision_type || 'Provision'} {evidence.provision_id}</MetaPill>}
           {evidence.version_id && <MetaPill>Version {evidence.version_id}</MetaPill>}
           {evidence.verification_status && <MetaPill>{evidence.verification_status}</MetaPill>}
+          {evidence.legal_verification_status && <MetaPill>Legal text: {evidence.legal_verification_status}</MetaPill>}
+          {evidence.extraction_status && <MetaPill>Extraction: {evidence.extraction_status}</MetaPill>}
+          {evidence.text_integrity === 'replacement_character_present' && <MetaPill>Text contains replacement character</MetaPill>}
           {evidence.effective_from && <MetaPill>{evidence.effective_from} – {evidence.effective_to || 'open legal interval'}</MetaPill>}
         </div>
       </div>
@@ -177,6 +183,7 @@ function MetaPill({ children }: { children: ReactNode }) {
 
 function TemporalDetails({ result }: { result: SystemResult }) {
   if (result.system !== 'C') return null
+  const resolutionStatus = (result.provision_resolution as { status?: string } | null | undefined)?.status
   return (
     <div className="mt-4 rounded-xl border border-teal-100 bg-teal-50/65 p-4">
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.08em] text-teal-800"><Clock3 size={14} /> Temporal selection</div>
@@ -197,6 +204,7 @@ function TemporalDetails({ result }: { result: SystemResult }) {
         <p className="mt-3 text-xs leading-5 text-slate-600">No verified Article version was selected for this request.</p>
       )}
       {result.abstention_reason && <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900"><span className="font-bold">Abstention reason:</span> {result.abstention_reason}</div>}
+      {(resolutionStatus === 'ambiguous' || resolutionStatus === 'unresolved') && <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">The question did not identify one provision clearly. Please specify an Article, clause, or Schedule. Unverified heading candidates are used for routing only and were not used as answer evidence.</p>}
     </div>
   )
 }
@@ -381,6 +389,7 @@ export default function App() {
 
         {healthError && <div role="alert" className="mb-6 flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"><WifiOff size={17} /><div className="flex-1"><span className="font-bold">Backend connection failed.</span> {healthError}</div><button onClick={() => void refreshHealth()} className="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-bold hover:bg-white">Retry</button></div>}
         {health?.status === 'degraded' && <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-[13px] leading-5 text-amber-900"><TriangleAlert className="mt-0.5 shrink-0" size={16} /><p><span className="font-bold">Some systems are unavailable.</span> The backend reports prerequisites missing for one or more systems. Requests you select will still return explicit errors or abstentions; no substitute answer will be shown.</p></div>}
+        {health?.static_index?.legal_status_note && <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-[13px] leading-5 text-amber-900"><TriangleAlert className="mt-0.5 shrink-0" size={16} /><p><span className="font-bold">Current-text retrieval limitation.</span> {health.static_index.legal_status_note}</p></div>}
 
         <section aria-label="Experimental systems" className="mb-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {SYSTEMS.map((system) => <SystemOverviewCard key={system.id} system={system} available={health?.systems_available?.[system.id]} />)}

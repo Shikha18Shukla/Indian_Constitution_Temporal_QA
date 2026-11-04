@@ -17,12 +17,17 @@ export interface Evidence {
   source_section?: string
   page_number?: number | string
   article_number?: string
+  provision_id?: string
+  provision_type?: string
   version_id?: string
   effective_from?: string
   effective_to?: string | null
   evidence_coverage?: { verified_through?: string }
   evidence_verified_through?: string
   verification_status?: string
+  legal_verification_status?: string
+  extraction_status?: string
+  text_integrity?: string
   retrieval_score?: number
   [key: string]: unknown
 }
@@ -49,6 +54,8 @@ export interface SystemResult {
   retrieval_used?: boolean | null
   temporal_filtering_used?: boolean | null
   requested_article_identifier?: string | null
+  requested_provision_ids?: string[]
+  provision_resolution?: Record<string, unknown> | null
   selected_version_id?: string | null
   selected_version_ids: string[]
   effective_dates: EffectiveInterval[]
@@ -72,6 +79,14 @@ export interface HealthResponse {
   systems_available: Record<SystemId, boolean>
   gemini_api_key_configured: boolean
   availability_note?: string
+  static_index?: {
+    path?: string
+    available?: boolean
+    chunk_count?: number
+    corpus_snapshot?: string
+    embedding_model?: string
+    legal_status_note?: string | null
+  }
 }
 
 export interface CompareRequest {
