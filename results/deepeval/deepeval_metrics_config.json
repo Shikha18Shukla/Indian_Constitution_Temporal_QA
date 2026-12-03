@@ -1,0 +1,41 @@
+{
+  "config_id": "article174-deepeval-metrics-v1",
+  "judge_provider": "Gemini Developer API via DeepEval GeminiModel",
+  "judge_model_env": "DEEPEVAL_GEMINI_MODEL_NAME; defaults to GEMINI_MODEL_NAME and then the shared project default",
+  "judge_api_key_env": "GEMINI_API_KEY",
+  "judge_temperature": 0.0,
+  "eval_mode": "llm",
+  "thresholds": {
+    "ContextualPrecision": 0.7,
+    "ContextualRecall": 0.7,
+    "ContextualRelevancy": 0.7,
+    "AnswerRelevancy": 0.7,
+    "Faithfulness": 0.7,
+    "Correctness": 0.7,
+    "CitationSupport": 0.7
+  },
+  "faithfulness_penalize_ambiguous_claims": true,
+  "metric_semantics": {
+    "ContextualPrecision": "LLM-judged ranking quality of retrieved passages against question and expected answer; higher is better.",
+    "ContextualRecall": "LLM-judged degree to which actual retrieved context covers information in expected answer; higher is better.",
+    "ContextualRelevancy": "LLM-judged relevance of actual retrieved context to question; higher is better.",
+    "AnswerRelevancy": "LLM-judged relevance of generated answer to question; higher is better.",
+    "Faithfulness": "LLM-judged alignment of generated claims with actual retrieved context; ambiguous claims are penalized; higher is better.",
+    "Correctness": "G-Eval comparison to verified expected answer with omission and temporal/version mistakes penalized; screening signal, not legal verification; higher is better.",
+    "CitationSupport": "G-Eval over only the passages resolved from answer citation IDs, checking claim-level support; screening signal only and requires manual legal review; higher is better."
+  },
+  "temporal_checks": {
+    "method": "deterministic",
+    "threshold": 1.0,
+    "rule": "expected verified version must be selected; reference date must satisfy effective_from <= date < effective_to (or no recorded end); date must be <= inclusive verified_through; retrieved chunks must carry only the expected version ID"
+  },
+  "conventional_retrieval_metrics": {
+    "precision_at_k": "not computed unless benchmark gold passage IDs use the same index namespace and match retrieved IDs",
+    "recall_at_k": "not computed unless benchmark gold passage IDs use the same index namespace and match retrieved IDs"
+  },
+  "abstention_policy": "For this answerable 11-question set, a System C abstention is not a correct substantive answer and DeepEval answer metrics are not applicable. Record reason and temporal checks explicitly. Q032 is excluded as a separate expected coverage-control test.",
+  "per_question_pass": "All six applicable metric scores meet threshold and deterministic temporal checks pass. Otherwise fail; if a metric cannot be scored due to pipeline failure/abstention, label incomplete and do not count as a pass.",
+  "overall_pass_rate": "question-level passes divided by the fixed 11-question set; incomplete items remain in the denominator and are not passes",
+  "threshold_basis": "Predeclared before any DeepEval evaluation. 0.7 follows documented DeepEval metric usage examples and is used as a screening threshold, not a legal correctness standard.",
+  "no_posthoc_tuning": true
+}

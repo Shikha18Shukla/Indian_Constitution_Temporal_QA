@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import argparse
 import json
 from pathlib import Path
 
@@ -17,18 +18,20 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def validate() -> list[str]:
+def validate(data_dir: Path = DATA, phase0_manifest_path: Path | None = None) -> list[str]:
+    data_dir = Path(data_dir)
     errors: list[str] = []
     def load_json(name: str):
         try:
-            return json.loads((DATA / name).read_text(encoding="utf-8"))
+            path = Path(phase0_manifest_path) if name == "phase0_reproducibility_manifest.json" and phase0_manifest_path else data_dir / name
+            return json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"{name}: {exc}")
             return None
 
     def load_jsonl(name: str):
         try:
-            return [json.loads(line) for line in (DATA / name).read_text(encoding="utf-8").splitlines() if line.strip()]
+            return [json.loads(line) for line in (data_dir / name).read_text(encoding="utf-8").splitlines() if line.strip()]
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"{name}: {exc}")
             return []
@@ -191,8 +194,12 @@ def validate() -> list[str]:
         errors.append("Historical version status counts do not match provision_versions.json")
     if sum(status_counts.values()) != len(version_rows):
         errors.append("A version record has a missing or unsupported verification status")
-    if report.get("system_c_eligible_version_count") != status_counts["verified"]:
-        errors.append("System C eligible version count differs from verified record count")
+    runtime_dataset = report.get("runtime_temporal_dataset") or {}
+    expected_runtime_eligible = runtime_dataset.get("eligible_verified_version_count", status_counts["verified"])
+    if report.get("system_c_eligible_version_count") != expected_runtime_eligible:
+        errors.append("System C eligible version count differs from the recorded runtime verified dataset")
+    if "pilot_export_system_c_eligible_version_count" in report and report["pilot_export_system_c_eligible_version_count"] != status_counts["verified"]:
+        errors.append("Pilot export eligibility count differs from the copied pilot records")
     canonical_count = version_dataset.get("record_counts", {}).get("existing_canonical_records_copied_without_changes")
     if canonical_count != 6:
         errors.append("Full corpus version export does not preserve all six canonical pilot records")
@@ -220,7 +227,11 @@ def validate() -> list[str]:
 
 
 if __name__ == "__main__":
-    failures = validate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=DATA)
+    parser.add_argument("--phase0-manifest", type=Path)
+    args = parser.parse_args()
+    failures = validate(args.data_dir, args.phase0_manifest)
     if failures:
         print("Inventory validation FAILED")
         for failure in failures:

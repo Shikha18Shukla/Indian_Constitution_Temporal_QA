@@ -299,9 +299,9 @@ class SystemCTests(unittest.TestCase):
     def test_coverage_does_not_override_partially_verified_status(self):
         partial = version("21A", "partial-with-coverage", status="partially_verified")
         self.assertEqual(corpus(partial).select("2020-01-01", ["21A"]), [])
-        self.assertEqual(_temporal_abstention_reason(
-            corpus(partial).select_with_exclusions("2020-01-01", ["21A"])[1]
-        ), "no_verified_legal_version")
+        excluded = corpus(partial).select_with_exclusions("2020-01-01", ["21A"])[1]
+        self.assertEqual(_temporal_abstention_reason(excluded, "2020-01-01"),
+                         "historical_version_unverified")
 
     def test_assent_date_does_not_extend_the_effective_interval(self):
         inserted = version(
@@ -342,6 +342,22 @@ class SystemCTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "beyond evidence coverage"):
             TemporalArticleIndex([bounded], "2020-01-02")
 
+    def test_temporal_index_fails_closed_on_invalid_provision_state_and_provenance(self):
+        malformed = version(provision_status="not_in_force")
+        with self.assertRaisesRegex(ValueError, "invalid not_in_force state"):
+            TemporalArticleIndex([malformed], "2020-01-01")
+
+        malformed = version()
+        malformed["source_reference"] = {"source_document": "fixture only"}
+        with self.assertRaisesRegex(ValueError, "missing source provenance"):
+            TemporalArticleIndex([malformed], "2020-01-01")
+
+    def test_temporal_index_refuses_two_eligible_versions_for_same_provision(self):
+        first = version(version_id="first")
+        second = version(version_id="second", text="45. A conflicting second version.")
+        with self.assertRaisesRegex(ValueError, "multiple eligible versions"):
+            TemporalArticleIndex([first, second], "2020-01-01")
+
     def test_extended_independent_coverage_allows_retrieval_only_through_new_cutoff(self):
         extended = version("14", "14_extended", "14. Synthetic verified evidence.",
                            coverage_through="2024-12-31")
@@ -356,19 +372,19 @@ class SystemCTests(unittest.TestCase):
                          "beyond_evidence_coverage")
 
     def test_abstention_reason_distinguishes_temporal_exclusions(self):
-        self.assertEqual(_temporal_abstention_reason([]), "no_verified_legal_version")
+        self.assertEqual(_temporal_abstention_reason([]), "no_temporal_version_record")
         legal_miss = version(start="2020-01-01")
         self.assertEqual(_temporal_abstention_reason(
-            corpus(legal_miss).select_with_exclusions("2019-12-31", ["45"])[1]
+            corpus(legal_miss).select_with_exclusions("2019-12-31", ["45"])[1], "2019-12-31"
         ), "legal_interval_mismatch")
         no_coverage = version()
         no_coverage.pop("evidence_coverage")
         self.assertEqual(_temporal_abstention_reason(
-            corpus(no_coverage).select_with_exclusions("2020-01-01", ["45"])[1]
+            corpus(no_coverage).select_with_exclusions("2020-01-01", ["45"])[1], "2020-01-01"
         ), "missing_evidence_coverage")
         old_coverage = version(coverage_through="2019-12-31")
         self.assertEqual(_temporal_abstention_reason(
-            corpus(old_coverage).select_with_exclusions("2020-01-01", ["45"])[1]
+            corpus(old_coverage).select_with_exclusions("2020-01-01", ["45"])[1], "2020-01-01"
         ), "beyond_evidence_coverage")
 
     def test_system_c_logs_coverage_abstentions_and_skips_generation(self):
@@ -405,12 +421,25 @@ class SystemCTests(unittest.TestCase):
         )
         self.assertEqual(calls, [])
         self.assertTrue(result["abstention_status"])
-        self.assertEqual(result["abstention_reason"], "no_verified_legal_version")
+        self.assertEqual(result["abstention_reason"], "historical_version_unverified")
+        self.assertEqual(result["temporal_state"], "historical_version_unverified")
         self.assertEqual(result["selected_version_ids"], [])
         self.assertTrue(all(item["verification_status"] == "partially_verified"
                             for item in result["excluded_candidate_versions"]))
         logged = json.loads(output.read_text(encoding="utf-8").splitlines()[0])
         self.assertEqual(logged["run_status"], "abstained")
+
+    def test_missing_timeline_is_reported_without_claiming_provision_never_existed(self):
+        calls = []
+        result = run_experiment(
+            "Q-NO-TIMELINE", "What does Article 999 provide?", "2020-01-01",
+            GenerationSettings(), "test-key", corpus(),
+            generate=lambda *args: calls.append(args) or "must not run",
+            output_path=self.output_dir / "no-timeline.jsonl",
+        )
+        self.assertEqual(calls, [])
+        self.assertEqual(result["abstention_reason"], "no_temporal_version_record")
+        self.assertEqual(result["temporal_state"], "no_temporal_version_record")
 
     def test_ambiguous_natural_question_abstains_instead_of_using_all_verified_versions(self):
         calls = []
@@ -472,7 +501,8 @@ class SystemCTests(unittest.TestCase):
             generate=lambda *args: calls.append(args) or "must not run", output_path=output,
         )
         self.assertEqual(calls, [])
-        self.assertEqual(result["abstention_reason"], "selected_version_is_not_in_force_or_has_no_text")
+        self.assertEqual(result["abstention_reason"], "provision_not_in_force")
+        self.assertEqual(result["temporal_state"], "verified_not_in_force_state")
         self.assertEqual(result["retrieved_chunk_ids"], [])
 
     def test_verified_version_is_cited_and_only_eligible_text_reaches_generator(self):

@@ -2,7 +2,8 @@
   "manifest_version": "1.0",
   "experiment_name": "Indian Constitution Temporal QA final experimental phase readiness",
   "created_at_utc": "2026-10-31T07:29:19Z",
-  "readiness_status": "READY_FOR_EXPLICIT_LIVE_RUN; live run not performed",
+  "readiness_status": "SUPERSEDED; live runs completed 2026-10-31",
+  "superseded_note": "Retained as the pre-run readiness manifest. Development execution 20261031T073135193342Z-58165fa8 and held-out execution 20261031T084946583103Z-5efff8b3 completed on 2026-10-31. Test count below is historical; current project suite is 119 on Python 3.10.9.",
   "systems": [
     {
       "name": "System A",
@@ -198,7 +199,7 @@
   "validation": {
     "benchmark_validator": "passed: 32 questions, 25 suitable, 7 pending",
     "canonical_validator": "passed: 6 records",
-    "full_tests": "passed: 83 tests under tests/",
+    "full_tests": "passed: 83 tests under tests/ at manifest creation (historical; current suite 119 on Python 3.10.9)",
     "canonical_tests": "passed: 19 tests under processed/canonical/"
   },
   "live_execution_command": "C:\\Users\\shikh\\AppData\\Local\\Programs\\Python\\Python310\\python.exe benchmark/run_benchmark.py --live"

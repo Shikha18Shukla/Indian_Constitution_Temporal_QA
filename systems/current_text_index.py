@@ -274,6 +274,8 @@ def build_current_text_index(
         "created_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "index_path": index_path.relative_to(ROOT).as_posix() if index_path.is_relative_to(ROOT) else str(index_path),
         "index_sha256": _sha256(index_path),
+        "inventory_path": _label_path(inventory_path),
+        "inventory_sha256": inventory_hash,
         "corpus_snapshot": snapshot,
         "embedding_model": embedding_model,
         "embedding_cache_path": str(Path(os.getenv("FASTEMBED_CACHE_PATH", str(DEFAULT_FASTEMBED_CACHE_PATH))).resolve()),

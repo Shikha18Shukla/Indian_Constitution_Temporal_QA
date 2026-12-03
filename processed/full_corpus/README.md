@@ -49,9 +49,11 @@ Counts are extraction/inventory counts, not a claim that the Constitution has be
 - The official Legislative Department collection page is identified as `https://www.legislative.gov.in/documents`. Its indexed result displayed 114 collection items, but that count is not a verified catalogue of Acts 1–106. Three individual official-domain PDF URLs were discovered for Acts 1, 2 and 106; no PDF was downloaded from these URLs or compared with local files in this pass. The local acquisition attempt failed at DNS resolution (`No such host is known`), so the 88 missing Acts remain missing. No new Amendment Act was obtained.
 - OCR was unavailable in the current environment: neither a Tesseract executable nor a Python OCR package was present. No OCR was run or installed. The 355 consolidated Constitution pages without extractable text and four local amendment PDFs without a text layer remain unresolved.
 - `articles.json`: 274 rows; `articles_clean.json`: 421 rows. They share 272 IDs; 263 overlapping texts differ after whitespace collapse and 9 compare equal. Neither legacy dataset is treated as authoritative.
-- Existing canonical historical records: 6 across Articles 21A, 45 and 174; 2 verified Article 174 versions and 4 partially verified Article 21A/45 records. The new inventory does not change them.
+- The original pilot remains six records across Articles 21A, 45 and 174: 2 verified Article 174 versions and 4 partially verified Article 21A/45 records. A separate `processed/canonical/article_versions_verified.json` now adds 2 bounded, verified Article 85 records; see that file's provenance fields. The inventory/version-export counts below intentionally remain frozen from the six-record pilot build.
 
-The current `provision_versions.json` contains 2,910 records: 6 copied canonical records, 2,744 unverified current-text candidates (including the 13 null-text Contents placeholders), and 160 unverified amendment-version candidates. Only the two already verified Article 174 records are eligible for System C. The four partially verified Article 21A/45 records and all generated candidates remain excluded.
+The corrected Schedule parser run is kept separately under `processed/full_corpus/inventory_v2/`. It fixes the false Schedule boundary found on PDF page 323 without changing any legal verification status. The corrected candidate SQLite index is separately named `current_text_candidates_v2.sqlite3` and is not the default System B index.
+
+The original `provision_versions.json` contains 2,910 records: 6 copied canonical pilot records, 2,744 unverified current-text candidates (including the 13 null-text Contents placeholders), and 160 unverified amendment-version candidates. That generated export predates the separate Article 85 dataset; the runtime default is `article_versions_verified.json`, which makes two versions each for Articles 85 and 174 eligible for System C. The four partially verified Article 21A/45 records and all generated candidates remain excluded.
 
 `temporal_provision_versions.schema.json` and the generic dataset loader in `systems/temporal_corpus.py` provide a reviewed-version input contract for provision IDs such as `article:174/(1)` and `schedule:second/(1)`. This is a runtime/schema capability only: no generic Schedule or clause history has been reconstructed, and the inventory candidates are not accepted as verified historical records. Generic records still need exact source evidence, half-open intervals, and coverage provenance; System C continues to require `verification_status: verified` and a date within both legal validity and evidence coverage.
 
@@ -61,7 +63,7 @@ The amendment source register covers 106 numbered Acts: 18 local PDFs (14 with a
 
 `systems/current_text_index.py` builds `current_text_candidates.sqlite3` and `current_text_index_manifest.json`. It reads the current consolidated-text records from `provision_inventory.jsonl`, preserves duplicate candidates with stable per-row IDs and source/page/hierarchy metadata, and indexes 2,731 text-bearing candidates as 2,998 BGE chunks. The 13 textless Article candidates remain in the source inventory and are listed as excluded. Every indexed row is marked `legal_verification_status: unverified`; this index is not historical evidence and does not enter System C.
 
-The seeded retrieval-only probe run is in `diagnostics/`. It contains 100 probes (including Article comparisons, clauses/subclauses and Schedule candidates), a top-five retrieval trace, manifest and report. Its 89/100 target retrieval result and complete returned chunk source/page metadata are engineering diagnostics only. The probes have no gold answers because extraction candidates have not received legal/visual verification. They do not count as successful A/B/C answer tests.
+The original seeded retrieval-only probe run is in `diagnostics/`. Its original candidate index reported 89/100 targets in top five. A corrected v2 inventory/index and v3 rerun are separate: v2 has 3,004 chunks and v3 retrieves 91/100 target candidate IDs in top five, with complete top-five source/page metadata for 100/100 probes. These are diagnostics against unverified labels, not legal recall, answer correctness, or successful A/B/C tests. `RP082` remains incomplete at Ninth Schedule entry 229, and the RP036 target mapping needs review.
 
 Reproduce the local build and probe diagnostics from the project root:
 
@@ -69,6 +71,15 @@ Reproduce the local build and probe diagnostics from the project root:
 python -m systems.current_text_index --batch-size 32
 python processed/full_corpus/generate_retrieval_probes.py --count 100 --seed 174
 python processed/full_corpus/run_retrieval_probes.py --top-k 5
+```
+
+To reproduce the corrected inventory without overwriting v1, use:
+
+```powershell
+& 'C:\Users\shikh\AppData\Local\Programs\Python\Python310\python.exe' processed/full_corpus/build_inventory.py --output-dir processed/full_corpus/inventory_v2
+& 'C:\Users\shikh\AppData\Local\Programs\Python\Python310\python.exe' processed/full_corpus/validate_inventory.py --data-dir processed/full_corpus/inventory_v2 --phase0-manifest processed/full_corpus/phase0_reproducibility_manifest.json
+& 'C:\Users\shikh\AppData\Local\Programs\Python\Python310\python.exe' -m systems.current_text_index --inventory-path processed/full_corpus/inventory_v2/provision_inventory.jsonl --index-path processed/full_corpus/current_text_candidates_v2.sqlite3 --manifest-path processed/full_corpus/current_text_index_manifest_v2.json
+& 'C:\Users\shikh\AppData\Local\Programs\Python\Python310\python.exe' processed/full_corpus/run_retrieval_probes.py --probes processed/full_corpus/diagnostics/retrieval_probes.jsonl --index processed/full_corpus/current_text_candidates_v2.sqlite3 --top-k 5 --output processed/full_corpus/diagnostics/retrieval_probe_results_v3.jsonl --manifest processed/full_corpus/diagnostics/retrieval_probe_run_manifest_v3.json
 ```
 
 All current-text candidates, clauses, schedules and operation mappings remain unverified. This inventory does not create historical Article versions or feed the records to System C. The frozen Static RAG index is read and hashed only; it is not rebuilt or modified.

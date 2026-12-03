@@ -1,0 +1,12 @@
+{
+  "benchmark_path": "C:/Users/shikh/Desktop/Indian_Constitution_Temporal_QA/benchmark/questions.json",
+  "benchmark_sha256": "da991b43f616bbe9c48c56f7335ea09c5773d9a60e0fd02e362331202865ee1a",
+  "canonical_path": "C:/Users/shikh/Desktop/Indian_Constitution_Temporal_QA/processed/canonical/article_versions_pilot.json",
+  "canonical_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611",
+  "control_count": 1,
+  "control_dataset_id": "article174-evidence-cutoff-controls-v1",
+  "control_ids": [
+    "Q032"
+  ],
+  "control_snapshot_sha256": "7c05ae7d4810ae480df674a4f5f3868cd0b4023e2684f02c243b7aea4cea85a7"
+}

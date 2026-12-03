@@ -29,7 +29,7 @@
 - [x] Microsoft PowerPoint is not installed; LibreOffice Impress 25.8.4.2 converted the submitted deck to a 15-page PDF and the rendered pages were inspected. Artifact Tool import/layout validation also passes.
 
 ## Final validation
-- [x] Python 3.10 project suite: 102/102 tests pass; canonical suite: 19/19; full-corpus inventory suite: 9/9.
+- [x] Python 3.10.9 project suite: 119/119 tests pass; canonical suite: 19/19; full-corpus suite: 11/11 (9 inventory + 2 current-text evaluation). Python 3.11 currently reports 20 teardown PermissionError errors on temporary SQLite files, with no assertion failures.
 - [x] Development benchmark (32/25 eligible/7 pending) and prospective benchmark (10/10 eligible) validators pass.
 - [x] React production build passes TypeScript and Vite.
 - [x] Saved-run evaluation tables reconcile with 30 raw held-out records; 9 charts reviewed against their source metrics.

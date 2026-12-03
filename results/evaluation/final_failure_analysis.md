@@ -2,6 +2,8 @@
 
 ## Scope and method
 
+> **Status (2026-12-02):** Historical analysis. The adjudicated overlay has since resolved the issues below: Q021/C and Q026/C are correct, Q031/B is incorrect, and Q032 is `coverage_test_only`. Excluding Q032, adjudicated substantive accuracy is A 16/24, B 14/24, C 11/24. The section 4 recalculations (B 16/25, C 11/25 on the n=25 denominator) were not adopted; the adopted results use the n=24 adjudicated overlay. Original scores and raw outputs are unchanged.
+
 This is a read-only audit of the specified live run, its manifest/summary, the three per-system JSONL outputs, the final score CSV/JSON, the benchmark gold entries, and the matching native System B/C logs and retrieved chunks. No benchmark was rerun, no API call was made, and no existing score or raw output was changed.
 
 ## 1. System C generated refusals with wrapper status `completed`

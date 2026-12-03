@@ -51,14 +51,15 @@ Strict answer correctness requires all expected key facts and no material contra
 
 | Set and metric | A | B | C |
 |---|---:|---:|---:|
-| Development strict accuracy, eligible n=25 | 16/25 (64.0%) | 15/25 (60.0%) | 9/25 (36.0%) |
+| Development strict accuracy, frozen pre-adjudication, n=25 | 16/25 (64.0%) | 15/25 (60.0%) | 9/25 (36.0%) |
+| Development adjudicated substantive accuracy, n=24 (Q032 excluded) | 16/24 (66.7%) | 14/24 (58.3%) | 11/24 (45.8%) |
 | Development answered-only accuracy | 16/24 (66.7%) | 15/18 (83.3%) | 9/11 (81.8%) |
 | Prospective Q033–Q042 strict accuracy, n=10 | 5/10 (50.0%) | 2/10 (20.0%) | 6/10 (60.0%) |
 | Prospective answered-only accuracy | 5/9 (55.6%) | 2/5 (40.0%) | 6/7 (85.7%) |
 
-Strict answer accuracy is not temporal-validity accuracy. Differences in abstention rates affect answered-only denominators.
+Strict answer accuracy is not temporal-validity accuracy. Differences in abstention rates affect answered-only denominators. The n=25 row is the frozen pre-adjudication layer; the n=24 row is the authoritative adjudicated overlay. Q032 is a coverage control and is excluded from n=24.
 
-![Development strict answer accuracy](charts/answer_accuracy_development.png)
+![Frozen pre-adjudication development strict answer accuracy](charts/answer_accuracy_development.png)
 
 ![Development versus prospective accuracy](charts/development_vs_prospective.png)
 
@@ -74,7 +75,7 @@ Fully supported answer citation results for the same subset were B 3/11 and C 9/
 
 ### Abstentions and error analysis
 
-Development strict scoring includes 10 System C wrapper-level abstentions (nine questions without verified applicable versions and Q032 beyond evidence coverage) plus four completed outputs whose answer text refused. These are distinct. In the prospective run, wrappers completed all 30 runs; answer-content refusals were A 1, B 7 and C 3. C's refusals Q040–Q042 were evidence-limited because comparison questions required original text not available in the date-eligible replacement-only evidence.
+Development strict scoring includes 10 System C wrapper-level abstentions (nine questions without verified applicable versions and Q032 beyond evidence coverage) plus four completed outputs whose answer text refused. These are distinct. In the prospective run, wrappers completed all 30 runs; scored `content_refusal=True` counts were A 1, B 5 and C 3. Five B answers carry the flag (Q033, Q035, Q036, Q040, Q042); Q041 also says the original text is unavailable but is scored partial, and Q034 is scored `incorrect_wrong_version`. The earlier B 7 figure counted refusal-like language rather than the scored flag. C's refusals Q040–Q042 were evidence-limited because comparison questions required original text not available in the date-eligible replacement-only evidence.
 
 Observed issues include: A's wrong-version or unsupported historical claims; B retrieving consolidated replacement passages when original text was needed and refusing where context was inadequate; and C's inability to make a two-version comparison when its single-date retrieval provides only the eligible version. Correct version choice does not ensure complete generation.
 
@@ -119,7 +120,7 @@ The inventory builder and validator were rerun against the 20 local source PDFs.
 
 The local source inventory still contains 18 Amendment Act PDFs, of which 14 have a text layer and four do not; 88 numbered Acts from 1–106 remain absent. Three official-domain PDF URL discovery leads (Acts 1, 2 and 106) are recorded in `processed/full_corpus/amendment_source_coverage.json`; they were not downloaded or compared with local files. The local attempt failed at DNS resolution. The official collection page's indexed count of 114 is recorded as a collection-page observation only and does not establish complete coverage of numbered Acts 1–106. No OCR tool or Python OCR package was available, and no OCR was installed or run. See `processed/full_corpus/missing_amendment_sources.json`.
 
-The software checks passed: 102 project tests, nine full-corpus inventory tests, 19 canonical-versioning tests, the 32-question development validator (25 eligible, seven pending), the 10-question prospective Article 174 validator, and the React production build. The frozen Static RAG index remains SHA-256 `42502e3cc66fa72bd4c288c440098b2a1e617e291a96cf9aad22acd4f2587adb` with corpus snapshot `6bb6c11f1d96dba6041ed6657a0306bc0c67c7b0095b7fa80407b3cf2add1424`.
+The software checks passed on Python 3.10.9: 119 project tests, 11 full-corpus tests (9 inventory + 2 current-text evaluation), 19 canonical-versioning tests, the 32-question development validator (25 eligible, seven pending), the 10-question prospective Article 174 validator, and the React production build. Python 3.11 currently reports 20 teardown PermissionError errors on temporary SQLite files, with no assertion failures. The frozen Static RAG index remains SHA-256 `42502e3cc66fa72bd4c288c440098b2a1e617e291a96cf9aad22acd4f2587adb` with corpus snapshot `6bb6c11f1d96dba6041ed6657a0306bc0c67c7b0095b7fa80407b3cf2add1424`.
 
 The final submitted PowerPoint at `submission/Temporal_RAG_Result_Analysis.pptx` matches its Artifact Tool import/layout validation receipt (SHA-256 `b0b096355d77f8d83255880bf2e41ffc57423b7d85ab8efc7d4636420839a9b7`). The package checks recorded 15 slides, 15 speaker-note parts and five charts with zero structural/layout findings. Microsoft PowerPoint is not installed. LibreOffice Impress 25.8.4.2 successfully converted the submitted deck to a 15-page PDF after using an isolated profile; all pages were rendered and visually reviewed. Artifact Tool also imported and rendered all 15 slides. Native Microsoft PowerPoint opening therefore remains unverified.
 

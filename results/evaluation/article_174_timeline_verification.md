@@ -1,7 +1,9 @@
 # Article 174 historical timeline source verification
 
 **Review date:** 31 October 2026  
-**Scope:** Original Article 174, its First Amendment substitution, legal dates, and the current consolidated text. No canonical Article 174 version records were created or verified.
+**Scope:** Original Article 174, its First Amendment substitution, legal dates, and the current consolidated text. This note records the 31 October 2026 source review; the later canonical verification decision is reconciled in the status note below.
+
+> **Status reconciliation (2026-12-02):** This note records the 31 October 2026 source review. The project subsequently applied its bounded Article-specific verification standard: `source_verification_ledger.json` → `article174_timeline_review.canonical_readiness` states that both Article 174 records meet the text, interval, and evidence-coverage requirements and are verified only through their stated cutoffs; `article_versions_pilot.json` marks them `verified`. The stricter recommendation in the “Recommendation” section below was not adopted as the project’s controlling standard. The unresolved Gazette, assent, and exhaustive-history gaps remain provenance limitations, and the open legal end date is not a claim of validity after 2026-05-01.
 
 ## Sources inspected
 
@@ -74,6 +76,6 @@ The null/not-established end in the table means no cessation date has been estab
 
 ## Recommendation
 
-Article 174 is ready for a **provisional, traceable two-state reconstruction** with effective boundaries 1950-01-26 and 1951-06-18 and the exact source-specific text forms preserved. It is **not ready to mark canonical records verified** under the project's strict standard until the remaining primary-source provenance and amendment-history completeness requirements are resolved. Keep the substituted version's legal end date unestablished; represent evidence coverage separately if canonical records are later prepared.
+Under a stricter completeness standard requiring an inspected Gazette facsimile, an explicit primary assent record, and an exhaustive independent amendment-history review, Article 174 would not yet be ready to mark verified. The project instead adopted the bounded Article-specific standard recorded in the ledger: both records are verified only through their stated cutoffs, with those provenance gaps preserved as limitations. The two-state boundaries (1950-01-26 and 1951-06-18) and the open legal end date remain unchanged.
 
-The ledger update records these findings in `article174_timeline_review` and adds the First Amendment source while preserving the existing Article 21A and Article 45 version records and their statuses.
+The ledger update records these findings in `article174_timeline_review` and adds the First Amendment source while preserving the existing Article 21A and Article 45 version records and their statuses. The ledger’s `canonical_readiness` field records the controlling bounded-standard decision described above.

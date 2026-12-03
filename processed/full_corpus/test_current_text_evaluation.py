@@ -3,6 +3,8 @@ import hashlib
 import unittest
 
 from build_current_text_evaluation import build_evaluation_set
+from run_current_text_evaluation import CHUNK_CITATION
+from reconcile_citation_diagnostics import classify_citations
 
 
 def candidate(provision_id, text, page, **extra):
@@ -21,6 +23,18 @@ def candidate(provision_id, text, page, **extra):
 
 
 class CurrentTextEvaluationTests(unittest.TestCase):
+    def test_citation_pattern_counts_only_real_retrieval_chunk_ids(self):
+        answer = "Claim [fulltext-0123456789abcdef01234567], clause (a), list [1], fake [not-a-chunk]."
+        self.assertEqual(CHUNK_CITATION.findall(answer), ["fulltext-0123456789abcdef01234567"])
+        self.assertEqual(
+            classify_citations(answer, {"fulltext-0123456789abcdef01234567"}),
+            "all_resolve_to_retrieved_chunks",
+        )
+        self.assertEqual(
+            classify_citations("Claim [chunk-0123456789abcdef01234567].", set()),
+            "one_or_more_unresolved",
+        )
+
     def test_builds_exact_evidence_links_and_does_not_create_gold_answer(self):
         text = "Article 999. Example text."
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()

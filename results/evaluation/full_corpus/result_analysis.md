@@ -8,10 +8,13 @@ The project asks whether temporal, evidence-grounded retrieval can improve date-
 
 | Set / metric | System A | System B | System C |
 |---|---:|---:|---:|
-| Development strict answer accuracy, 25 eligible | 16/25 (64.0%) | 15/25 (60.0%) | 9/25 (36.0%) |
+| Development strict answer accuracy, frozen pre-adjudication, 25 eligible | 16/25 (64.0%) | 15/25 (60.0%) | 9/25 (36.0%) |
+| Development adjudicated substantive accuracy, n=24 (Q032 excluded) | 16/24 (66.7%) | 14/24 (58.3%) | 11/24 (45.8%) |
 | Development answered-only accuracy | 16/24 (66.7%) | 15/18 (83.3%) | 9/11 (81.8%) |
 | Article 174 temporal validity Q021–Q031 | 7/11 (63.6%) | 5/11 (45.5%) | 11/11 (100%) |
 | Prospective set strict answer accuracy, 10 questions | 5/10 (50.0%) | 2/10 (20.0%) | 6/10 (60.0%) |
+
+The first two development rows are the frozen pre-adjudication layer; the n=24 row is the authoritative adjudicated overlay (Q032 excluded).
 
 Abstentions are not counted as correct in strict accuracy. Answered-only metrics exclude answer-content refusals. C's ten run-level abstentions on the development set are mostly expected version-evidence gaps (Q001–Q009, plus Q032 cutoff); four additional C answers contain evidence-limitation refusals while wrappers completed. In the prospective run, all 30 wrappers completed, while three C responses declined the two-version comparison due to missing original text in eligible retrieved evidence.
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -13,7 +14,8 @@ from typing import Callable
 from uuid import uuid4
 
 from systems.generation_settings import GenerationSettings
-from systems.static_index import DEFAULT_EMBEDDING_MODEL, FastEmbedEncoder
+from systems.current_text_index import DEFAULT_CURRENT_TEXT_INDEX_PATH
+from systems.static_index import DEFAULT_EMBEDDING_MODEL, FastEmbedEncoder, SQLiteVectorIndex
 from systems.system_a import (
     ApiRequestError,
     MissingApiKeyError,
@@ -34,6 +36,7 @@ from systems.temporal_corpus import (
     load_temporal_corpus,
 )
 from systems.temporal_index import TemporalArticleIndex
+from systems.temporal_states import resolve_temporal_state
 from systems.provision_resolver import ProvisionResolver
 
 
@@ -87,41 +90,42 @@ def identify_provision_ids(question: str) -> list[str]:
     return found
 
 
-def build_temporal_prompt(question: str, reference_date: str, evidence: list) -> str:
-    blocks = []
-    for item in evidence:
-        metadata = item.metadata
-        interval_end = metadata["effective_to"] or "no recorded end date"
-        amendment = metadata.get("source_amendment")
-        source_reference = metadata["source_reference"]
-        boundary_evidence = []
-        for evidence_name in ("commencement_evidence", "end_boundary_evidence"):
-            evidence = source_reference.get(evidence_name)
-            if evidence:
-                boundary_evidence.append(
-                    f"{evidence_name}={evidence['source_document']} at {evidence['page_or_locator']} "
-                    f"(date={evidence['effective_date']})"
-                )
-        boundary_note = "; ".join(boundary_evidence)
-        provision_label = (
-            f"Article {metadata['article_number']}"
-            if metadata.get("article_number") else f"Provision {metadata.get('provision_id')}"
-        )
-        act_note = ""
-        if amendment:
-            act_note = (
-                f"; source Act assent date={amendment.get('act_date')} "
-                "(provenance only, not the effective date)"
+def _evidence_block(item) -> str:
+    metadata = item.metadata
+    interval_end = metadata["effective_to"] or "no recorded end date"
+    amendment = metadata.get("source_amendment")
+    source_reference = metadata["source_reference"]
+    boundary_evidence = []
+    for evidence_name in ("commencement_evidence", "end_boundary_evidence"):
+        boundary = source_reference.get(evidence_name)
+        if boundary:
+            boundary_evidence.append(
+                f"{evidence_name}={boundary['source_document']} at {boundary['page_or_locator']} "
+                f"(date={boundary['effective_date']})"
             )
-        blocks.append(
-            f"[{metadata['chunk_id']}] [Evidence | {provision_label} | "
-            f"version={metadata['version_id']} | interval=[{metadata['effective_from']}, {interval_end}) | "
-            f"evidence verified through={metadata['evidence_coverage']['verified_through']} inclusive | "
-            f"verification={metadata['verification_status']} | source={metadata['source_document']} | "
-            f"locator={metadata['source_locator']} | section={metadata.get('source_section')}"
-            f" | interval evidence={boundary_note}{act_note}]\n{metadata['chunk_text']}"
+    boundary_note = "; ".join(boundary_evidence)
+    provision_label = (
+        f"Article {metadata['article_number']}"
+        if metadata.get("article_number") else f"Provision {metadata.get('provision_id')}"
+    )
+    act_note = ""
+    if amendment:
+        act_note = (
+            f"; source Act assent date={amendment.get('act_date')} "
+            "(provenance only, not the effective date)"
         )
-    context = "\n\n".join(blocks)
+    return (
+        f"[{metadata['chunk_id']}] [Evidence | {provision_label} | "
+        f"version={metadata['version_id']} | interval=[{metadata['effective_from']}, {interval_end}) | "
+        f"evidence verified through={metadata['evidence_coverage']['verified_through']} inclusive | "
+        f"verification={metadata['verification_status']} | source={metadata['source_document']} | "
+        f"locator={metadata['source_locator']} | section={metadata.get('source_section')}"
+        f" | interval evidence={boundary_note}{act_note}]\n{metadata['chunk_text']}"
+    )
+
+
+def build_temporal_prompt(question: str, reference_date: str, evidence: list) -> str:
+    context = "\n\n".join(_evidence_block(item) for item in evidence)
     return (
         "Answer the Indian constitutional law question using only the verified, date-eligible "
         "Article-version evidence below. The reference date determines which version applies. "
@@ -131,6 +135,58 @@ def build_temporal_prompt(question: str, reference_date: str, evidence: list) ->
         "temporal evidence is insufficient. Act assent dates shown in provenance are not effective dates.\n\n"
         f"Reference date: {reference_date}\nQuestion: {question}\n\n"
         f"Verified temporal evidence:\n{context}"
+    )
+
+
+def build_comparison_prompt(
+    question: str, first_date: str, second_date: str,
+    first_evidence: list, second_evidence: list,
+) -> str:
+    """Prompt for an explicit two-date comparison; each side is separately gated."""
+    first_context = "\n\n".join(_evidence_block(item) for item in first_evidence)
+    second_context = "\n\n".join(_evidence_block(item) for item in second_evidence)
+    return (
+        "Compare the Indian constitutional position on the two dates using only the verified, "
+        "date-eligible evidence below. Each date's evidence was selected independently; do not "
+        "use a version from one date to answer the other. State the position on each date, then "
+        "the differences and continuities. Cite each supporting passage with its exact evidence "
+        "ID in square brackets. If either side lacks sufficient verified evidence, say so for "
+        "that date and do not infer the missing text. Act assent dates are provenance, not "
+        "effective dates.\n\n"
+        f"Question: {question}\n\n"
+        f"=== FIRST DATE {first_date} ===\n{first_context}\n\n"
+        f"=== SECOND DATE {second_date} ===\n{second_context}"
+    )
+
+
+def build_unverified_current_text_prompt(
+    question: str, reference_date: str, hits: list,
+) -> str:
+    """Prompt for the opt-in fallback: unverified current text, never temporal law."""
+    blocks = []
+    for hit in hits:
+        metadata = hit.metadata
+        label = (
+            f"Article {metadata['article_number']}"
+            if metadata.get("article_number") else f"Provision {metadata.get('provision_id')}"
+        )
+        blocks.append(
+            f"[{metadata['chunk_id']}] [UNVERIFIED CURRENT TEXT | {label} | "
+            f"snapshot as of={metadata.get('snapshot_as_of')} | "
+            f"source={metadata.get('source_document')} | locator={metadata.get('source_locator')}]\n"
+            f"{metadata['chunk_text']}"
+        )
+    context = "\n\n".join(blocks)
+    return (
+        "The verified temporal corpus has no eligible version for the requested date. The "
+        "passages below are unverified current-text extraction from the consolidated edition. "
+        "They may not reflect the law on the requested date and must never be presented as a "
+        "verified historical version. Use them only to describe current text, explicitly label "
+        "the answer as based on unverified current text, and do not assert that it applied on "
+        "the requested date. Cite each passage with its exact evidence ID in square brackets. "
+        "If the passages do not support an answer, say so.\n\n"
+        f"Requested date: {reference_date}\nQuestion: {question}\n\n"
+        f"Unverified current-text evidence:\n{context}"
     )
 
 
@@ -150,10 +206,30 @@ def _eligible_log_fields(versions: list[dict]) -> tuple[list[str], list[dict], l
     )
 
 
-def _temporal_abstention_reason(excluded: list[dict]) -> str:
-    """Classify why no requested candidate was eligible for this date."""
+def _temporal_abstention_reason(
+    excluded: list[dict], reference_date: str | None = None,
+) -> str:
+    """Classify missing evidence without claiming that an unrecorded provision never existed."""
+    if not excluded:
+        return "no_temporal_version_record"
     verified = [row for row in excluded if row.get("verification_status") == "verified"]
     if not verified:
+        unverified = [row for row in excluded if row.get("verification_status") in {
+            "partially_verified", "unverified",
+        }]
+        if reference_date:
+            try:
+                day = date.fromisoformat(reference_date)
+            except ValueError:
+                day = None
+            if day is not None and any(
+                (start := _safe_date(row.get("effective_from"))) is not None
+                and day >= start
+                and (row.get("effective_to") is None
+                     or ((end := _safe_date(row.get("effective_to"))) is not None and day < end))
+                for row in unverified
+            ):
+                return "historical_version_unverified"
         return "no_verified_legal_version"
     legal_candidates = [row for row in verified if row.get("exclusion_reason") != "legal_interval_mismatch"]
     if not legal_candidates:
@@ -164,6 +240,55 @@ def _temporal_abstention_reason(excluded: list[dict]) -> str:
     if "beyond_evidence_coverage" in reasons:
         return "beyond_evidence_coverage"
     return "no_verified_legal_version"
+
+
+def _safe_date(value: object) -> date | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed if parsed.isoformat() == value else None
+
+
+def _temporal_state(reason: str | None, eligible: list[dict], evidence: list) -> str:
+    """Expose the kind of evidence state without confusing it with answer correctness."""
+    if evidence:
+        return "verified_text"
+    statuses = {row.get("provision_status") for row in eligible}
+    if statuses == {"not_in_force"}:
+        return "verified_not_in_force_state"
+    if statuses == {"omitted"}:
+        return "verified_omitted_state"
+    if reason == "historical_version_unverified":
+        return "historical_version_unverified"
+    if reason in {"missing_evidence_coverage", "beyond_evidence_coverage"}:
+        return "evidence_unavailable"
+    if reason == "no_temporal_version_record":
+        return "no_temporal_version_record"
+    if reason == "legal_interval_mismatch":
+        return "no_version_for_reference_date"
+    if reason:
+        return "temporal_evidence_unavailable"
+    return "verified_text_unavailable"
+
+
+def _selected_state_abstention_reason(eligible: list[dict], evidence: list) -> str | None:
+    if evidence or not eligible:
+        return None
+    statuses = {row.get("provision_status") for row in eligible}
+    if statuses == {"not_in_force"}:
+        return "provision_not_in_force"
+    if statuses == {"omitted"}:
+        return "provision_omitted"
+    if any(
+        row.get("provision_status") == "in_force"
+        and not (isinstance(row.get("text"), str) and row["text"].strip())
+        for row in eligible
+    ):
+        return "verified_version_has_no_text"
+    return "insufficient_verified_evidence"
 
 
 def _resolve_without_explicit_identifier(question: str) -> dict:
@@ -190,9 +315,25 @@ def run_experiment(
     top_k: int = DEFAULT_TOP_K,
     timestamp: str | None = None,
     provision_resolution: dict | None = None,
+    comparison_date: str | None = None,
+    fallback_index=None,
 ) -> dict:
-    """Run one temporal QA experiment; date/status filtering precedes retrieval."""
+    """Run one temporal QA experiment; date/status filtering precedes retrieval.
+
+    ``comparison_date`` adds an independently gated second date. ``fallback_index``
+    is opt-in and may only supply explicitly unverified current text when no
+    verified version is eligible; it never upgrades that text to law.
+    """
     _validate_question(question_id, question, reference_date)
+    if comparison_date is not None:
+        try:
+            parsed_comparison = date.fromisoformat(comparison_date)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("comparison_date must be a valid YYYY-MM-DD date") from exc
+        if parsed_comparison.isoformat() != comparison_date:
+            raise ValueError("comparison_date must use YYYY-MM-DD format")
+        if comparison_date == reference_date:
+            raise ValueError("comparison_date must differ from reference_date")
     requested = identify_article_numbers(question)
     explicit_provisions = identify_provision_ids(question)
     resolution = provision_resolution
@@ -202,6 +343,7 @@ def run_experiment(
         list(resolution.get("provision_ids", []))
         if resolution and resolution.get("status") == "resolved" else []
     )
+    candidate_records = corpus.candidates_for(requested or None, requested_provisions or None)
     resolution_failed = bool(
         not requested and not explicit_provisions and resolution
         and resolution.get("status") in {"ambiguous", "unresolved"}
@@ -211,11 +353,20 @@ def run_experiment(
     retrieval_started = time.perf_counter()
     if resolution_failed:
         eligible, excluded = [], []
+        comparison_eligible, comparison_excluded = [], []
     else:
         eligible, excluded = corpus.select_with_exclusions(
             reference_date, requested or None, requested_provisions or None,
         )
+        comparison_eligible, comparison_excluded = (
+            corpus.select_with_exclusions(
+                comparison_date, requested or None, requested_provisions or None,
+            ) if comparison_date else ([], [])
+        )
     selected_ids, intervals, statuses = _eligible_log_fields(eligible)
+    comparison_ids, comparison_intervals, comparison_statuses = _eligible_log_fields(
+        comparison_eligible
+    )
     evidence = []
     index = TemporalArticleIndex(eligible, reference_date, embedder=embedder)
     if eligible:
@@ -223,23 +374,65 @@ def run_experiment(
             question, top_k=top_k, article_numbers=requested or None,
             provision_ids=requested_provisions or None,
         )
+    comparison_evidence = []
+    if comparison_eligible:
+        comparison_index = TemporalArticleIndex(
+            comparison_eligible, comparison_date, embedder=embedder,
+        )
+        comparison_evidence = comparison_index.search(
+            question, top_k=top_k, article_numbers=requested or None,
+            provision_ids=requested_provisions or None,
+        )
+
+    fallback_hits = []
+    fallback_used = False
+    if (
+        not resolution_failed and not evidence and not comparison_date
+        and fallback_index is not None
+    ):
+        try:
+            fallback_hits = list(fallback_index.search(question, top_k=top_k))
+        except Exception:
+            fallback_hits = []
+        fallback_used = bool(fallback_hits)
     retrieval_elapsed = round(time.perf_counter() - retrieval_started, 6)
     retrieval_completed_at = _utc_timestamp()
 
     if resolution_failed:
         reason = "provision_ambiguous" if resolution.get("status") == "ambiguous" else "provision_unresolved"
-    elif requested and not eligible:
-        reason = _temporal_abstention_reason(excluded)
-    elif not eligible:
-        reason = _temporal_abstention_reason(excluded)
-    elif any(row["provision_status"] != "in_force" for row in eligible) and not evidence:
-        reason = "selected_version_is_not_in_force_or_has_no_text"
+    elif comparison_date and not eligible:
+        reason = _temporal_abstention_reason(excluded, reference_date)
+    elif comparison_date and not comparison_eligible:
+        reason = "comparison_date_has_no_verified_version"
+    elif comparison_date and not evidence:
+        reason = _selected_state_abstention_reason(eligible, evidence) or "insufficient_verified_evidence"
+    elif comparison_date and not comparison_evidence:
+        reason = (
+            _selected_state_abstention_reason(comparison_eligible, comparison_evidence)
+            or "comparison_date_has_no_verified_evidence"
+        )
+    elif not eligible and not fallback_used:
+        reason = _temporal_abstention_reason(excluded, reference_date)
+    elif not eligible and fallback_used:
+        reason = None
+    elif eligible and not evidence:
+        reason = _selected_state_abstention_reason(eligible, evidence)
     elif not evidence:
         reason = "insufficient_verified_evidence"
     else:
         reason = None
 
-    prompt = build_temporal_prompt(question, reference_date, evidence) if evidence else None
+    if comparison_date and evidence and comparison_evidence:
+        prompt = build_comparison_prompt(
+            question, reference_date, comparison_date, evidence, comparison_evidence,
+        )
+    elif fallback_used and reason is None:
+        prompt = build_unverified_current_text_prompt(question, reference_date, fallback_hits)
+    elif evidence:
+        prompt = build_temporal_prompt(question, reference_date, evidence)
+    else:
+        prompt = None
+    logged_evidence = fallback_hits if fallback_used else evidence
     record = {
         "question_id": question_id,
         "question": question,
@@ -254,27 +447,43 @@ def run_experiment(
         "effective_intervals": intervals,
         "verification_statuses": statuses,
         "excluded_candidate_versions": excluded,
+        "comparison_reference_date": comparison_date,
+        "comparison_selected_version_ids": comparison_ids,
+        "comparison_effective_intervals": comparison_intervals,
+        "comparison_verification_statuses": comparison_statuses,
+        "comparison_excluded_candidate_versions": comparison_excluded,
         "retrieval_method": (
-            "explicit Article metadata selection within verified date-eligible versions"
-            if requested and evidence else (
-                "BM25 and exact cosine RRF over verified date-eligible versions"
-                if embedder is not None else "BM25 lexical retrieval over verified date-eligible versions"
+            "unverified_current_text_fallback"
+            if fallback_used else (
+                "explicit Article metadata selection within verified date-eligible versions"
+                if requested and evidence else (
+                    "BM25 and exact cosine RRF over verified date-eligible versions"
+                    if embedder is not None else "BM25 lexical retrieval over verified date-eligible versions"
+                )
             )
         ),
-        "retrieved_chunk_ids": [item.metadata["chunk_id"] for item in evidence],
+        "fallback_used": fallback_used,
+        "fallback_verification_status": "unverified_current_text" if fallback_used else None,
+        "retrieved_chunk_ids": [item.metadata["chunk_id"] for item in logged_evidence],
+        "comparison_retrieved_chunk_ids": [
+            item.metadata["chunk_id"] for item in comparison_evidence
+        ],
         "retrieved_chunks": [
-            {**item.metadata, "retrieval_score": item.score, "article_match": item.article_match,
-             "dense_score": item.dense_score, "dense_rank": item.dense_rank,
-             "lexical_rank": item.lexical_rank, "hybrid_score": item.hybrid_score}
-            for item in evidence
+            {**item.metadata, "retrieval_score": item.score,
+             "article_match": getattr(item, "article_match", False),
+             "dense_score": getattr(item, "dense_score", None),
+             "dense_rank": getattr(item, "dense_rank", None),
+             "lexical_rank": getattr(item, "lexical_rank", None),
+             "hybrid_score": getattr(item, "hybrid_score", None)}
+            for item in logged_evidence
         ],
         "source_provenance": [
             {key: item.metadata.get(key) for key in (
                 "chunk_id", "version_id", "provision_id", "provision_type", "article_number", "effective_from", "effective_to",
                 "verification_status", "evidence_coverage", "source_document", "source_locator", "source_section",
-                "source_amendment", "source_reference",
+                "source_amendment", "source_reference", "snapshot_as_of",
             )}
-            for item in evidence
+            for item in logged_evidence
         ],
         "prompt": prompt,
         "raw_answer": None,
@@ -287,8 +496,8 @@ def run_experiment(
             "max_retries": settings.max_retries,
             "retry_backoff_seconds": settings.retry_backoff_seconds,
         },
-        "retrieval_used": bool(evidence),
-        "temporal_filtering_used": True,
+        "retrieval_used": bool(evidence or comparison_evidence or fallback_hits),
+        "temporal_filtering_used": not fallback_used,
         "web_access_used": False,
         "retrieval_started_at": retrieval_started_at,
         "retrieval_completed_at": retrieval_completed_at,
@@ -297,6 +506,21 @@ def run_experiment(
         "generation_elapsed_seconds": None,
         "abstention_status": reason is not None,
         "abstention_reason": reason,
+        "temporal_state": (
+            "unverified_current_text_fallback" if fallback_used
+            else _temporal_state(reason, eligible, evidence)
+        ),
+        "comparison_temporal_state": (
+            _temporal_state(
+                _temporal_abstention_reason(comparison_excluded, comparison_date)
+                if not comparison_eligible else (
+                    _selected_state_abstention_reason(comparison_eligible, comparison_evidence)
+                    if not comparison_evidence else None
+                ),
+                comparison_eligible,
+                comparison_evidence,
+            ) if comparison_date else None
+        ),
         "attempt_count": 0,
         "final_status": "not_attempted",
         "final_api_status": None,
@@ -305,6 +529,23 @@ def run_experiment(
         "run_status": "abstained" if reason else "failed",
         "error_message": None,
     }
+    record["temporal_resolution"] = resolve_temporal_state(
+        reference_date, candidate_records, eligible, evidence, reason,
+    )
+    if comparison_date is not None:
+        comparison_candidates = corpus.candidates_for(
+            requested or None, requested_provisions or None,
+        )
+        record["comparison_temporal_resolution"] = resolve_temporal_state(
+            comparison_date, comparison_candidates, comparison_eligible,
+            comparison_evidence, (
+                _temporal_abstention_reason(comparison_excluded, comparison_date)
+                if not comparison_eligible else (
+                    _selected_state_abstention_reason(comparison_eligible, comparison_evidence)
+                    if not comparison_evidence else None
+                )
+            ),
+        )
 
     if reason:
         record["raw_answer"] = (
@@ -364,6 +605,9 @@ def main(argv=None) -> int:
     ask.add_argument("--question-id", help="Benchmark question ID; generated if omitted")
     ask.add_argument("--question", required=True)
     ask.add_argument("--reference-date", required=True, help="YYYY-MM-DD date used for half-open interval selection")
+    ask.add_argument("--comparison-date", default=None, help="Optional second YYYY-MM-DD date for a two-date comparison")
+    ask.add_argument("--allow-unverified-fallback", action="store_true",
+                     help="When no verified version is eligible, allow labelled unverified current text")
     ask.add_argument("--top-k", type=_positive_int, default=DEFAULT_TOP_K)
     ask.add_argument("--dataset-path", type=Path, default=None)
     ask.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
@@ -392,9 +636,33 @@ def main(argv=None) -> int:
             row["provision_status"] == "in_force" and isinstance(row.get("text"), str)
             and row["text"].strip() for row in date_eligible
         )
+        if args.comparison_date and provision_resolution and provision_resolution.get("status") != "resolved":
+            comparison_eligible = []
+        elif args.comparison_date:
+            comparison_eligible = corpus.select(
+                args.comparison_date, requested or None,
+                (requested_provisions or (list(provision_resolution.get("provision_ids", []))
+                 if provision_resolution else [])) or None,
+            )
+            has_text = has_text or any(
+                row["provision_status"] == "in_force" and isinstance(row.get("text"), str)
+                and row["text"].strip() for row in comparison_eligible
+            )
         # Load the same small CPU embedding model as System B only when there is
-        # verified, in-force, date-eligible text to retrieve.
-        encoder = FastEmbedEncoder(args.embedding_model) if has_text else None
+        # text to retrieve, or when the labelled fallback is explicitly enabled.
+        encoder = (
+            FastEmbedEncoder(args.embedding_model)
+            if has_text or args.allow_unverified_fallback else None
+        )
+        fallback_index = None
+        if args.allow_unverified_fallback:
+            fallback_path = Path(DEFAULT_CURRENT_TEXT_INDEX_PATH)
+            if not fallback_path.is_file():
+                raise ValueError(
+                    f"Unverified current-text index not found: {fallback_path}; "
+                    "build it with systems/current_text_index.py"
+                )
+            fallback_index = SQLiteVectorIndex(fallback_path, encoder)
         result = run_experiment(
             question_id=question_id,
             question=args.question,
@@ -405,6 +673,8 @@ def main(argv=None) -> int:
             embedder=encoder,
             top_k=args.top_k,
             provision_resolution=provision_resolution,
+            comparison_date=args.comparison_date,
+            fallback_index=fallback_index,
         )
     except (ValueError, MissingApiKeyError, RateLimitError, ApiRequestError, RuntimeError, OSError) as exc:
         print(f"System C error: {exc}", file=sys.stderr)

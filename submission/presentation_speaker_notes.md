@@ -27,7 +27,7 @@ The local pipeline retains source PDF, page and extracted text; maps amendment-o
 The development benchmark has 32 records: 25 eligible and seven pending. The later Article 174 set has ten cases. Metrics must be separated: strict answer correctness, temporal validity, citation support, and abstention. No tokens/cost were recorded; latency is wrapper execution time.
 
 ## Slide 9 — Development accuracy
-Strict correctness: A 16/25, B 15/25, C 9/25. These counts include abstentions as not correct. Answered-only results differ because of different refusal rates; they should not be treated as directly equivalent without that caveat. The 10 C run-level abstentions and content refusals are separate categories.
+Strict correctness: A 16/25, B 15/25, C 9/25. These are the frozen pre-adjudication scores; the adjudicated n=24 overlay excluding Q032 is A 16/24, B 14/24, C 11/24, and slide 11 reports the adjudicated temporal subset. These counts include abstentions as not correct. Answered-only results differ because of different refusal rates; they should not be treated as directly equivalent without that caveat. The 10 C run-level abstentions and content refusals are separate categories.
 
 ## Slide 10 — Prospective Article 174 run
 The successful prospective execution is `20261031T084946583103Z-5efff8b3`: ten runs per system, 30 completed, zero failed. Strict answer correctness from conservative manual adjudication: A 5/10, B 2/10, C 6/10. This is a prospective question set, not a blinded independent test.
@@ -36,7 +36,7 @@ The successful prospective execution is `20261031T084946583103Z-5efff8b3`: ten r
 On the development Article 174 subset Q021–Q031, temporal validity was A 7/11, B 5/11, C 11/11. Citation support in that subset: B 3/11 and C 9/11; A has no citations by design. C’s held-out evidence IDs map to expected versions, but runner JSONL did not preserve independent selector telemetry. Do not conflate selected version with answer correctness.
 
 ## Slide 12 — Errors and refusals
-Discuss baseline wrong-version and unsupported-extra-claim examples, Static RAG's inability to surface original wording in some questions, and C's Q040–Q042 evidence-limited refusals when comparison required a second version. Appropriate abstention is safe behavior, but it is not a substantive correct answer.
+Discuss baseline wrong-version and unsupported-extra-claim examples, Static RAG's inability to surface original wording in some questions, and C's Q040–Q042 evidence-limited refusals when comparison required a second version. Appropriate abstention is safe behavior, but it is not a substantive correct answer. The held-out scored content-refusal flags are A 1, B 5, C 3; B Q041 is a partial answer with refusal-like wording, and B Q034 is scored wrong-version.
 
 ## Slide 13 — Completion and limitations
 There are 2,910 records in the candidate version dataset: two verified Article 174 versions, four partially verified canonical records for Articles 21A/45, and 2,904 unverified current-text/event candidates. This is not whole-Constitution historical coverage. The static index is 1,123 chunks and remains frozen.

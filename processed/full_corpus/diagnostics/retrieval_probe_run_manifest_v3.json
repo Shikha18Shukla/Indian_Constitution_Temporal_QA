@@ -1,0 +1,17 @@
+{
+  "created_at_utc": "2026-12-03T09:57:34Z",
+  "probe_sha256": "89dc46f1c87b7cb58865f3f416a2839bde87a1f65858604ca291b5d8369d64a1",
+  "index_sha256": "0c5251d3a2c25dad99d6237907654cca3f4dc60bea8a9aa7a0973b34274132fa",
+  "corpus_snapshot": "461354254bffc6f8fb482a615b8626adc02fbf392d057422666ca99a9f77fc96",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "top_k": 5,
+  "probe_count": 100,
+  "target_retrieved_count": 91,
+  "target_retrieval_rate": 0.91,
+  "queries_with_complete_top_k_chunk_provenance": 100,
+  "answer_correctness": "not evaluated; probes derive from unverified extraction candidates",
+  "systems_tested": [
+    "System B retrieval component only"
+  ],
+  "results_file": "processed\\full_corpus\\diagnostics\\retrieval_probe_results_v3.jsonl"
+}

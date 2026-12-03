@@ -564,9 +564,9 @@
     "target_not_retrieved": 10
   },
   "citation_resolution_counts_system_b": {
-    "no_chunk_citations": 46,
+    "no_chunk_citations": 47,
     "all_resolve_to_retrieved_chunks": 52,
-    "one_or_more_unresolved": 2
+    "one_or_more_unresolved": 1
   },
   "system_c_temporal_status_counts": {
     "expected_version_selected": 0,
@@ -574,5 +574,6 @@
     "unexpected_selection_or_status": 0
   },
   "score_diagnostics_path": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9\\score_diagnostics.jsonl",
-  "run_directory": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9"
+  "run_directory": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\full_corpus\\current_text_runs\\20261104T011003813474Z-c7744ee9",
+  "citation_resolution_rule": "Only exact [chunk-<24 hex>] and [fulltext-<24 hex>] IDs are citations; clause/list labels in brackets are ignored. An ID resolves only when present in that question's retrieved_chunks."
 }

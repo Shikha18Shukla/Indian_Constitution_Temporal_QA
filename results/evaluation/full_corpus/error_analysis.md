@@ -2,13 +2,13 @@
 
 ## Development benchmark
 
-The final development run has 25 eligible questions. Strict counts from the frozen summary are A 16/25, B 15/25, and C 9/25. These are answer correctness scores, not temporal validity scores.
+The final development run has 25 eligible questions. Strict counts from the frozen summary are A 16/25, B 15/25, and C 9/25. The adjudicated overlay excluding Q032 gives A 16/24, B 14/24, C 11/24; these are not the frozen n=25 counts. These are answer correctness scores, not temporal validity scores.
 
 On Article 174 temporal questions Q021–Q031, adjudicated temporal validity is A 7/11, B 5/11, and C 11/11. C's selected-version claim is supported by the citation-ID audit; the benchmark wrapper did not persist separate selector telemetry. System B's five answer-content refusals and retrieval gaps on the original version limit its result. Its citations were all resolved where present, with 14 fully supported and 4 partially supported among 18 citation-bearing answers in the full development set.
 
 ## Prospective Article 174 set
 
-Run `20261031T084946583103Z-5efff8b3` completed 30/30 system-question executions, with zero run failures and zero wrapper-level abstentions. The raw wrappers recorded content refusals separately: A 1, B 7, C 3. C's Q040–Q042 refusals are appropriate evidence-limited responses: those questions request comparisons with original Article 174, while the date-eligible retrieved replacement version alone cannot support the original side. A's Q042 uncertainty and B's seven refusals are content-level behavior, not runner failures.
+Run `20261031T084946583103Z-5efff8b3` completed 30/30 system-question executions, with zero run failures and zero wrapper-level abstentions. The scored `content_refusal` flags were A 1, B 5, C 3. Five B answers carry the flag (Q033, Q035, Q036, Q040, Q042); Q041 also contains refusal-like language but is scored partial, and Q034 is scored `incorrect_wrong_version`. The earlier B 7 figure counted refusal-like language rather than the scored flag. C's Q040–Q042 refusals are appropriate evidence-limited responses: those questions request comparisons with original Article 174, while the date-eligible retrieved replacement version alone cannot support the original side. A's Q042 uncertainty and B's five flagged refusals are content-level behavior, not runner failures.
 
 Manual strict answer judgments in `heldout_per_question_scores.csv` use all required key facts and no material contradiction. They score A 5/10, B 2/10, C 6/10. C's date-version evidence IDs map to the expected version for all ten dates, but that proxy does not show that C can answer two-version comparison questions. Citation completeness and B top-k recall cannot be fully reconstructed from wrapper JSONL.
 

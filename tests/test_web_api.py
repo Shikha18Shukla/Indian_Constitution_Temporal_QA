@@ -44,16 +44,15 @@ class WebApiTests(unittest.TestCase):
         self.assertIn("POST", middleware_config.kwargs["allow_methods"])
         self.assertFalse(middleware_config.kwargs["allow_credentials"])
 
-    def test_web_app_prefers_expanded_candidate_index_when_present(self):
-        from tempfile import TemporaryDirectory
-        from pathlib import Path
+    def test_web_app_defaults_to_the_frozen_static_index(self):
+        with patch.dict("os.environ", {"SYSTEM_B_INDEX_PATH": ""}):
+            self.assertEqual(web_api._configured_static_index_path(), DEFAULT_INDEX_PATH)
 
-        with TemporaryDirectory() as temporary:
-            candidate = Path(temporary) / "candidate.sqlite3"
-            candidate.touch()
-            with patch.dict("os.environ", {"SYSTEM_B_INDEX_PATH": ""}), \
-                    patch.object(web_api, "DEFAULT_CURRENT_TEXT_INDEX_PATH", candidate):
-                self.assertEqual(web_api._configured_static_index_path(), candidate)
+    def test_web_app_honors_an_explicit_static_index_override(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            override = Path(temporary) / "explicit-index.sqlite3"
+            with patch.dict("os.environ", {"SYSTEM_B_INDEX_PATH": str(override)}):
+                self.assertEqual(web_api._configured_static_index_path(), override)
 
     def test_compare_runs_only_selected_systems_and_saves_actual_result_shape(self):
         calls = []
@@ -71,6 +70,12 @@ class WebApiTests(unittest.TestCase):
                     "effective_to": "1951-06-18", "evidence_verified_through": "1951-06-17",
                 }],
                 "verification_statuses": [{"version_id": "174_original_1949", "status": "verified"}],
+                "temporal_resolution": {
+                    "state": "in_force_verified",
+                    "explanation": "Verified source text matched this reference date.",
+                    "version_ids": ["174_original_1949"],
+                    "evidence_ids": ["chunk-c1"],
+                },
                 "retrieved_chunks": [{
                     "chunk_id": "chunk-c1", "chunk_text": "Evidence text",
                     "source_document": "Constitution scan", "page_number": 106,
@@ -92,6 +97,7 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(payload["systems"]["A"]["answer"], "Answer A")
         self.assertEqual(payload["systems"]["A"]["retrieved_evidence"], [])
         self.assertEqual(payload["systems"]["C"]["selected_version_id"], "174_original_1949")
+        self.assertEqual(payload["systems"]["C"]["temporal_resolution"]["state"], "in_force_verified")
         self.assertEqual(payload["systems"]["C"]["evidence_coverage"][0]["verified_through"], "1951-06-17")
         self.assertEqual(payload["systems"]["C"]["citations"][0]["citation_id"], "chunk-c1")
         citation = payload["systems"]["C"]["citations"][0]
@@ -213,7 +219,7 @@ class WebApiTests(unittest.TestCase):
         )
         api_result = web_api._format_system_result("C", result, None, 0.1, None)
         self.assertEqual(api_result["status"], "abstained")
-        self.assertEqual(api_result["abstention_reason"], "no_verified_legal_version")
+        self.assertEqual(api_result["abstention_reason"], "historical_version_unverified")
         self.assertEqual(api_result["selected_version_ids"], [])
         self.assertEqual(api_result["retrieved_evidence"], [])
         self.assertEqual(api_result["citations"], [])
@@ -224,6 +230,11 @@ class WebApiTests(unittest.TestCase):
             "run_status": "abstained", "raw_answer": "Insufficient verified temporal evidence.",
             "abstention_reason": "beyond_evidence_coverage", "retrieval_used": False,
             "temporal_filtering_used": True, "selected_version_ids": [],
+            "temporal_resolution": {
+                "state": "outside_evidence_coverage",
+                "explanation": "The verified evidence cutoff has passed.",
+                "version_ids": ["174_first_amendment_s8"], "evidence_ids": [],
+            },
         }
         with patch.object(web_api, "_run_selected_system", return_value=record):
             payload = web_api.compare(web_api.CompareRequest.model_validate({
@@ -232,6 +243,7 @@ class WebApiTests(unittest.TestCase):
         result = payload["systems"]["C"]
         self.assertEqual(result["status"], "abstained")
         self.assertEqual(result["abstention_reason"], "beyond_evidence_coverage")
+        self.assertEqual(result["temporal_resolution"]["state"], "outside_evidence_coverage")
 
     def test_compare_preserves_errors_instead_of_substituting_answer(self):
         with patch.object(web_api, "_run_selected_system", side_effect=RuntimeError("network unavailable")):

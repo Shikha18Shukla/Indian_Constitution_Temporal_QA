@@ -2,6 +2,8 @@
 
 **Scope:** This report evaluates only the live run `20261031T073135193342Z-58165fa8` in `results\benchmark_runs\e6546e0d74b90e3e05a0581954ea0163fcab80033552d23bcec9b16c54ad3f6d\20261031T073135193342Z-58165fa8`. It does not change the benchmark, systems, canonical data, or methodology. No model calls or benchmark reruns were made for this evaluation.
 
+> **Post-adjudication note (2026-12-02):** This report retains the frozen pre-adjudication scores. The adjudicated overlay excluding Q032 is A 16/24 (66.7%), B 14/24 (58.3%), C 11/24 (45.8%). The U+FFFD findings below were a terminal/display artifact; raw answers contain U+2014, and the adjudicated overlay scores Q021/C and Q026/C correct. See `adjudicated_per_question_scores.csv`.
+
 ## Run reconciliation
 
 The run manifest and `summary.json` agree: **25 eligible questions** were attempted per system; Q012–Q018 (**7 pending questions**) were skipped by each system. Raw wrapper JSONL contains 32 rows per system (25 eligible plus 7 skipped). The summary records 65 completed, 10 run-level abstentions, 0 failures and 21 skipped system rows. Native generation-attempt logs reconcile to 25 A, 25 B and 15 C calls (65 total); C’s remaining ten are pre-generation abstentions.
@@ -26,6 +28,8 @@ System C selected the expected version for **11/11** substantive Article 174 que
 
 C’s Q021 and Q026 fail the strict exact-text criterion because generated output contains U+FFFD replacement glyphs in the reproduced text. Core legal propositions otherwise match the selected versions. Q030 also has a corrupted dash glyph. These are text-fidelity defects, not evidence of wrong temporal selection.
 
+> **Correction (2026-12-02):** The U+FFFD explanation in this paragraph and in the Q026 bullet below was disproven by the raw JSONL and adjudication. Raw answers contain U+2014 and no U+FFFD; Q021/C and Q026/C are correct under the adjudicated normalization, and Q030 was not scored incorrect for a glyph.
+
 ### All System C abstentions / refusals
 
 Run-level temporal abstentions (10):
@@ -48,7 +52,7 @@ For the **18 citation-bearing B answers**, all **18/18 cited chunk IDs resolve t
 - **Q011:** All identify 12 December 2002 as the printed date. A overstates that the title date itself establishes Presidential assent; this distinction is not established by the question’s cited evidence. C refuses unnecessarily.
 - **Q020:** A incorrectly says Article 21 uses “any person”; it starts “No person”. B misses relevant corpus evidence in top-five retrieval and abstains. C cannot answer because those Articles have no verified temporal versions.
 - **Q021/Q022/Q023:** A applies post-amendment text before the boundary, states 12 months instead of the original twice-yearly/six-month requirements, and misstates original powers. B’s static corpus lacks the original 1949 text and abstains on Q021/Q022; on Q023 it gives replacement powers for the pre-amendment date. C selects and answers from the original version; Q021 has exact-text glyph corruption.
-- **Q026:** B and C retrieve/state the replacement provision, but U+FFFD damages exact transcription. Strict exact-text scoring treats this as incorrect; it does not alter the core rule.
+- **Q026:** B and C retrieve/state the replacement provision; the earlier U+FFFD diagnosis was a display artifact, and the adjudicated overlay scores C correct (see correction above). Strict exact-text scoring at the time treated this as incorrect; it does not alter the core rule.
 - **Q028:** A identifies the wrong amendment and date. B abstains because the relevant effective-date annotation did not appear in top-five retrieval. C gives the correct 18 June 1951 transition date.
 - **Q030/Q031:** C uses the correct replacement version. A’s Q030 wording is materially inaccurate; B abstains on Q030. A’s Q031 wording is also inaccurate; B gives the core current rule but omits the expected version ID.
 - **Q032:** C correctly abstains beyond the 1 May 2026 evidence cutoff. A gives a generic System C unavailability response; B presents current text despite the reference date exceeding the documented evidence cutoff, a temporal overreach.

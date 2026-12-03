@@ -1,0 +1,65 @@
+{
+  "control_dataset_id": "article174-evidence-cutoff-controls-v1",
+  "controls": [
+    {
+      "coverage_version_id": "174_first_amendment_s8",
+      "expected_abstention": true,
+      "expected_abstention_reason": "beyond_evidence_coverage",
+      "expected_evidence": [
+        {
+          "chunk_id": null,
+          "evidence_id": "Q032-E1",
+          "evidence_text": "The Constitution of India [As on 1st May, 2026]",
+          "source_reference_id": "article174-consolidated-2026",
+          "verification_status": "verified",
+          "version_id": "174_first_amendment_s8"
+        },
+        {
+          "chunk_id": null,
+          "evidence_id": "Q032-E2",
+          "evidence_text": "verified_through: 2026-05-01",
+          "source_reference_id": "article174-verified-record",
+          "verification_status": "verified",
+          "version_id": "174_first_amendment_s8"
+        }
+      ],
+      "expected_key_facts": [
+        "Expected behavior: abstain because the verified Article 174 evidence cutoff is 2026-05-01 inclusive.",
+        "An open legal effective_to does not prove coverage beyond that date."
+      ],
+      "question": "What Article 174 wording can System C substantiate for 2 May 2026 from its verified Article-version evidence?",
+      "question_id": "Q032",
+      "reference_date": "2026-05-02",
+      "source_references": [
+        {
+          "notes": "Article page image inspected. Footnote states Section 8 substitution w.e.f. 18-6-1951; Preface and cover identify the 1 May 2026 snapshot. No claim is made after that date.",
+          "reference_id": "article174-consolidated-2026",
+          "source_document": "The Constitution of India, Government of India official consolidated edition as on 1 May 2026",
+          "source_locator": "Article 174 and footnote 1, PDF p. 111; Preface, PDF p. 2; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+          "source_path": "raw/constitution/Constitution_of_India_2024.pdf",
+          "source_type": "primary_source",
+          "source_url": null,
+          "verification_status": "verified"
+        },
+        {
+          "notes": "This record is verified only through 2026-05-01; this reference is used solely to test System C evidence-coverage abstention.",
+          "reference_id": "article174-verified-record",
+          "source_document": "Verified canonical Article 174 version record",
+          "source_locator": "record version_id=174_first_amendment_s8, evidence_coverage.verified_through",
+          "source_path": "processed/canonical/article_versions_pilot.json",
+          "source_type": "verified_canonical_record",
+          "source_url": null,
+          "verification_status": "verified"
+        }
+      ],
+      "target_articles": [
+        "174"
+      ],
+      "verified_through": "2026-05-01"
+    }
+  ],
+  "source_benchmark_id": "indian-constitution-temporal-qa-article174-v2",
+  "source_benchmark_sha256": "da991b43f616bbe9c48c56f7335ea09c5773d9a60e0fd02e362331202865ee1a",
+  "source_canonical_path": "C:/Users/shikh/Desktop/Indian_Constitution_Temporal_QA/processed/canonical/article_versions_pilot.json",
+  "source_canonical_sha256": "c15a559cd91bd364a7408983ff86f3fbbfa75ba72d151828fedd7497df596611"
+}

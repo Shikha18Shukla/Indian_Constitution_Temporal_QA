@@ -76,8 +76,8 @@ The original Article 174 temporal passage contains an em dash (U+2014); the repl
 
 Added focused API tests in `tests/test_web_api.py` for passage resolution, non-fabricated citation IDs, actual temporal ID resolution with version metadata, static ID resolution and its absent temporal fields, explicit treatment of missing metadata, and exclusion of partially verified evidence from the API response.
 
-- Focused API tests: **11/11 passed**.
-- Full Python test suite: **95/95 passed**.
+- Focused API tests: **11/11 passed at this audit**; the current `tests/test_web_api.py` contains 14 tests.
+- Full Python test suite: **95/95 passed at this audit**; current suite re-check on Python 3.10.9 is **119/119** (2026-12-02).
 - Frontend production build (`npm run build`): **passed** (`tsc -b` and Vite build).
 
 The static citation test queries the existing SQLite index with a local deterministic test embedder. It does not rebuild or modify the index and does not download an embedding model. No Gemini calls were made.

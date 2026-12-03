@@ -1,5 +1,7 @@
 # Scoring methodology note — live run 20261031T073135193342Z-58165fa8
 
+> **Status (2026-12-02):** Historical methodology note; superseded by the adjudicated overlay. The proposals below were not applied to the frozen files. Final adjudicated n=24 (Q032 excluded): A 16/24, B 14/24, C 11/24. The B 16/25 and C 11/25 figures are not the adopted result.
+
 ## Scope
 
 This note documents the scoring audit for one live run only. The run was not repeated, and no API calls were made. It does not alter `final_per_question_scores.csv`, `final_summary.json`, raw outputs, benchmark items, or system behavior.

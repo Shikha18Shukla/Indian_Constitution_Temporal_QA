@@ -24,6 +24,11 @@ class HeadingParserTests(unittest.TestCase):
         matches = build_inventory._article_matches(text)
         self.assertEqual([m.group("number") for m in matches], ["21A"])
 
+    def test_schedule_reference_inside_body_is_not_a_schedule_heading(self):
+        text = "Seventh Schedule; applies here.\n\nSEVENTH SCHEDULE\n(Article 246)\n"
+        matches = list(build_inventory.SCHEDULE_HEADING.finditer(text))
+        self.assertEqual([match.group("ordinal") for match in matches], ["SEVENTH"])
+
 
 class GeneratedInventoryTests(unittest.TestCase):
     @classmethod
@@ -64,6 +69,38 @@ class GeneratedInventoryTests(unittest.TestCase):
         self.assertIn("article:21A", {r["provision_id"] for r in articles})
         self.assertIn("article:239AB", {r["provision_id"] for r in articles})
         self.assertIn("schedule:second", {r["provision_id"] for r in schedules})
+
+    def test_schedule_heading_boundaries_match_the_consolidated_pdf(self):
+        import hashlib
+        import pymupdf
+
+        pdf_path = ROOT / "raw" / "constitution" / "Constitution_of_India_2024.pdf"
+        digest = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+        with pymupdf.open(pdf_path) as document:
+            pages = [page.get_text("text") or None for page in document]
+        provisions, _ = build_inventory.extract_current_provisions(
+            pages, "raw/constitution/Constitution_of_India_2024.pdf", digest,
+        )
+        schedules = {
+            row["provision_id"]: row for row in provisions
+            if row.get("provision_type") == "schedule"
+        }
+        sixth_pages = schedules["schedule:sixth"]["pdf_pages"]
+        seventh_pages = schedules["schedule:seventh"]["pdf_pages"]
+        self.assertIn(323, sixth_pages)
+        self.assertNotIn(323, seventh_pages)
+        self.assertEqual(seventh_pages[0], 341)
+        ninth_entries = {
+            row["provision_id"]: row for row in provisions
+            if row.get("provision_type") == "schedule_entry"
+            and row.get("schedule_id") == "schedule:ninth"
+        }
+        entry_229 = ninth_entries["schedule:ninth/(229)"]
+        self.assertEqual(entry_229["pdf_pages"], [371])
+        # Keep exact PDF text, including trailing page whitespace. The legal
+        # wording itself ends at this incomplete phrase on PDF page 371.
+        self.assertTrue(entry_229["extracted_text"].rstrip().endswith("(Amendment)"))
+        self.assertEqual(entry_229["legal_verification_status"], "unverified")
 
     def test_clauses_are_explicitly_heuristic_candidates(self):
         child_types = {"clause", "subclause", "sub_subclause", "schedule_entry", "schedule_subentry", "schedule_sub_subentry"}

@@ -92,7 +92,7 @@ function CitationDisclosure({ citation }: { citation: SystemResult['citations'][
           {citation.found_in_retrieved_evidence ? <Check size={12} /> : <TriangleAlert size={12} />}{citation.citation_id}
         </span>
         <span className={classNames('text-[10px] font-bold', citation.found_in_retrieved_evidence ? 'text-emerald-700' : 'text-amber-700')}>
-          {citation.found_in_retrieved_evidence ? 'Passage resolved' : 'No matching retrieved passage'}
+          {citation.found_in_retrieved_evidence ? 'Retrieved passage matched' : 'No matching retrieved passage'}
         </span>
         <ChevronDown className="ml-auto shrink-0 text-slate-400 transition group-open:rotate-180" size={15} />
       </summary>
@@ -102,6 +102,7 @@ function CitationDisclosure({ citation }: { citation: SystemResult['citations'][
         <ProvenanceRow label="Article or section" value={articleOrSection} />
         <ProvenanceRow label="PDF page number" value={citationPage(evidence)} />
         <div><p className="provenance-label">Retrieved passage</p>{passage ? <p className="mt-1 whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-700">{passage}</p> : <p className="mt-1 text-xs text-slate-500">{MISSING_PROVENANCE}</p>}</div>
+        {citation.found_in_retrieved_evidence && <p className="text-[11px] leading-5 text-slate-500">The ID match confirms this passage was returned as evidence for the run; it does not independently verify that every cited claim is supported by the passage.</p>}
         <ProvenanceRow label="Temporal version ID" value={version} />
         <ProvenanceRow label="Effective interval" value={legalInterval} />
         <ProvenanceRow label="Evidence coverage (inclusive)" value={coverage} />
@@ -184,6 +185,15 @@ function MetaPill({ children }: { children: ReactNode }) {
 function TemporalDetails({ result }: { result: SystemResult }) {
   if (result.system !== 'C') return null
   const resolutionStatus = (result.provision_resolution as { status?: string } | null | undefined)?.status
+  const temporal = result.temporal_resolution
+  const temporalLabels: Record<string, string> = {
+    not_yet_inserted: 'Not yet inserted',
+    in_force_verified: 'Verified in-force text',
+    omitted_or_repealed: 'Omitted or repealed',
+    historical_text_unverified: 'Historical text unverified',
+    evidence_unavailable: 'Evidence unavailable',
+    outside_evidence_coverage: 'Outside evidence coverage',
+  }
   return (
     <div className="mt-4 rounded-xl border border-teal-100 bg-teal-50/65 p-4">
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.08em] text-teal-800"><Clock3 size={14} /> Temporal selection</div>
@@ -203,6 +213,7 @@ function TemporalDetails({ result }: { result: SystemResult }) {
       ) : (
         <p className="mt-3 text-xs leading-5 text-slate-600">No verified Article version was selected for this request.</p>
       )}
+      {temporal && <div className="mt-3 rounded-lg border border-teal-100 bg-white/80 px-3 py-2.5"><p className="text-[11px] font-bold text-slate-800">Temporal evidence state: {temporalLabels[temporal.state] || temporal.state}</p><p className="mt-1 text-[11px] leading-5 text-slate-600">{temporal.explanation}</p></div>}
       {result.abstention_reason && <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900"><span className="font-bold">Abstention reason:</span> {result.abstention_reason}</div>}
       {(resolutionStatus === 'ambiguous' || resolutionStatus === 'unresolved') && <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">The question did not identify one provision clearly. Please specify an Article, clause, or Schedule. Unverified heading candidates are used for routing only and were not used as answer evidence.</p>}
     </div>

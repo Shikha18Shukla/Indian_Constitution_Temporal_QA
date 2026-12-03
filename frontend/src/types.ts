@@ -39,6 +39,21 @@ export interface EffectiveInterval {
   evidence_verified_through?: string
 }
 
+export type TemporalResolutionState =
+  | 'not_yet_inserted'
+  | 'in_force_verified'
+  | 'omitted_or_repealed'
+  | 'historical_text_unverified'
+  | 'evidence_unavailable'
+  | 'outside_evidence_coverage'
+
+export interface TemporalResolution {
+  state: TemporalResolutionState
+  explanation: string
+  version_ids: string[]
+  evidence_ids: string[]
+}
+
 export interface SystemResult {
   system: SystemId
   status: RunStatus
@@ -56,6 +71,8 @@ export interface SystemResult {
   requested_article_identifier?: string | null
   requested_provision_ids?: string[]
   provision_resolution?: Record<string, unknown> | null
+  temporal_resolution?: TemporalResolution | null
+  comparison_temporal_resolution?: TemporalResolution | null
   selected_version_id?: string | null
   selected_version_ids: string[]
   effective_dates: EffectiveInterval[]

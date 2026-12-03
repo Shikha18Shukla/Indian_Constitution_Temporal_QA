@@ -31,7 +31,7 @@ from systems import system_a, system_b, system_c
 
 DEFAULT_SET = ROOT / "results" / "evaluation" / "full_corpus" / "current_text_evaluation_v1" / "questions.json"
 OUTPUT_ROOT = ROOT / "results" / "evaluation" / "full_corpus" / "current_text_runs"
-CHUNK_CITATION = re.compile(r"\[([A-Za-z0-9_-]+)\]")
+CHUNK_CITATION = re.compile(r"\[((?:chunk|fulltext)-[0-9a-f]{24})\]", re.I)
 
 
 def _sha256(path: Path) -> str:

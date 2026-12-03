@@ -1,0 +1,55 @@
+# Independent source audit: Article 243P candidate
+
+**Scope:** preliminary source audit only. Article 243P is a candidate, not selected. No canonical records, statuses, dates, or data were changed. This note distinguishes direct inspection of local legal sources from conclusions supported only by an official consolidation.
+
+## Decision
+
+Article 243P is **not ready for verified canonical timeline records**. The local 74th Amendment Act establishes the insertion and states that commencement is to be appointed by Central Government notification. The official consolidated Constitution reports the effective date as 1 June 1993 and contains the current text through its 1 May 2026 edition. However, the Gazette notification that appoints the date (identified in secondary/local metadata as S.O. 346(E)) is not available as an inspected primary document locally. In addition, the consolidation is useful official history evidence, but no complete Act-by-Act primary-source review was performed here. Do not set evidence coverage or mark either state verified on this audit alone.
+
+## Sources inspected
+
+| Local file | SHA-256 | Inspection and locator | What it establishes / limits |
+|---|---|---|---|
+| `raw/sources/Constitution_of_India_English_1949.pdf` | `9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007` | 213,220,509 bytes; 342 pages; image scan, visually inspected PDF pp. 146–148. PDF p. 146 shows Article 242, printed p. 129. PDF p. 147 shows the original Part IX and Article 243, printed p. 130. PDF p. 148 starts Part X and Article 244; no printed page number was legible in the inspected rendering. | The original text has no Part IXA or Article 243P in the inspected transition from original Article 243 to Article 244. This is visual evidence about this original edition; it does not alone prove no later pre-1993 amendment introduced 243P.
+| `raw/amendments/073_Amendment_1992.pdf` | `92aee61f11e8ba4ea99f5fbca4170a0be9ddc1af59e487731051f5728c352914` | 61,529 bytes; 11 pages; visually inspected PDF pp. 2–3. PDF p. 2 carries the Act heading and `[20th April, 1993.]`, section 1(2), and section 2 inserting Part IX. PDF p. 3 continues Article 243 onward. | Section 1(2) delegates commencement to a Central Government Official Gazette notification. Section 2 inserts Part IX and the Panchayat provisions beginning with Article 243; this Act is not the source of Article 243P/Part IXA. The PDF is an Act text copy, not the Gazette notification appointing its commencement.
+| `raw/amendments/074_Amendment_1992.pdf` | `049e28f7cff79720c5a298e9facc5fdc7eaecdb78a707baad0504b214a788fd3` | 66,822 bytes; 13 pages; visually inspected PDF p. 3 and p. 4. The Act title is `THE CONSTITUTION (SEVENTY-FOURTH AMENDMENT) ACT, 1992`; date printed beneath is `[20th April, 1993.]`. PDF p. 3 contains section 1(2) and section 2 through Article 243P clauses (a)–(c); PDF p. 4 continues clauses (d)–(g). This copy has no separate printed page locator visible. | Section 1(2) expressly says the Act comes into force on a date the Central Government appoints by Official Gazette notification. Section 2 inserts Part IXA, “THE MUNICIPALITIES,” including Article 243P and its definitions. It establishes the operation and wording, not the appointed date itself. The source copy is not a Gazette issue facsimile with publication masthead or explicit assent notice.
+| `raw/constitution/Constitution_of_India_2024.pdf` | `4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b` | 2,684,622 bytes; 402 pages; official consolidated edition, cover/edition metadata and existing source ledger identify snapshot as 1 May 2026. Visually inspected PDF p. 158, printed p. 127. | The page shows Part IXA and Article 243P as consolidated text. Its footnote states: “Part IXA ins. by the Constitution (Seventy-fourth Amendment) Act, 1992, s. 2 (w.e.f. 1-6-1993).” The edition preface/ledger states amendments through the 106th Amendment Act, 2023 are incorporated and amendment footnotes identify Acts making changes. This is official consolidated evidence through 2026-05-01, not the underlying commencement notification and not evidence after the snapshot date.
+
+## Article 243P wording and operation
+
+The 74th Amendment Act, section 2, inserts Part IXA after Part IX and introduces Article 243P. The inspected Act text on PDF pp. 3–4 defines, in order: “Committee” as a Committee constituted under article 243S; “district” as a district in a State; “Metropolitan area” using the ten-lakh population threshold and area description; “Municipal area” as the territorial area notified by the Governor; “Municipality” by reference to article 243Q; “Panchayat” by reference to article 243B; and “population” by reference to the last preceding published census figures. All seven definitions appear in the official consolidation on PDF p. 158, printed p. 127.
+
+The scanned Act uses its own printed typography (including hyphen punctuation in the heading and definition lead-in); the current consolidated page uses typographic dash/quotation marks. These representations should not be normalized into a canonical exact transcription without a line-level transcription review. The operative wording is substantively present in both sources. For a future canonical record, transcribe the source designated as the historical text and retain the other as comparison evidence.
+
+## Dates: facts versus unresolved proof
+
+| Date claim | Evidence observed | Assessment |
+|---|---|---|
+| Act title year: 1992 | The 74th Act title says “Act, 1992.” | Directly observed; this is the Act’s title/year, not its commencement date. |
+| Date printed beneath the 74th Act title: 20 April 1993 | `[20th April, 1993.]` appears in the local Act text on PDF p. 3. | Directly observed as the date printed under the Act title. The local copy lacks Gazette front matter and an explicit assent sentence, so this audit does not independently characterize it as Gazette publication date or establish separate assent provenance. |
+| Commencement mechanism | 74th Amendment Act, section 1(2), local PDF p. 3. | Direct primary-source evidence that commencement depends on a Central Government notification in the Official Gazette. |
+| Effective date of Part IXA / Article 243P: 1 June 1993 | Official consolidated Constitution PDF p. 158, printed p. 127, footnote to Part IXA states “w.e.f. 1-6-1993.” | Official consolidation evidence for the date; the primary appointment instrument is missing locally. |
+| Assent and Gazette publication date | No assent recital or Gazette issue masthead in the local 74th Act PDF copy. | Not independently established by inspected local primary evidence. The Act’s printed date must not be silently substituted for either claim. |
+
+No S.O. 346(E) notification PDF or inspected Gazette page was found among the local source files. Search/index references to S.O. 346(E) and dates are leads only, not a substitute for the notification. The 73rd Amendment’s section 1(2) also delegates commencement to notification, but its commencement date is not required to prove Article 243P’s insertion: the 73rd Act inserts Part IX/Article 243 and does not insert Part IXA or Article 243P.
+
+## Historical coverage assessment
+
+### Before insertion
+
+The 1949 scan visually shows the original sequence around Articles 242–244 and no Part IXA/Article 243P. The 74th Amendment Act section 2 is the located insertion operation. The official consolidated page identifies that same section as the insertion and gives the 1 June 1993 effective date. Together these strongly support that Article 243P was introduced by the 74th Amendment, but the beginning of the legal interval `[1950-01-26, 1993-06-01)` still depends on accepting the official consolidated annotation as a complete Article-specific amendment history. The local set has only selected Amendment Acts, not every amendment Act from 1950 to 1993; absence from those selected files is not an exhaustive search.
+
+### After insertion through 2026-05-01
+
+The official consolidation’s preface/metadata says amendments through the 106th Amendment Act, 2023 are incorporated and that amendment footnotes identify amendment Acts. On the inspected Part IXA/Article 243P page, the only relevant history note is the Part IXA insertion by section 2 of the 74th Amendment, effective 1 June 1993; no later Article 243P operation is annotated. This is strong official evidence for the Article’s current text and annotated history through the edition cutoff, but no independent exhaustive review of every later Amendment Act was performed. It does not establish anything after 1 May 2026.
+
+## Verification blockers and practical closeout
+
+| Claim still needing closure | Exact source needed | Local availability | Effect |
+|---|---|---|---|
+| The appointed date for 74th Amendment Act commencement | Official Gazette notification S.O. 346(E), including issue date/number and the clause appointing 1 June 1993; inspect the actual page and preserve page locator/hash. | Not found locally. | Blocks treating 1 June 1993 as fully established from the primary commencement instrument under section 1(2). Current official consolidation corroborates it. |
+| Assent and publication provenance, if required by the project record | Gazette issue containing the 74th Amendment Act, with President’s assent recital and publication masthead/date; distinguish both from the printed `[20th April, 1993.]` date. | Not present in the local Act-only copy. | Improves primary-source provenance; does not alter the Article-specific text operation or the consolidated effective-date annotation. |
+| Exhaustiveness of the Article-specific history | Official complete amendment-history source for Article 243P, or review the primary Acts/commencement instruments for all potentially relevant amendments through 2026-05-01. | Official consolidated snapshot is available and provides one Article/Part annotation; a full Act-by-Act primary review is not. | The consolidation supports a bounded history through its edition date; strict primary-source verification of no later changes remains uncompleted. |
+| Exact canonical typography | Line-level visual transcription of 74th Act PDF pp. 3–4, retaining its punctuation, checked against the current official consolidated p. 158. | Sources available; transcription not yet entered or independently double-checked as canonical text. | Blocks claiming a fully exact canonical transcription until completed; no legal operation/date inference needed. |
+
+**Shortest practical route:** obtain the actual Gazette page for S.O. 346(E) and record its PDF/printed page, Gazette issue details, date, and hash; obtain the Gazette-published 74th Amendment Act front matter if explicit assent/publication provenance is required; then treat the official 1 May 2026 consolidated preface and Article 243P annotation as bounded official history evidence, or complete an Act-by-Act review if project policy requires primary-source proof of every no-change interval. Until then, retain Article 243P as a candidate and do not create verified canonical records or evidence coverage.

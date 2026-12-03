@@ -25,7 +25,6 @@ from systems.static_index import (
     FastEmbedEncoder,
     SQLiteVectorIndex,
 )
-from systems.current_text_index import DEFAULT_CURRENT_TEXT_INDEX_PATH
 from systems.system_a import (
     RESULTS_PATH as SYSTEM_A_RESULTS,
     _validate_question,
@@ -194,8 +193,6 @@ def _health_systems() -> dict[str, bool]:
 def _configured_static_index_path() -> Path:
     configured = os.getenv("SYSTEM_B_INDEX_PATH", "").strip()
     if not configured:
-        if DEFAULT_CURRENT_TEXT_INDEX_PATH.is_file():
-            return DEFAULT_CURRENT_TEXT_INDEX_PATH
         return DEFAULT_INDEX_PATH
     path = Path(configured).expanduser()
     return path if path.is_absolute() else ROOT / path
@@ -382,6 +379,8 @@ def _format_system_result(system: str, record: dict | None, error: str | None, e
         "requested_article_identifier": record.get("requested_article_identifier"),
         "requested_provision_ids": record.get("requested_provision_ids", []),
         "provision_resolution": record.get("provision_resolution"),
+        "temporal_resolution": record.get("temporal_resolution"),
+        "comparison_temporal_resolution": record.get("comparison_temporal_resolution"),
         "selected_version_id": selected_ids[0] if len(selected_ids) == 1 else None,
         "selected_version_ids": selected_ids,
         "effective_dates": intervals,

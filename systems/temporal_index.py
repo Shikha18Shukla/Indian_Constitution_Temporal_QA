@@ -76,24 +76,65 @@ class TemporalArticleIndex:
             raise ValueError("reference_date must be a valid YYYY-MM-DD date") from exc
         if reference_day.isoformat() != reference_date:
             raise ValueError("reference_date must use YYYY-MM-DD format")
+        seen_provisions = set()
         for record in eligible_versions:
-            if record["verification_status"] != "verified":
-                raise ValueError(f"Temporal index refuses non-verified version {record['version_id']}")
-            start = date.fromisoformat(record["effective_from"])
-            end = date.fromisoformat(record["effective_to"]) if record["effective_to"] is not None else None
+            if not isinstance(record, dict):
+                raise ValueError("Temporal index refuses a non-object version record")
+            version_id = record.get("version_id", "<missing version_id>")
+            if record.get("verification_status") != "verified":
+                raise ValueError(f"Temporal index refuses non-verified version {version_id}")
+            try:
+                start = date.fromisoformat(record["effective_from"])
+                end = date.fromisoformat(record["effective_to"]) if record["effective_to"] is not None else None
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"Temporal index refuses invalid legal interval: {version_id}") from exc
+            if start.isoformat() != record["effective_from"] or (
+                end is not None and end.isoformat() != record["effective_to"]
+            ) or (end is not None and end <= start):
+                raise ValueError(f"Temporal index refuses invalid legal interval: {version_id}")
             if not (start <= reference_day and (end is None or reference_day < end)):
-                raise ValueError(f"Temporal index refuses version outside reference date: {record['version_id']}")
+                raise ValueError(f"Temporal index refuses version outside reference date: {version_id}")
+            provision_id = record.get("provision_id") or (
+                f"article:{record['article_number']}" if record.get("article_number") else None
+            )
+            if not isinstance(provision_id, str) or not provision_id.strip():
+                raise ValueError(f"Temporal index refuses version without a provision identifier: {version_id}")
+            if provision_id in seen_provisions:
+                raise ValueError(
+                    f"Temporal index refuses multiple eligible versions for provision {provision_id}"
+                )
+            seen_provisions.add(provision_id)
+            operation = record.get("operation_type")
+            provision_status = record.get("provision_status")
+            text = record.get("text")
+            if provision_status == "in_force":
+                if operation in {"not_in_force", "omitted"} or not isinstance(text, str) or not text.strip():
+                    raise ValueError(f"Temporal index refuses invalid in_force text state: {version_id}")
+            elif provision_status == "not_in_force":
+                if operation != "not_in_force" or text is not None:
+                    raise ValueError(f"Temporal index refuses invalid not_in_force state: {version_id}")
+            elif provision_status == "omitted":
+                if operation != "omitted" or text is not None:
+                    raise ValueError(f"Temporal index refuses invalid omitted state: {version_id}")
+            else:
+                raise ValueError(f"Temporal index refuses unknown provision status: {version_id}")
+            source_reference = record.get("source_reference")
+            if not isinstance(source_reference, dict) or any(
+                not isinstance(source_reference.get(key), str) or not source_reference[key].strip()
+                for key in ("source_document", "page_or_locator")
+            ):
+                raise ValueError(f"Temporal index refuses missing source provenance: {version_id}")
             coverage = record.get("evidence_coverage")
             if not isinstance(coverage, dict) or not isinstance(coverage.get("verified_through"), str):
-                raise ValueError(f"Temporal index refuses version without evidence coverage: {record['version_id']}")
+                raise ValueError(f"Temporal index refuses version without evidence coverage: {version_id}")
             try:
                 verified_through = date.fromisoformat(coverage["verified_through"])
-            except ValueError as exc:
-                raise ValueError(f"Temporal index refuses invalid evidence coverage: {record['version_id']}") from exc
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"Temporal index refuses invalid evidence coverage: {version_id}") from exc
             if verified_through.isoformat() != coverage["verified_through"]:
-                raise ValueError(f"Temporal index refuses invalid evidence coverage: {record['version_id']}")
+                raise ValueError(f"Temporal index refuses invalid evidence coverage: {version_id}")
             if verified_through < start or (end is not None and verified_through >= end):
-                raise ValueError(f"Temporal index refuses inconsistent evidence coverage: {record['version_id']}")
+                raise ValueError(f"Temporal index refuses inconsistent evidence coverage: {version_id}")
             references = coverage.get("source_references")
             if not isinstance(references, list) or not references or any(
                 not isinstance(ref, dict)
@@ -101,9 +142,9 @@ class TemporalArticleIndex:
                        for key in ("source_document", "page_or_locator", "claim"))
                 for ref in references
             ):
-                raise ValueError(f"Temporal index refuses evidence coverage without provenance: {record['version_id']}")
+                raise ValueError(f"Temporal index refuses evidence coverage without provenance: {version_id}")
             if reference_day > verified_through:
-                raise ValueError(f"Temporal index refuses version beyond evidence coverage: {record['version_id']}")
+                raise ValueError(f"Temporal index refuses version beyond evidence coverage: {version_id}")
         self.reference_date = reference_date
         self.eligible_version_ids = tuple(record["version_id"] for record in eligible_versions)
         self.chunks = []

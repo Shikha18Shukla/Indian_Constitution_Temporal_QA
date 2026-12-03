@@ -20,6 +20,7 @@ OUT = ROOT / "processed" / "full_corpus"
 CURRENT_PDF = ROOT / "raw" / "constitution" / "Constitution_of_India_2024.pdf"
 ORIGINAL_PDF = ROOT / "raw" / "sources" / "Constitution_of_India_English_1949.pdf"
 AMENDMENTS_DIR = ROOT / "raw" / "amendments"
+VERIFIED_DATASET = ROOT / "processed" / "canonical" / "article_versions_verified.json"
 OFFICIAL_AMENDMENT_CATALOG = "https://www.legislative.gov.in/documents"
 OFFICIAL_AMENDMENT_PDF_URLS_DISCOVERED = {
     # URLs surfaced by the Government of India's Legislative Department search
@@ -49,8 +50,11 @@ SCHEDULE_NAMES = (
     "FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH",
     "EIGHTH", "NINTH", "TENTH", "ELEVENTH", "TWELFTH",
 )
+# Actual Schedule titles in the consolidated edition are standalone uppercase
+# headings. Case-insensitive matching incorrectly promoted body references such
+# as "Seventh Schedule;" inside the Sixth Schedule into a new document section.
 SCHEDULE_HEADING = re.compile(
-    r"(?im)^[ \t]*(?:\d+\[)?(?P<ordinal>" + "|".join(SCHEDULE_NAMES) + r")\s+SCHEDULE\b"
+    r"(?m)^[ \t]*(?:\d+\[)?(?P<ordinal>" + "|".join(SCHEDULE_NAMES) + r")\s+SCHEDULE\]?\s*$"
 )
 APPENDIX_HEADING = re.compile(r"(?im)^[ \t]*(?:APPENDIX(?:\s+[IVXLCM0-9]+)?|APPENDICES)\b")
 FOOTNOTE_TITLE = re.compile(
@@ -170,6 +174,20 @@ def _joined_pages(pages: list[str | None]) -> tuple[str, list[tuple[int, int, in
 
 def _pages_for_span(start: int, end: int, page_spans: list[tuple[int, int, int]]) -> list[int]:
     return [page for pstart, pend, page in page_spans if (start < pend and end > pstart) or (start == end == pstart)]
+
+
+def _pages_for_text_span(start: int, end: int, page_spans: list[tuple[int, int, int]],
+                         text: str, text_offset: int = 0) -> list[int]:
+    """Return only pages contributing non-whitespace characters to a span."""
+    pages = []
+    for page_start, page_end, page_number in page_spans:
+        left, right = max(start, page_start), min(end, page_end)
+        if left >= right:
+            continue
+        local_left, local_right = left - text_offset, right - text_offset
+        if text[local_left:local_right].strip():
+            pages.append(page_number)
+    return pages
 
 
 def _contents_heading_excerpt(page_text: str | None, article_number: str) -> str | None:
@@ -480,6 +498,7 @@ def _nested_marker_records(parent_id: str, parent_type: str, text: str, base_off
         absolute_start = base_offset + match.start()
         absolute_end = base_offset + end
         level_idx = min(level - 1, len(type_names) - 1)
+        text_pages = _pages_for_text_span(absolute_start, absolute_end, page_spans, text, base_offset)
         rows.append({
             "record_type": "provision",
             "provision_type": type_names[level_idx],
@@ -490,8 +509,8 @@ def _nested_marker_records(parent_id: str, parent_type: str, text: str, base_off
             "clause_label": f"({label})",
             "source_document": source,
             "source_sha256": digest,
-            "pdf_pages": _pages_for_span(absolute_start, absolute_end, page_spans),
-            "source_locator": "; ".join(f"PDF p. {n}" for n in _pages_for_span(absolute_start, absolute_end, page_spans)),
+            "pdf_pages": text_pages,
+            "source_locator": "; ".join(f"PDF p. {n}" for n in text_pages),
             "extracted_text": text[match.start():end],
             "extraction_status": "heuristic_line_boundary_candidate",
             "legal_verification_status": "unverified",
@@ -543,7 +562,7 @@ def extract_current_provisions(pages: list[str | None], source: str, digest: str
         raw = body[local_start:local_end]
         abs_start, abs_end = body_start + local_start, body_start + local_end
         number = match.group("number").upper()
-        pages_hit = _pages_for_span(abs_start, abs_end, page_spans)
+        pages_hit = _pages_for_text_span(abs_start, abs_end, page_spans, body, body_start)
         provision_id = f"article:{number}"
         row = {
             "record_type": "provision",
@@ -605,7 +624,7 @@ def extract_current_provisions(pages: list[str | None], source: str, digest: str
         raw = text[start:end]
         ordinal = match.group("ordinal").upper()
         schedule_id = f"schedule:{ordinal.lower()}"
-        hit_pages = _pages_for_span(start, end, page_spans)
+        hit_pages = _pages_for_text_span(start, end, page_spans, text)
         inferred_heading = bool(getattr(match, "inferred", False))
         schedules.append({
             "record_type": "provision",
@@ -860,7 +879,7 @@ def _build_expanded_outputs(inventory_rows: list[dict], operation_rows: list[dic
             "Four amendment PDFs have no searchable text layer; OCR confidence and human review are unavailable.",
             "Missing numbered Acts and incomplete page/date evidence prevent exhaustive amendment histories.",
             "The 2026 consolidated snapshot proves an edition text snapshot on 2026-05-01 only; it does not establish uninterrupted validity before that date or after it.",
-            "No generated current-text or amendment candidate is eligible for System C. Existing canonical Article 174 records remain the only verified historical versions.",
+            "Generated current-text and amendment candidates are ineligible for System C. The separate verified dataset contains bounded Article 85 and Article 174 records; no broader historical coverage is established.",
         ],
     }
     _write_json(OUT / "unresolved_evidence.json", unresolved)
@@ -941,6 +960,9 @@ def build_inventory() -> dict:
     legacy = _legacy_reconciliation()
     canonical = json.loads((ROOT / "processed/canonical/article_versions_pilot.json").read_text(encoding="utf-8"))
     canonical_statuses = Counter(x.get("verification_status", "missing_status") for x in canonical["records"])
+    verified_dataset = json.loads(VERIFIED_DATASET.read_text(encoding="utf-8"))
+    verified_dataset_statuses = Counter(x.get("verification_status", "missing_status") for x in verified_dataset["records"])
+    runtime_eligible = [x for x in verified_dataset["records"] if x.get("verification_status") == "verified"]
     candidate_versions = json.loads((ROOT / "processed/article_versions.json").read_text(encoding="utf-8"))
     candidate_statuses = Counter(x.get("verification_status", "no_status_field") for x in candidate_versions)
     source_stats = {
@@ -1058,12 +1080,25 @@ def build_inventory() -> dict:
             "partially_verified_historical_versions": sum(x.get("verification_status") == "partially_verified" for x in canonical["records"]),
             "unverified_historical_versions": sum(x.get("verification_status") == "unverified" for x in canonical["records"]),
         },
+        "runtime_temporal_dataset": {
+            "path": str(VERIFIED_DATASET.relative_to(ROOT)),
+            "record_count": len(verified_dataset["records"]),
+            "status_counts": dict(verified_dataset_statuses),
+            "eligible_verified_version_count": len(runtime_eligible),
+            "eligible_article_identifiers": sorted({x["article_number"] for x in runtime_eligible}),
+            "evidence_cutoffs": {
+                x["version_id"]: (x.get("evidence_coverage") or {}).get("verified_through")
+                for x in runtime_eligible
+            },
+            "interpretation": "Runtime eligibility from the separate verified dataset; not Constitution-wide history coverage.",
+        },
         "historical_version_status_counts_all_records": dict(Counter(
             row.get("verification_status", "missing_status") for row in version_records
         )),
-        "system_c_eligible_version_count": sum(
+        "pilot_export_system_c_eligible_version_count": sum(
             row.get("verification_status") == "verified" for row in version_records
         ),
+        "system_c_eligible_version_count": len(runtime_eligible),
         "blockers": [
             "88 numbered Amendment Act PDFs from 1–106 are absent locally; selected operations cannot establish exhaustive amendment histories.",
             "Four local Amendment Act PDFs have no extractable text layer; this inventory does not perform OCR. The 14 text-layer PDFs are not individually verified primary-source copies by this inventory.",
@@ -1083,10 +1118,24 @@ def build_inventory() -> dict:
     return report
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    global OUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir", type=Path, default=OUT,
+        help="Output directory under the project root (defaults to processed/full_corpus).",
+    )
+    args = parser.parse_args(argv)
+    output_dir = args.output_dir.resolve()
+    if not output_dir.is_relative_to(ROOT):
+        parser.error("--output-dir must stay inside the project root")
+    # Helper writers share OUT; change it only for this process invocation so
+    # a corrected inventory can be generated beside, not over, the frozen v1.
+    OUT = output_dir
     report = build_inventory()
     current = report["current_text_extraction"]
-    print("Inventory complete (extraction only; no legal versions verified).")
+    print("Inventory complete (extraction only; no new legal versions verified).")
     print(f"PDFs: {current['documents']}; pages: {current['pdf_pages']}; text pages: {current['pages_with_extractable_text']}")
     print(f"Article candidates: {current['distinct_article_identifiers']}; schedules: {current['schedules_in_current_consolidated_text']}; clause candidates: {current['heuristic_clause_records']}; schedule-entry candidates: {current['heuristic_schedule_entry_records']}")
     print(f"Legacy operation candidates: {report['amendment_mapping_coverage']['operation_candidate_records']} across {report['amendment_mapping_coverage']['distinct_target_article_identifiers']} Article IDs")

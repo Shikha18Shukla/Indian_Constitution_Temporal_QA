@@ -4,6 +4,7 @@
   "live_api_calls": 0,
   "static_index_rebuilt": false,
   "provenance_refresh_note": "The coverage report hash below was refreshed after deterministic inventory regeneration on 2026-11-04. Saved experiment runs and calculated metrics were not changed.",
+  "documentation_errata_note": "On 2026-12-02, documentation-only corrections were made to teacher_demonstration_report.md and other reports. The teacher report hash below was refreshed; historical_sha256 preserves the pre-edit value. Raw runs and calculated metrics were not changed. See results/evaluation/documentation_consistency_errata_2026-12-02.md.",
   "source_files": [
     {
       "path": "results/evaluation/final_summary.json",
@@ -19,7 +20,8 @@
     },
     {
       "path": "results/evaluation/teacher_demonstration_report.md",
-      "sha256": "a884387742393745d5a7c01cdadc53d08f1bbed0c784de219d6cb0024667dc78"
+      "sha256": "414f0567cfd33338f5335d0bf40d8879dac42cec04f29877b83719aae5646d84",
+      "historical_sha256": "a884387742393745d5a7c01cdadc53d08f1bbed0c784de219d6cb0024667dc78"
     },
     {
       "path": "benchmark/held_out_article174_questions.json",

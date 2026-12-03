@@ -1,0 +1,2 @@
+# Optional evaluation-only dependency; do not add to the production requirements.
+deepeval==4.3.7

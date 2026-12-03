@@ -1,6 +1,6 @@
 # Canonical historical Article version pilot
 
-This folder is separate from the original extracted datasets and generators. It contains provisional Article 21A and Article 45 records around the Eighty-sixth Amendment, plus two bounded Article 174 records covering the original text and First Amendment substitution. It does not modify original extraction data or process the other amendment operations.
+This folder is separate from the original extracted datasets and generators. `article_versions_pilot.json` preserves the Article 21A/45 pilot and two verified Article 174 records. The runtime `article_versions_verified.json` is deterministically built from that unchanged pilot plus bounded source-reviewed records for Articles 85, 134A, 39A, 43A, 48A, 52, 56, 57 and 63. It does not modify original extraction data or process the other amendment operations.
 
 ## Text and interval model
 
@@ -36,4 +36,10 @@ python -m unittest -v
 The four Article 21A and Article 45 records remain `partially_verified`. The two Article 174 records are `verified` only within their explicit evidence coverage: the original wording through 1951-06-17, and the First Amendment replacement through 2026-05-01. The official consolidated Constitution Preface and Article 174 annotation support amendment-history coverage through the 2026 snapshot. The First Amendment Gazette facsimile and an explicit primary assent record remain provenance gaps; they are not treated as Article 174 effective-date evidence. No legal validity after 2026-05-01 is claimed. Passing schema and software checks alone does not establish legal-source completeness.
 
 The existing `processed/amendment_metadata.json` incorrectly uses assent day, 2002-12-12, as Amendment 86 commencement. The pilot preserves the Act's assent date only as metadata and uses 2010-04-01 as the effective boundary with the notification reference above.
+
+## Additional bounded runtime records
+
+The runtime dataset includes two Article 85 records, two Article 134A records, paired pre-insertion/insertion records for Articles 39A, 43A and 48A, and baseline records for Articles 52, 56, 57 and 63. The added records have these bounded intervals: 39A/43A/48A pre-insertion `[1950-01-26, 1977-01-03)` with coverage through 1977-01-02, followed by insertion records `[1977-01-03, null)` with evidence through 2026-05-01; Articles 52, 56, 57 and 63 are `[1950-01-26, null)` with evidence through 2026-05-01. The 1949 scan and official consolidated Article pages were visually inspected for the baselines; the relevant 42nd Amendment Act and consolidated pages were inspected for the insertions. The consolidated Article annotations support the insertion dates and the edition preface bounds the evidence snapshot. Underlying Gazette commencement notifications and explicit Act assent/publication records were not inspected; those provenance limitations are recorded in each record. The official consolidated edition shows Article 51A's spelling as “spirit” while the local 42nd Amendment scan reads “sprit” in clauses (e) and (h), so Article 51A remains excluded pending resolution. No validity after 2026-05-01 is claimed.
+
+Run `python processed/canonical/build_verified_dataset.py` to regenerate the runtime dataset, then validate it with `python processed/canonical/validate_article_versions.py processed/canonical/article_versions_verified.json`. The bounded expansion source records are defined in `processed/canonical/article_versions_expansion_records.py`; they remain separate from the preserved pilot. Regression tests are in `tests/test_article_134a_temporal_records.py` and `tests/test_temporal_expansion_records.py`.
 

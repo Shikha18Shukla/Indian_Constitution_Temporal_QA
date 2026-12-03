@@ -15,7 +15,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET_PATH = ROOT / "processed" / "canonical" / "article_versions_pilot.json"
+DEFAULT_DATASET_PATH = ROOT / "processed" / "canonical" / "article_versions_verified.json"
+LEGACY_PILOT_DATASET_PATH = ROOT / "processed" / "canonical" / "article_versions_pilot.json"
 DEFAULT_SCHEMA_PATH = ROOT / "processed" / "canonical" / "article_versions_dataset.schema.json"
 GENERIC_PROVISION_SCHEMA_PATH = ROOT / "processed" / "full_corpus" / "temporal_provision_versions.schema.json"
 VERIFIED_STATUS_THRESHOLD = "verified"

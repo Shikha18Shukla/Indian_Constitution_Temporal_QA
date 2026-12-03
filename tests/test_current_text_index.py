@@ -1,5 +1,6 @@
 """Current-text candidate index tests; all fixture text is synthetic."""
 
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -94,6 +95,8 @@ class CurrentTextIndexTests(unittest.TestCase):
             self.assertEqual(hits[0].metadata["legal_verification_status"], "unverified")
             self.assertEqual(manifest["static_index_overwritten"], False)
             self.assertEqual(manifest["current_provision_candidates"], 1)
+            self.assertTrue(Path(manifest["inventory_path"]).samefile(inventory))
+            self.assertEqual(manifest["inventory_sha256"], hashlib.sha256(inventory.read_bytes()).hexdigest())
             self.assertTrue(manifest_path.is_file())
 
     def test_refuses_frozen_static_index_target(self):
