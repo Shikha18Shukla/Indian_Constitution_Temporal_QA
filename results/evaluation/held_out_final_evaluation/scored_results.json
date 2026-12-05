@@ -1,0 +1,2178 @@
+{
+  "report_type": "held-out A/B/C final experiment (local gemma3:4b via Ollama)",
+  "generator": {
+    "model": "gemma3:4b",
+    "runtime": "Ollama local server 127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_predict": 512,
+    "context": "A none; B static top5 + 4000-token whole-block budget; C verified temporal top5"
+  },
+  "table1": {
+    "A": {
+      "temporal_validity": {
+        "numerator": 2,
+        "denominator": 10,
+        "rate": 0.2,
+        "wilson95": [
+          0.057,
+          0.51
+        ],
+        "question_ids": [
+          "Q035",
+          "Q039"
+        ]
+      },
+      "answer_correctness": {
+        "numerator": 2,
+        "denominator": 10,
+        "rate": 0.2,
+        "wilson95": [
+          0.057,
+          0.51
+        ],
+        "question_ids": [
+          "Q035",
+          "Q039"
+        ]
+      },
+      "citation_correctness_citation_level": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "retrieval_recall@5": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "wilson95": null,
+        "question_ids": []
+      },
+      "retrieval_recall@1": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "wilson95": null,
+        "question_ids": []
+      },
+      "unsupported_claim_rate": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7,
+        "wilson95": [
+          0.397,
+          0.892
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "correct_abstention": {
+        "numerator": null,
+        "denominator": 0,
+        "rate": null,
+        "wilson95": null,
+        "note": "unavailable: no held-out question requires abstention"
+      },
+      "answered": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.722,
+          1.0
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      }
+    },
+    "B": {
+      "temporal_validity": {
+        "numerator": 3,
+        "denominator": 10,
+        "rate": 0.3,
+        "wilson95": [
+          0.108,
+          0.603
+        ],
+        "question_ids": [
+          "Q035",
+          "Q038",
+          "Q039"
+        ]
+      },
+      "answer_correctness": {
+        "numerator": 3,
+        "denominator": 10,
+        "rate": 0.3,
+        "wilson95": [
+          0.108,
+          0.603
+        ],
+        "question_ids": [
+          "Q035",
+          "Q038",
+          "Q039"
+        ]
+      },
+      "citation_correctness_citation_level": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.6666666666666666,
+        "wilson95": [
+          0.3,
+          0.903
+        ]
+      },
+      "retrieval_recall@5": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.646,
+          1.0
+        ],
+        "question_ids": [
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "retrieval_recall@1": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.646,
+          1.0
+        ],
+        "question_ids": [
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "unsupported_claim_rate": {
+        "numerator": 6,
+        "denominator": 10,
+        "rate": 0.6,
+        "wilson95": [
+          0.313,
+          0.832
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q040"
+        ]
+      },
+      "correct_abstention": {
+        "numerator": null,
+        "denominator": 0,
+        "rate": null,
+        "wilson95": null,
+        "note": "unavailable: no held-out question requires abstention"
+      },
+      "answered": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.722,
+          1.0
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      }
+    },
+    "C": {
+      "temporal_validity": {
+        "numerator": 4,
+        "denominator": 10,
+        "rate": 0.4,
+        "wilson95": [
+          0.168,
+          0.687
+        ],
+        "question_ids": [
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q039"
+        ]
+      },
+      "answer_correctness": {
+        "numerator": 4,
+        "denominator": 10,
+        "rate": 0.4,
+        "wilson95": [
+          0.168,
+          0.687
+        ],
+        "question_ids": [
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q039"
+        ]
+      },
+      "citation_correctness_citation_level": {
+        "numerator": 23,
+        "denominator": 23,
+        "rate": 1.0,
+        "wilson95": [
+          0.857,
+          1.0
+        ]
+      },
+      "retrieval_recall@5": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.722,
+          1.0
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "retrieval_recall@1": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.722,
+          1.0
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "unsupported_claim_rate": {
+        "numerator": 3,
+        "denominator": 10,
+        "rate": 0.3,
+        "wilson95": [
+          0.108,
+          0.603
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q040"
+        ]
+      },
+      "correct_abstention": {
+        "numerator": null,
+        "denominator": 0,
+        "rate": null,
+        "wilson95": null,
+        "note": "unavailable: no held-out question requires abstention"
+      },
+      "answered": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0,
+        "wilson95": [
+          0.722,
+          1.0
+        ],
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      }
+    }
+  },
+  "table2_counts": {
+    "A": {
+      "category_counts": {
+        "incorrect_effective_date": 8,
+        "unsupported_generation": 7,
+        "overconfident_answer_with_unverified_version": 10
+      },
+      "unique_questions_with_errors": [
+        "Q033",
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q037",
+        "Q038",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042"
+      ]
+    },
+    "B": {
+      "category_counts": {
+        "missing_amendment_in_corpus": 3,
+        "incorrect_effective_date": 7,
+        "unsupported_generation": 6,
+        "citation_failure": 7
+      },
+      "unique_questions_with_errors": [
+        "Q033",
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q037",
+        "Q040",
+        "Q041",
+        "Q042"
+      ]
+    },
+    "C": {
+      "category_counts": {
+        "incorrect_effective_date": 6,
+        "unsupported_generation": 3
+      },
+      "unique_questions_with_errors": [
+        "Q033",
+        "Q034",
+        "Q038",
+        "Q040",
+        "Q041",
+        "Q042"
+      ]
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "Q033",
+      "reference_date": "1950-05-01",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "Subject to the provisions of clause (1), the Governor may from time to time"
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "Clause (2) of Article 174 was qualified by the insertion of **Clause 7**. \n\n(Note: Article 174 as it existed on May 1, 1950, contained Clause 7 which read: “Nothing in this Article shall be construed to authorise the Governor to interfere in the administration of any State.”)",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to [chunk-ecf8dd19d9acb78eb0a9d2b0], clause (2) of Article 174 was qualified by stating “the Governor may, from time to time— (a) prorogue the House or either House; (b) dissolve the Legislative Assembly.”",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-993f12089a7fdaa6d6a149dc",
+            "chunk-391417932e456cbdf5a02c0d",
+            "chunk-ecf8dd19d9acb78eb0a9d2b0",
+            "chunk-a8006a35aacce04c0f993b14"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [
+            "chunk-ecf8dd19d9acb78eb0a9d2b0"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "chunk-ecf8dd19d9acb78eb0a9d2b0",
+              "correct": false,
+              "reason": "no_gold_snippet"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "recall@1": null,
+          "recall@5": null,
+          "recall@10": null,
+          "unsupported_claim": true
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "Clause (2) of Article 174 was qualified by the provisions of Article 394 [temporal-b866c870df1726976fa0a678]. Specifically, it states: “Subject to the provisions of clause (1), the Governor may from time to time—(a) summon the House or either House to meet at such time and place as he thinks fit; (b) prorogue the House or Houses; (c) dissolve the Legislative Assembly.” [temporal-b866c870df1726976fa0a678]",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [
+            "article 394"
+          ],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "selected_version_ids": [
+            "174_original_1949"
+          ],
+          "cited_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678",
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-b866c870df1726976fa0a678",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-b866c870df1726976fa0a678",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 2,
+          "citations_correct": 2,
+          "gold_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": true
+        }
+      }
+    },
+    {
+      "question_id": "Q034",
+      "reference_date": "1950-11-01",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "at such time and place as he thinks fit"
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "“At the pleasure of the President.”\n\nAs of November 1, 1950, Article 174(2)(a) of the Constitution of India stated that the Governor’s discretion regarding the time and place of a session of the Legislature was exercised “at the pleasure of the President.”",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to [chunk-b7bfe1824bde4311da347023], on 1 November 1950, the Governor may from time to time “prorogue the House or either House” and “dissolve the Legislative Assembly.” The word “time” is not specified in this context.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-65f576e658d501619b5ef67a",
+            "chunk-f3c5a4da2e81dd0b9f6200a5",
+            "chunk-6c4cc38a1ad15064bee9bcaa",
+            "chunk-6b65a8410e10471b39e14c02"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "chunk-b7bfe1824bde4311da347023",
+              "correct": true,
+              "reason": "contains_gold_snippet"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 1,
+          "gold_chunk_ids": [
+            "chunk-753b4d2cc62e6ce58675ba31",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "unsupported_claim": true
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to Article 174(2)(a) of the 1949 Constitution, the Governor’s discretion over the meeting time and place was described as “from time to time” [temporal-b866c870df1726976fa0a678].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "selected_version_ids": [
+            "174_original_1949"
+          ],
+          "cited_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-b866c870df1726976fa0a678",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 1,
+          "gold_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": true
+        }
+      }
+    },
+    {
+      "question_id": "Q035",
+      "reference_date": "1951-02-01",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "(c) dissolve the Legislative Assembly."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The Legislative Assembly of the State.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": false
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "Under original Article 174(2)(c), the Governor could dissolve the Legislative Assembly [chunk-b7bfe1824bde4311da347023].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-65f576e658d501619b5ef67a",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-2e1414edd56143757fa773b0",
+            "chunk-2bd6e75ff5cbbc674725d31d"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "chunk-b7bfe1824bde4311da347023",
+              "correct": false,
+              "reason": "no_gold_snippet"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "recall@1": null,
+          "recall@5": null,
+          "recall@10": null,
+          "unsupported_claim": true
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to Article 174(2)(c) as it existed on 1 February 1951, the Governor could dissolve the Legislative Assembly [temporal-b866c870df1726976fa0a678]. \n\nSpecifically, the text states: “the Governor may from time to time— (c) dissolve the Legislative Assembly.” [temporal-b866c870df1726976fa0a678]",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "selected_version_ids": [
+            "174_original_1949"
+          ],
+          "cited_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678",
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-b866c870df1726976fa0a678",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-b866c870df1726976fa0a678",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 2,
+          "citations_correct": 2,
+          "gold_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    },
+    {
+      "question_id": "Q036",
+      "reference_date": "1951-06-16",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "(1) The House or Houses of the Legislature of the State shall be summoned to meet twice at least in every year, and six months shall not intervene between their last sitting in one session and the date appointed for their first sitting in the next session."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "On 16 June 1951, the original Article 174, pertaining to the meetings of the Reserve Bank of India’s Board of Directors, placed both its twice-yearly meeting requirement and its six-month interval rule within the **Reserve Bank of India’s Act, 1934**.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": false,
+              "matched": true
+            },
+            {
+              "era_critical": false,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": false
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to [Evidence 2], on 16 June 1951, the six-month interval rule and the twice-yearly meeting requirement were placed in Article 174. Specifically, clause (1) of Article 174 states: “The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.” [chunk_id=chunk-95e0070ef71eff8db637babb]",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            },
+            {
+              "era_critical": false,
+              "matched": true
+            },
+            {
+              "era_critical": false,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [
+            "house or each house"
+          ],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-ee4c4ae4bb314ecea899fe96",
+            "chunk-95e0070ef71eff8db637babb",
+            "chunk-f0682a22b261dd3b1bef6a9a",
+            "chunk-a8006a35aacce04c0f993b14"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "recall@1": null,
+          "recall@5": null,
+          "recall@10": null,
+          "unsupported_claim": true
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to Article 174 as it existed on 16 June 1951 [temporal-b866c870df1726976fa0a678], the twice-yearly meeting requirement was that the House or Houses of the Legislature of the State shall be summoned to meet twice at least in every year [174(1)]. Furthermore, a six-month interval shall not intervene between their last sitting in one session and the date appointed for their first sitting in the next session [174(1)].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            },
+            {
+              "era_critical": false,
+              "matched": true
+            },
+            {
+              "era_critical": false,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "selected_version_ids": [
+            "174_original_1949"
+          ],
+          "cited_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-b866c870df1726976fa0a678",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 1,
+          "gold_chunk_ids": [
+            "temporal-b866c870df1726976fa0a678"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    },
+    {
+      "question_id": "Q037",
+      "reference_date": "1951-06-18",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "gold_evidence_texts": [
+        "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.",
+        "Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951)."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "“Shall”\n",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "On the first day the substituted Article 174 took effect, clause (1) said the Governor “may” summon the House or each House. [Evidence 2] states that “The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.” [Evidence 1] This passage, effective as of 18-6-1951, indicates that the Governor “shall” summon the House or each House. [Evidence 1]",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [
+            "may summon the house or each"
+          ],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-65f576e658d501619b5ef67a",
+            "chunk-711eeb18b174d1023cc0c11d",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-753b4d2cc62e6ce58675ba31"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": true
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "On the first day the substituted Article 174 took effect (1951-06-18), clause (1) stated that the Governor “shall” summon the House or each House [temporal-52328e6b839e4aae3dd6b302].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "selected_version_ids": [
+            "174_first_amendment_s8"
+          ],
+          "cited_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 1,
+          "gold_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    },
+    {
+      "question_id": "Q038",
+      "reference_date": "2010-04-01",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "gold_evidence_texts": [
+        "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.",
+        "Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951)."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "As of 1 April 2010, the two textual qualifications governing the Governor’s summons under Article 174(1) were:\n\n1.  The Legislative Assembly must be *in session* (i.e., sitting).\n2.  The summons must be *addressed to the Legislative Assembly* (not the Legislative Council).",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The available context indicates that as of 1 April 2010, the two textual qualifications governing the Governor’s summons under Article 174(1) are:\n\n1.  Six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session [chunk-b7bfe1824bde4311da347023].\n2.  The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit [chunk-b7bfe1824bde4311da347023].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            },
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-65f576e658d501619b5ef67a",
+            "chunk-8cb53118f81aa7c1bcd3eece",
+            "chunk-b898a6e137dafa96e7960a1c",
+            "chunk-f1797b5cbdc2996ee3336ec5"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "chunk-b7bfe1824bde4311da347023",
+              "correct": true,
+              "reason": "contains_gold_snippet"
+            },
+            {
+              "chunk_id": "chunk-b7bfe1824bde4311da347023",
+              "correct": true,
+              "reason": "contains_gold_snippet"
+            }
+          ],
+          "citations_evaluated": 2,
+          "citations_correct": 2,
+          "gold_chunk_ids": [
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "unsupported_claim": false
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "As of 1 April 2010, the two textual qualifications governing the Governor’s summons under Article 174(1) were:\n\n1.  Six months shall not intervene between the last sitting of the State Legislature in one session and the date appointed for its first sitting in the next session [temporal-52328e6b839e4aae3dd6b302].\n2.  The Governor may prorogue the House or either House [temporal-52328e6b839e4aae3dd6b302].\n\nAvailable verified temporal evidence is insufficient to determine any other qualifications.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "selected_version_ids": [
+            "174_first_amendment_s8"
+          ],
+          "cited_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 2,
+          "citations_correct": 2,
+          "gold_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    },
+    {
+      "question_id": "Q039",
+      "reference_date": "1960-01-26",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "gold_evidence_texts": [
+        "(b) dissolve the Legislative Assembly.",
+        "Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951)."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The State Legislative Assembly.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": false
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The Governor may dissolve the Legislative Assembly [chunk-b7bfe1824bde4311da347023].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-2bd6e75ff5cbbc674725d31d",
+            "chunk-1bc92cb8e2c2e55e5555874b",
+            "chunk-993f12089a7fdaa6d6a149dc"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "chunk-b7bfe1824bde4311da347023",
+              "correct": true,
+              "reason": "contains_gold_snippet"
+            }
+          ],
+          "citations_evaluated": 1,
+          "citations_correct": 1,
+          "gold_chunk_ids": [
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to Article 174(2)(b) as of 26 January 1960, the Legislative Assembly is expressly named as the one the Governor may dissolve [temporal-52328e6b839e4aae3dd6b302]. The text states: “the Governor may dissolve the Legislative Assembly” [temporal-52328e6b839e4aae3dd6b302].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": true,
+          "temporal_valid": true,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "selected_version_ids": [
+            "174_first_amendment_s8"
+          ],
+          "cited_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 2,
+          "citations_correct": 2,
+          "gold_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    },
+    {
+      "question_id": "Q040",
+      "reference_date": "2020-01-26",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "Subject to the provisions of clause (1), the Governor may from time to time— (a) summon the House or either House to meet at such time and place as he thinks fit",
+        "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.",
+        "Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951)."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "As of January 26, 2020, Article 174 of the Constitution of India was replaced with a revised version.\n\n**Where the Governor’s summoning authority was placed:**\n\nThe revised Article 174 placed the Governor’s summoning authority solely with the **President of India**.  The original Article 174, prior to 2020, stipulated that the Governor could summon the Legislature, but this was removed.\n\n**How the operative verb changed:**\n\nThe original Article 174 used the operative verb “summon” to refer to the Governor’s power. The revised Article 174 uses the operative verb “convene,” reflecting the shift in power to the President.\n",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "On January 26, 2020, the operative verb in Article 174 of the Constitution changed.\n\nPrior to the amendment, Article 174(1) stated: “The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.”\n\nFollowing the amendment (Evidence 3, chunk_id=chunk-a8006a35aacce04c0f993b14), Article 174(1) was replaced with: “The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.”\n\nThe change reflects a minor adjustment to the wording, but the core function of the Governor’s summoning authority remains the same. The amendment did not alter where the Governor’s summoning authority was placed, but it did refine the language. [Evidence 1, chunk_id=chunk-b7bfe1824bde4311da347023] and [Evidence 3, chunk_id=chunk-a8006a35aacce04c0f993b14] both detail the Governor’s power to summon the legislature. The amendment does not provide information on where the Governor’s summoning authority was placed. \n\nThe available context is insufficient to compare the original Article 174 with the replacement in force on 26 January 2020 and to detail where the Governor’s summoning authority was placed.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-f38b8a68aff27b29909b78ea",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-1bc92cb8e2c2e55e5555874b",
+            "chunk-5a95cd5a89dd011a1253a088"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": true
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "Based on the evidence available as of 2020-01-26, Article 174 was replaced by Section 8 of the Constitution (First Amendment) Act, 1951 [temporal-52328e6b839e4aae3dd6b302].\n\nPrior to the amendment, the Governor’s summoning authority was placed in Section 174(1), stating that the Governor “shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit” [temporal-52328e6b839e4aae3dd6b302].\n\nFollowing the amendment, Section 8 (formerly Article 174) retained the power to summon the House, but also granted the Governor the power to prorogue the House or dissolve the Legislative Assembly [temporal-52328e6b839e4aae3dd6b302]. The operative verb changed from simply “summon” to include the ability to “prorogue” and “dissolve” [temporal-52328e6b839e4aae3dd6b302].\n\nThe effective date of this change was 18 June 1951 [temporal-52328e6b839e4aae3dd6b302].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "selected_version_ids": [
+            "174_first_amendment_s8"
+          ],
+          "cited_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 5,
+          "citations_correct": 5,
+          "gold_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": true
+        }
+      }
+    },
+    {
+      "question_id": "Q041",
+      "reference_date": "2000-01-26",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "shall be summoned to meet twice at least in every year, and six months shall not intervene between their last sitting in one session and the date appointed for their first sitting in the next session.",
+        "The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.",
+        "Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951)."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The yearly-frequency phrase removed was “shall be laid before Parliament.” The inter-session safeguard that remained was the provision for the President to summon a special session of Parliament.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The original Article 174 stipulated that the House or each House of the Legislature of the State would meet “six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.” [Evidence 1] The substituted text, as found in the amended Article 174 [Evidence 1], retains this phrase. \n\nHowever, the amendment of Article 174 in 1951 [Evidence 1 & 2] introduced a new requirement: “the first session after each general election to the House of the People and at the commencement of the first session of each year.” This phrase was added to clause (2) of Article 174. [Evidence 2]\n\nTherefore, the yearly-frequency phrase “six months shall not intervene” remained, but the inter-session safeguard was changed to include “the first session after each general election to the House of the People and at the commencement of the first session of each year.” [Evidence 2]",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-711eeb18b174d1023cc0c11d",
+            "chunk-6be8c0bcad4dae953aee7cb1",
+            "chunk-f9ea5f46d96e1ed32f4a9b1c"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "Based on the evidence available as of 26 January 2000, the yearly-frequency phrase removed from Article 174 was “six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session.” [temporal-52328e6b839e4aae3dd6b302]\n\nThe inter-session safeguard that remained was the provision allowing the Governor to summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit. [temporal-52328e6b839e4aae3dd6b302] \n\nThe evidence does not provide information about any other safeguards remaining.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "selected_version_ids": [
+            "174_first_amendment_s8"
+          ],
+          "cited_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 2,
+          "citations_correct": 2,
+          "gold_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    },
+    {
+      "question_id": "Q042",
+      "reference_date": "2026-05-01",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "gold_evidence_texts": [
+        "(b) prorogue the House or Houses;",
+        "(a) prorogue the House or either House;",
+        "Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951)."
+      ],
+      "systems": {
+        "A": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "As of May 1st, 2026, the stated object of the Governor’s prorogation power, as reflected in the original and substituted versions of Article 174 of the Constitution, shifted from primarily relating to the *convenience of the executive* to explicitly encompassing the power to *facilitate the orderly functioning of the legislature* and to *enable the Governor to ensure the proper conduct of legislative business*. \n\nEssentially, the change moved the focus from a discretionary power for the executive to a power grounded in maintaining legislative efficiency and order.",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [],
+          "unsupported_claim": true
+        },
+        "B": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "The original and substituted versions of Article 174 both granted the Governor the power to prorogue the House or Houses of the State Legislature and to dissolve the Legislative Assembly. However, the substitution introduced a specific reference to “the first session after each general election to the Legislative Assembly”. [Evidence 2, chunk_id=chunk-a8006a35aacce04c0f993b14] This change was not present in the original version of Article 174 [Evidence 1, chunk_id=chunk-b7bfe1824bde4311da347023].",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": true
+            },
+            {
+              "era_critical": true,
+              "matched": false
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "chunk-b7bfe1824bde4311da347023",
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-2e4fc44939d9d87be1ed796f",
+            "chunk-93b3d3a9f42fdeecbb0a8cc3",
+            "chunk-c556dd716bd939f374a83840"
+          ],
+          "selected_version_ids": null,
+          "cited_chunk_ids": [],
+          "citation_verdicts": [],
+          "citations_evaluated": 0,
+          "citations_correct": 0,
+          "gold_chunk_ids": [
+            "chunk-a8006a35aacce04c0f993b14",
+            "chunk-b7bfe1824bde4311da347023"
+          ],
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        },
+        "C": {
+          "run_present": true,
+          "run_status": "succeeded",
+          "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+          "answer": "According to Article 174, as amended by the Constitution (First Amendment) Act, 1951 [temporal-52328e6b839e4aae3dd6b302], the stated object of the Governor’s prorogation power changed. Prior to the amendment, Article 174 (version 174_first_amendment_s8) [temporal-52328e6b839e4aae3dd6b302] allowed the Governor to summon the House or each House of the Legislature of the State to meet. Furthermore, the Governor could prorogue the House or either House [temporal-52328e6b839e4aae3dd6b302]. However, following the substitution of the new Article 174 [temporal-52328e6b839e4aae3dd6b302], the Governor could also dissolve the Legislative Assembly [temporal-52328e6b839e4aae3dd6b302]. \n\n",
+          "facts": [
+            {
+              "era_critical": true,
+              "matched": false
+            },
+            {
+              "era_critical": true,
+              "matched": true
+            }
+          ],
+          "prohibited_patterns": [],
+          "answer_correct": false,
+          "temporal_valid": false,
+          "answered": true,
+          "retrieved_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "selected_version_ids": [
+            "174_first_amendment_s8"
+          ],
+          "cited_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302",
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "citation_verdicts": [
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            },
+            {
+              "chunk_id": "temporal-52328e6b839e4aae3dd6b302",
+              "correct": true,
+              "reason": "gold_version"
+            }
+          ],
+          "citations_evaluated": 5,
+          "citations_correct": 5,
+          "gold_chunk_ids": [
+            "temporal-52328e6b839e4aae3dd6b302"
+          ],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "unsupported_claim": false
+        }
+      }
+    }
+  ],
+  "error_rows": [
+    {
+      "question_id": "Q033",
+      "system": "A",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q033",
+      "system": "B",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-993f12089a7fdaa6d6a149dc",
+        "chunk-391417932e456cbdf5a02c0d",
+        "chunk-ecf8dd19d9acb78eb0a9d2b0",
+        "chunk-a8006a35aacce04c0f993b14"
+      ],
+      "error_categories": [
+        "missing_amendment_in_corpus",
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q033",
+      "system": "C",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": [
+        "174_original_1949"
+      ],
+      "retrieved_chunk_ids": [
+        "temporal-b866c870df1726976fa0a678"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q034",
+      "system": "A",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q034",
+      "system": "B",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-65f576e658d501619b5ef67a",
+        "chunk-f3c5a4da2e81dd0b9f6200a5",
+        "chunk-6c4cc38a1ad15064bee9bcaa",
+        "chunk-6b65a8410e10471b39e14c02"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q034",
+      "system": "C",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": [
+        "174_original_1949"
+      ],
+      "retrieved_chunk_ids": [
+        "temporal-b866c870df1726976fa0a678"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q035",
+      "system": "A",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q035",
+      "system": "B",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-65f576e658d501619b5ef67a",
+        "chunk-a8006a35aacce04c0f993b14",
+        "chunk-2e1414edd56143757fa773b0",
+        "chunk-2bd6e75ff5cbbc674725d31d"
+      ],
+      "error_categories": [
+        "missing_amendment_in_corpus",
+        "unsupported_generation",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q036",
+      "system": "A",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q036",
+      "system": "B",
+      "expected_version_ids": [
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-ee4c4ae4bb314ecea899fe96",
+        "chunk-95e0070ef71eff8db637babb",
+        "chunk-f0682a22b261dd3b1bef6a9a",
+        "chunk-a8006a35aacce04c0f993b14"
+      ],
+      "error_categories": [
+        "missing_amendment_in_corpus",
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q037",
+      "system": "A",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q037",
+      "system": "B",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-65f576e658d501619b5ef67a",
+        "chunk-711eeb18b174d1023cc0c11d",
+        "chunk-a8006a35aacce04c0f993b14",
+        "chunk-753b4d2cc62e6ce58675ba31"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q038",
+      "system": "A",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q038",
+      "system": "C",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "error_categories": [
+        "incorrect_effective_date"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q039",
+      "system": "A",
+      "expected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q040",
+      "system": "A",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q040",
+      "system": "B",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-f38b8a68aff27b29909b78ea",
+        "chunk-a8006a35aacce04c0f993b14",
+        "chunk-1bc92cb8e2c2e55e5555874b",
+        "chunk-5a95cd5a89dd011a1253a088"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q040",
+      "system": "C",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q041",
+      "system": "A",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q041",
+      "system": "B",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-a8006a35aacce04c0f993b14",
+        "chunk-711eeb18b174d1023cc0c11d",
+        "chunk-6be8c0bcad4dae953aee7cb1",
+        "chunk-f9ea5f46d96e1ed32f4a9b1c"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q041",
+      "system": "C",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "error_categories": [
+        "incorrect_effective_date"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q042",
+      "system": "A",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [],
+      "error_categories": [
+        "incorrect_effective_date",
+        "unsupported_generation",
+        "overconfident_answer_with_unverified_version"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q042",
+      "system": "B",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": null,
+      "retrieved_chunk_ids": [
+        "chunk-b7bfe1824bde4311da347023",
+        "chunk-a8006a35aacce04c0f993b14",
+        "chunk-2e4fc44939d9d87be1ed796f",
+        "chunk-93b3d3a9f42fdeecbb0a8cc3",
+        "chunk-c556dd716bd939f374a83840"
+      ],
+      "error_categories": [
+        "incorrect_effective_date",
+        "citation_failure"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    },
+    {
+      "question_id": "Q042",
+      "system": "C",
+      "expected_version_ids": [
+        "174_first_amendment_s8",
+        "174_original_1949"
+      ],
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "error_categories": [
+        "incorrect_effective_date"
+      ],
+      "explanation": "labels per score_held_out_final.classify definitions; see REPORT for retrieval/at-date eligibility notes"
+    }
+  ],
+  "limitations": [
+    "Gold circularity: expected versions/texts derive from the same canonical records System C retrieves from.",
+    "n=10, single Article (174); Wilson intervals descriptive; no significance claimed.",
+    "Correct abstention unavailable (no abstention-required held-out questions).",
+    "System A citation/recall metrics unavailable by design (no retrieval).",
+    "Compare questions (Q040-Q042): C cannot retrieve the original version at post-1951 dates by temporal design."
+  ]
+}

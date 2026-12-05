@@ -1,0 +1,193 @@
+{
+  "model": "gemma3:4b",
+  "settings": {
+    "model_name": "gemma3:4b (ollama local, temp0 seed42)",
+    "temperature": 0.0,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 300,
+    "max_retries": 0,
+    "retry_backoff_seconds": 0.0
+  },
+  "runs": [
+    {
+      "system": "A",
+      "question_id": "Q033",
+      "run_status": "succeeded",
+      "elapsed_seconds": 18.42
+    },
+    {
+      "system": "A",
+      "question_id": "Q034",
+      "run_status": "succeeded",
+      "elapsed_seconds": 14.83
+    },
+    {
+      "system": "A",
+      "question_id": "Q035",
+      "run_status": "succeeded",
+      "elapsed_seconds": 4.97
+    },
+    {
+      "system": "A",
+      "question_id": "Q036",
+      "run_status": "succeeded",
+      "elapsed_seconds": 15.29
+    },
+    {
+      "system": "A",
+      "question_id": "Q037",
+      "run_status": "succeeded",
+      "elapsed_seconds": 4.66
+    },
+    {
+      "system": "A",
+      "question_id": "Q038",
+      "run_status": "succeeded",
+      "elapsed_seconds": 16.16
+    },
+    {
+      "system": "A",
+      "question_id": "Q039",
+      "run_status": "succeeded",
+      "elapsed_seconds": 4.88
+    },
+    {
+      "system": "A",
+      "question_id": "Q040",
+      "run_status": "succeeded",
+      "elapsed_seconds": 30.19
+    },
+    {
+      "system": "A",
+      "question_id": "Q041",
+      "run_status": "succeeded",
+      "elapsed_seconds": 10.36
+    },
+    {
+      "system": "A",
+      "question_id": "Q042",
+      "run_status": "succeeded",
+      "elapsed_seconds": 23.79
+    },
+    {
+      "system": "B",
+      "question_id": "Q033",
+      "run_status": "succeeded",
+      "elapsed_seconds": 90.31
+    },
+    {
+      "system": "B",
+      "question_id": "Q034",
+      "run_status": "succeeded",
+      "elapsed_seconds": 93.92
+    },
+    {
+      "system": "B",
+      "question_id": "Q035",
+      "run_status": "succeeded",
+      "elapsed_seconds": 86.14
+    },
+    {
+      "system": "B",
+      "question_id": "Q036",
+      "run_status": "succeeded",
+      "elapsed_seconds": 132.74
+    },
+    {
+      "system": "B",
+      "question_id": "Q037",
+      "run_status": "succeeded",
+      "elapsed_seconds": 95.0
+    },
+    {
+      "system": "B",
+      "question_id": "Q038",
+      "run_status": "succeeded",
+      "elapsed_seconds": 92.93
+    },
+    {
+      "system": "B",
+      "question_id": "Q039",
+      "run_status": "succeeded",
+      "elapsed_seconds": 68.88
+    },
+    {
+      "system": "B",
+      "question_id": "Q040",
+      "run_status": "succeeded",
+      "elapsed_seconds": 138.3
+    },
+    {
+      "system": "B",
+      "question_id": "Q041",
+      "run_status": "succeeded",
+      "elapsed_seconds": 98.64
+    },
+    {
+      "system": "B",
+      "question_id": "Q042",
+      "run_status": "succeeded",
+      "elapsed_seconds": 150.23
+    },
+    {
+      "system": "C",
+      "question_id": "Q033",
+      "run_status": "succeeded",
+      "elapsed_seconds": 51.6
+    },
+    {
+      "system": "C",
+      "question_id": "Q034",
+      "run_status": "succeeded",
+      "elapsed_seconds": 44.38
+    },
+    {
+      "system": "C",
+      "question_id": "Q035",
+      "run_status": "succeeded",
+      "elapsed_seconds": 51.27
+    },
+    {
+      "system": "C",
+      "question_id": "Q036",
+      "run_status": "succeeded",
+      "elapsed_seconds": 53.67
+    },
+    {
+      "system": "C",
+      "question_id": "Q037",
+      "run_status": "succeeded",
+      "elapsed_seconds": 39.52
+    },
+    {
+      "system": "C",
+      "question_id": "Q038",
+      "run_status": "succeeded",
+      "elapsed_seconds": 50.89
+    },
+    {
+      "system": "C",
+      "question_id": "Q039",
+      "run_status": "succeeded",
+      "elapsed_seconds": 33.23
+    },
+    {
+      "system": "C",
+      "question_id": "Q040",
+      "run_status": "succeeded",
+      "elapsed_seconds": 63.08
+    },
+    {
+      "system": "C",
+      "question_id": "Q041",
+      "run_status": "succeeded",
+      "elapsed_seconds": 149.81
+    },
+    {
+      "system": "C",
+      "question_id": "Q042",
+      "run_status": "succeeded",
+      "elapsed_seconds": 262.11
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "hashes": {
+    "held_out_benchmark": "b02f76053afb96ec56477c3097e683eac0b4c3af7ad2de97bb3fdca6cdcfd7a9",
+    "frozen_questions": "da991b43f616bbe9c48c56f7335ea09c5773d9a60e0fd02e362331202865ee1a",
+    "saved_a": "fac22af456bce2ae2ac374d71b7a1aad0bbc6ec092f35e0092f066f9c1c575ab",
+    "saved_b": "689affa9c12c2f60e0b99f4120d199870ea158756758594d66286f76e4e78df8",
+    "saved_c": "1fcee55d13905ad65c58c1b393c11872f3b18bef2b80c9024c3cc34650a74291",
+    "historical_heldout_comparison": "27227da3c31c38168bca9f6fa59ceaec4eb777ef9acc469069c6424cb7ac7703",
+    "paper_docx": "b7d7224f3aeba9e952f70a75acb71ffa64621d168f83af39f7a75926c8c2ba7c"
+  },
+  "A": {
+    "n": 10,
+    "unique_qids": [
+      "Q033",
+      "Q034",
+      "Q035",
+      "Q036",
+      "Q037",
+      "Q038",
+      "Q039",
+      "Q040",
+      "Q041",
+      "Q042"
+    ],
+    "statuses": {
+      "Q033": "succeeded",
+      "Q034": "succeeded",
+      "Q035": "succeeded",
+      "Q036": "succeeded",
+      "Q037": "succeeded",
+      "Q038": "succeeded",
+      "Q039": "succeeded",
+      "Q040": "succeeded",
+      "Q041": "succeeded",
+      "Q042": "succeeded"
+    },
+    "models": [
+      "gemma3:4b (ollama local, temp0 seed42)"
+    ],
+    "temp": [
+      "0.0"
+    ],
+    "max_tokens": [
+      "None"
+    ]
+  },
+  "A_prompt_sample": "Answer the following question about Indian constitutional law. Use the reference date to interpret the question.\n\nReference date: 1950-05-01\nQuestion: Under original Article 174 on 1 May 1950, which earlier clause qualified the Governor’s powers listed in clause (2)?\n\nProvide a direct answer. If you are uncertain, state that clearly.",
+  "A_prompt_contains_expected": [
+    false,
+    false
+  ],
+  "B": {
+    "n": 10,
+    "unique_qids": [
+      "Q033",
+      "Q034",
+      "Q035",
+      "Q036",
+      "Q037",
+      "Q038",
+      "Q039",
+      "Q040",
+      "Q041",
+      "Q042"
+    ],
+    "statuses": {
+      "Q033": "succeeded",
+      "Q034": "succeeded",
+      "Q035": "succeeded",
+      "Q036": "succeeded",
+      "Q037": "succeeded",
+      "Q038": "succeeded",
+      "Q039": "succeeded",
+      "Q040": "succeeded",
+      "Q041": "succeeded",
+      "Q042": "succeeded"
+    },
+    "models": [
+      "gemma3:4b (ollama local, temp0 seed42)"
+    ],
+    "temp": [
+      "None"
+    ],
+    "max_tokens": [
+      "512"
+    ]
+  },
+  "C": {
+    "n": 10,
+    "unique_qids": [
+      "Q033",
+      "Q034",
+      "Q035",
+      "Q036",
+      "Q037",
+      "Q038",
+      "Q039",
+      "Q040",
+      "Q041",
+      "Q042"
+    ],
+    "statuses": {
+      "Q033": "succeeded",
+      "Q034": "succeeded",
+      "Q035": "succeeded",
+      "Q036": "succeeded",
+      "Q037": "succeeded",
+      "Q038": "succeeded",
+      "Q039": "succeeded",
+      "Q040": "succeeded",
+      "Q041": "succeeded",
+      "Q042": "succeeded"
+    },
+    "models": [
+      "gemma3:4b (ollama local, temp0 seed42)"
+    ],
+    "temp": [
+      "None"
+    ],
+    "max_tokens": [
+      "512"
+    ]
+  },
+  "C_selected": {
+    "Q033": [
+      "174_original_1949"
+    ],
+    "Q034": [
+      "174_original_1949"
+    ],
+    "Q035": [
+      "174_original_1949"
+    ],
+    "Q036": [
+      "174_original_1949"
+    ],
+    "Q037": [
+      "174_first_amendment_s8"
+    ],
+    "Q038": [
+      "174_first_amendment_s8"
+    ],
+    "Q039": [
+      "174_first_amendment_s8"
+    ],
+    "Q040": [
+      "174_first_amendment_s8"
+    ],
+    "Q041": [
+      "174_first_amendment_s8"
+    ],
+    "Q042": [
+      "174_first_amendment_s8"
+    ]
+  },
+  "C_retrieval_method": {
+    "Q033": "temporal filter first, then BM25+dense cosine RRF (K=60, lexical weight 4) with exact-provision priority tier over verified date-eligible versions; top-K applied",
+    "Q034": "temporal filter first, then BM25+dense cosine RRF (K=60, lexical weight 4) with exact-provision priority tier over verified date-eligible versions; top-K applied"
+  }
+}

@@ -1,0 +1,25 @@
+system,metric,numerator,denominator,rate,wilson95
+A,temporal_validity,2,10,0.2,"[0.057, 0.51]"
+A,answer_correctness,2,10,0.2,"[0.057, 0.51]"
+A,citation_correctness_citation_level,0,0,,
+A,retrieval_recall@5,0,0,,
+A,retrieval_recall@1,0,0,,
+A,unsupported_claim_rate,7,10,0.7,"[0.397, 0.892]"
+A,correct_abstention,,0,,
+A,answered,10,10,1.0,"[0.722, 1.0]"
+B,temporal_validity,3,10,0.3,"[0.108, 0.603]"
+B,answer_correctness,3,10,0.3,"[0.108, 0.603]"
+B,citation_correctness_citation_level,4,6,0.6666666666666666,"[0.3, 0.903]"
+B,retrieval_recall@5,7,7,1.0,"[0.646, 1.0]"
+B,retrieval_recall@1,7,7,1.0,"[0.646, 1.0]"
+B,unsupported_claim_rate,6,10,0.6,"[0.313, 0.832]"
+B,correct_abstention,,0,,
+B,answered,10,10,1.0,"[0.722, 1.0]"
+C,temporal_validity,4,10,0.4,"[0.168, 0.687]"
+C,answer_correctness,4,10,0.4,"[0.168, 0.687]"
+C,citation_correctness_citation_level,23,23,1.0,"[0.857, 1.0]"
+C,retrieval_recall@5,10,10,1.0,"[0.722, 1.0]"
+C,retrieval_recall@1,10,10,1.0,"[0.722, 1.0]"
+C,unsupported_claim_rate,3,10,0.3,"[0.108, 0.603]"
+C,correct_abstention,,0,,
+C,answered,10,10,1.0,"[0.722, 1.0]"
