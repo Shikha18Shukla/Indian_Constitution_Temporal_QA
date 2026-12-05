@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Indian Constitution Stage 2 Temporal Corpus Manifest",
+  "type": "object",
+  "required": ["dataset_id", "schema_file", "interval_convention", "coverage_note", "artifacts", "runtime_eligibility", "counts"],
+  "properties": {
+    "dataset_id": {"const": "indian-constitution-stage2-temporal-corpus-v1"},
+    "schema_file": {"const": "temporal_corpus_stage2.schema.json"},
+    "interval_convention": {"const": "[effective_from, effective_to)"},
+    "coverage_note": {"type": "string", "minLength": 1},
+    "artifacts": {
+      "type": "object",
+      "required": ["provision_inventory", "candidate_provisions", "temporal_events", "runtime_versions", "official_constitution_snapshot"],
+      "properties": {
+        "provision_inventory": {"$ref": "#/$defs/artifact"},
+        "candidate_provisions": {"$ref": "#/$defs/artifact"},
+        "temporal_events": {"$ref": "#/$defs/artifact"},
+        "runtime_versions": {"$ref": "#/$defs/artifact"},
+        "schedule_history_candidates": {"$ref": "#/$defs/artifact"},
+        "schedule_history_versions": {"$ref": "#/$defs/artifact"},
+        "official_constitution_snapshot": {"$ref": "#/$defs/artifact"}
+      },
+      "additionalProperties": false
+    },
+    "runtime_eligibility": {
+      "type": "object",
+      "required": ["verified_status_required", "legal_interval_required", "evidence_coverage_required", "audit_candidates_retrievable"],
+      "properties": {
+        "verified_status_required": {"const": "verified"},
+        "legal_interval_required": {"const": true},
+        "evidence_coverage_required": {"const": true},
+        "audit_candidates_retrievable": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": ["inventory_records", "candidate_provision_records", "temporal_event_candidate_records", "temporal_event_type_counts", "runtime_version_records", "runtime_verified_records", "runtime_partially_verified_records", "runtime_article_identifiers", "runtime_verified_article_identifiers", "runtime_partially_verified_article_identifiers", "verified_schedule_versions"],
+      "properties": {
+        "inventory_records": {"type": "integer", "minimum": 0},
+        "candidate_provision_records": {"type": "integer", "minimum": 0},
+        "temporal_event_candidate_records": {"type": "integer", "minimum": 0},
+        "temporal_event_type_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "runtime_version_records": {"type": "integer", "minimum": 0},
+        "runtime_verified_records": {"type": "integer", "minimum": 0},
+        "runtime_partially_verified_records": {"type": "integer", "minimum": 0},
+        "runtime_article_identifiers": {"type": "integer", "minimum": 0},
+        "runtime_verified_article_identifiers": {"type": "integer", "minimum": 0},
+        "runtime_partially_verified_article_identifiers": {"type": "integer", "minimum": 0},
+        "schedule_history_candidate_records": {"type": "integer", "minimum": 0},
+        "schedule_history_version_records": {"type": "integer", "minimum": 0},
+        "verified_whole_schedule_versions": {"type": "integer", "minimum": 0},
+        "verified_schedule_entry_versions": {"type": "integer", "minimum": 0},
+        "verified_schedule_versions": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256", "file_format", "record_count"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "file_format": {"enum": ["json", "jsonl", "pdf"]},
+        "record_count": {"type": ["integer", "null"], "minimum": 0},
+        "page_count": {"type": ["integer", "null"], "minimum": 1},
+        "verification_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

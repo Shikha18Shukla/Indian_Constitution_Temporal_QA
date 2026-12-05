@@ -1,0 +1,101 @@
+{
+  "report_type": "reproduction of saved adjudicated A/B/C outcomes (read-only)",
+  "scores_csv": {
+    "path": "results\\evaluation\\adjudicated_per_question_scores.csv",
+    "sha256": "dbbf2542a098e6bfaa3eeca6de5c7a175b7fdd3e120e7a3f341447967fb77ff8",
+    "rows": 75
+  },
+  "saved_runs": {
+    "system_a": {
+      "path": "results\\system_a\\runs.jsonl",
+      "sha256": "fac22af456bce2ae2ac374d71b7a1aad0bbc6ec092f35e0092f066f9c1c575ab",
+      "nonempty_lines": 95
+    },
+    "system_b": {
+      "path": "results\\system_b\\runs.jsonl",
+      "sha256": "689affa9c12c2f60e0b99f4120d199870ea158756758594d66286f76e4e78df8",
+      "nonempty_lines": 84
+    },
+    "system_c": {
+      "path": "results\\system_c\\runs.jsonl",
+      "sha256": "1fcee55d13905ad65c58c1b393c11872f3b18bef2b80c9024c3cc34650a74291",
+      "nonempty_lines": 81
+    }
+  },
+  "systems_all_questions": {
+    "system_a": {
+      "rows": 25,
+      "temporal_validity_primary": {
+        "not_temporal_subset": 13,
+        "fail": 4,
+        "pass": 7,
+        "separate_abstention_test": 1
+      },
+      "substantive_correctness_adjudicated": {
+        "not_scored": 13,
+        "incorrect": 7,
+        "correct": 4,
+        "coverage_test_only": 1
+      },
+      "run_status": {
+        "completed": 25
+      }
+    },
+    "system_b": {
+      "rows": 25,
+      "temporal_validity_primary": {
+        "not_temporal_subset": 13,
+        "fail_no_answer": 4,
+        "fail_wrong_version": 1,
+        "pass": 5,
+        "fail_no_effective_date": 1,
+        "separate_abstention_test": 1
+      },
+      "substantive_correctness_adjudicated": {
+        "not_scored": 13,
+        "abstention": 5,
+        "incorrect": 3,
+        "correct": 3,
+        "coverage_test_only": 1
+      },
+      "run_status": {
+        "completed": 25
+      }
+    },
+    "system_c": {
+      "rows": 25,
+      "temporal_validity_primary": {
+        "not_temporal_subset": 13,
+        "pass": 11,
+        "separate_abstention_test": 1
+      },
+      "substantive_correctness_adjudicated": {
+        "not_scored": 13,
+        "correct": 11,
+        "coverage_test_only": 1
+      },
+      "run_status": {
+        "abstained": 10,
+        "completed": 15
+      }
+    }
+  },
+  "article174_temporal_subset_q021_q031": {
+    "system_a": {
+      "n": 11,
+      "pass": 7,
+      "correct": 4
+    },
+    "system_b": {
+      "n": 11,
+      "pass": 5,
+      "correct": 3
+    },
+    "system_c": {
+      "n": 11,
+      "pass": 11,
+      "correct": 11
+    }
+  },
+  "note": "Frozen saved runs and the adjudicated CSV were not modified. System C failure classification per question is in system_c_routing_audit.json (same output directory)."
+}

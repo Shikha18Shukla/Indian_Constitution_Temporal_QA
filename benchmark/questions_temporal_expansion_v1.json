@@ -1,0 +1,1736 @@
+{
+ "benchmark_id": "indian-constitution-temporal-expansion-v1",
+ "schema_note": "Separately versioned; does not replace or alter the frozen 32-question, Phase 8 or held-out benchmarks. synthetic_diagnostic questions test selection plumbing only and must not be reported as legal accuracy.",
+ "questions": [
+  {
+   "question_id": "N001",
+   "question": "What does Article 50 provide?",
+   "reference_date": "2026-05-01",
+   "question_type": "current_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "50_original_1949"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "50_original_1949",
+     "provision_id": "article:50",
+     "provision_status": "in_force",
+     "expected_text": "50. The State shall take steps to separate the judiciary from the executive in the public services of the State.",
+     "effective_from": "1950-01-26",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 50, original Constitution PDF p. 40 (1-based), printed p. 23; marginal heading excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250; Article 50 is not listed among provisions commencing at once; remaining provisions commenced 1950-01-26.",
+       "effective_date": "1950-01-26"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 50, official consolidated Constitution PDF p. 55; no Article 50-specific amendment footnote appears on the page (the sole footnote on the page annotates Article 49).",
+       "snapshot_date": "2026-05-01",
+       "claim": "The official consolidated Article reproduces the original operative wording. The edition Preface says amendments through the 106th Amendment Act, 2023 are incorporated and footnotes identify changes. No claim is made after the snapshot."
+      },
+      "date_distinction_note": "Article 394 supports the effective date; no Constitution publication or Act assent date is inferred from it.",
+      "unresolved_evidence_gaps": [
+       "No separate Gazette publication or explicit assent record for the original Constitution was inspected; neither is used as the effective-date basis.",
+       "The complete no-change history is supported by the official consolidated Article page and its footnote convention, not an independent exhaustive Act-by-Act negative search.",
+       "Evidence coverage ends 2026-05-01; no legal cessation date or later validity is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 50, original Constitution PDF p. 40 (1-based), printed p. 23; marginal heading excluded from operative text.",
+        "claim": "The original Article 50 operative wording, visually transcribed; marginal heading excluded."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 50 commenced with the remaining constitutional provisions on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 50, PDF p. 55.",
+        "claim": "The official consolidated text matches the original operative wording and shows no Article 50-specific amendment annotation through the snapshot."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N002",
+   "question": "What does Article 51 provide?",
+   "reference_date": "2026-05-01",
+   "question_type": "current_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "51_original_1949"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "51_original_1949",
+     "provision_id": "article:51",
+     "provision_status": "in_force",
+     "expected_text": "51. The State shall endeavour to— (a) promote international peace and security; (b) maintain just and honourable relations between nations; (c) foster respect for international law and treaty obligations in the dealings of organised peoples with one another; and (d) encourage settlement of international disputes by arbitration.",
+     "effective_from": "1950-01-26",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 51, original Constitution PDF p. 40 (1-based), printed p. 23 (clauses (a)-(b)) and PDF p. 41, printed p. 24 (clauses (c)-(d)); marginal heading excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250; Article 51 is not listed among provisions commencing at once; remaining provisions commenced 1950-01-26.",
+       "effective_date": "1950-01-26"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51, official consolidated Constitution PDF p. 55; no Article 51-specific amendment footnote appears on the page (the sole footnote on the page annotates Article 49).",
+       "snapshot_date": "2026-05-01",
+       "claim": "The official consolidated Article reproduces the original operative wording. The edition Preface says amendments through the 106th Amendment Act, 2023 are incorporated and footnotes identify changes. No claim is made after the snapshot."
+      },
+      "date_distinction_note": "Article 394 supports the effective date; no Constitution publication or Act assent date is inferred from it.",
+      "unresolved_evidence_gaps": [
+       "No separate Gazette publication or explicit assent record for the original Constitution was inspected; neither is used as the effective-date basis.",
+       "The complete no-change history is supported by the official consolidated Article page and its footnote convention, not an independent exhaustive Act-by-Act negative search.",
+       "Evidence coverage ends 2026-05-01; no legal cessation date or later validity is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 51, original Constitution PDF p. 40 (1-based), printed p. 23 (clauses (a)-(b)) and PDF p. 41, printed p. 24 (clauses (c)-(d)); marginal heading excluded from operative text.",
+        "claim": "The original Article 51 operative wording, visually transcribed; marginal heading excluded."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 51 commenced with the remaining constitutional provisions on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51, PDF p. 55.",
+        "claim": "The official consolidated text matches the original operative wording and shows no Article 51-specific amendment annotation through the snapshot."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N003",
+   "question": "What exact text of Article 174 was in force on 18 June 1951?",
+   "reference_date": "1951-06-18",
+   "question_type": "historical_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "174_first_amendment_s8"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "174_first_amendment_s8",
+     "provision_id": "article:174",
+     "provision_status": "in_force",
+     "expected_text": "174. Sessions of the State Legislature, prorogation and dissolution.-(1) The Governor shall from time to time summon the House or each House of the Legislature of the State to meet at such time and place as he thinks fit, but six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session. (2) The Governor may from time to time- (a) prorogue the House or either House; (b) dissolve the Legislative Assembly.",
+     "effective_from": "1951-06-18",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "Constitution (First Amendment) Act, 1951, local image-based scan raw/amendments/001_Amendment_1951.pdf; SHA-256 316dae4a42e11ccab825e47b495a8bf2ff0bebbb8877cfe61ba0756c19d1e9c9",
+      "page_or_locator": "Section 8, PDF p. 4 (1-based); the Act directs that the following Article 174 “shall be substituted”. Full operative text visually inspected. No printed folio is visible.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 1 May 2026, raw/constitution/Constitution_of_India_2024.pdf",
+       "page_or_locator": "Article 174 footnote 1, PDF p. 111: “Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951).”",
+       "effective_date": "1951-06-18"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 1 May 2026, raw/constitution/Constitution_of_India_2024.pdf",
+       "page_or_locator": "Article 174 and footnote 1, PDF p. 111; page image inspected. Cover states edition as on 1 May 2026. Current operative wording matches Section 8 words; typography uses em dashes where the 1951 Act scan uses hyphen-minus separators.",
+       "snapshot_date": "2026-05-01",
+       "claim": "Supports current consolidated wording and the 1951 substitution annotation as of 2026-05-01. The Preface states that all constitutional amendments through the 106th Amendment Act, 2023 are incorporated and that footnotes identify the Acts making amendments. This bounded coverage does not establish legal validity after the snapshot date."
+      },
+      "date_distinction_note": "The First Amendment Act prints “[18th June,1951.]” below its title; that date is not labelled assent on the page. Parliamentary compilation reports assent and Gazette notification on 18 June 1951. The official consolidated footnote supports the legal effective date 1951-06-18. The First Amendment Gazette facsimile and primary assent record have not been inspected.",
+      "unresolved_evidence_gaps": [
+       "The First Amendment Gazette facsimile has not been inspected; Gazette publication provenance remains outstanding.",
+       "An explicit primary record of the First Amendment President’s assent has not been inspected; the Act title date is not itself labelled assent.",
+       "The evidence_coverage cutoff is 2026-05-01. No legal cessation date is established and no validity after that date is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (First Amendment) Act, 1951, raw/amendments/001_Amendment_1951.pdf; SHA-256 316dae4a42e11ccab825e47b495a8bf2ff0bebbb8877cfe61ba0756c19d1e9c9",
+        "page_or_locator": "Section 8, PDF p. 4 (1-based).",
+        "claim": "Section 8 directs substitution and supplies the replacement Article 174 wording, preserving the Act scan’s hyphen-minus typography."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Preface, PDF p. 2.",
+        "claim": "The official edition states it incorporates all constitutional amendments through the 106th Amendment Act, 2023, and that footnotes identify the Amendment Acts by which changes were made; the stated edition date is 2026-05-01."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 174 text and footnote 1, PDF p. 111.",
+        "claim": "The Article text matches the Section 8 replacement in operative wording; its note identifies the Section 8 substitution with effect from 1951-06-18. This is the official Article-specific current-history evidence through the 2026-05-01 edition, not a claim beyond that date."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N004",
+   "question": "What exact text of Article 85 was in force on 17 June 1951?",
+   "reference_date": "1951-06-17",
+   "question_type": "historical_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "85_original_1949"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "85_original_1949",
+     "provision_id": "article:85",
+     "provision_status": "in_force",
+     "expected_text": "85. (1) The Houses of Parliament shall be summoned to meet twice at least in every year, and six months shall not intervene between their last sitting in one session and the date appointed for their first sitting in the next session. (2) Subject to the provisions of clause (1), the President may from time to time— (a) summon the Houses or either House to meet at such time and place as he thinks fit; (b) prorogue the Houses; (c) dissolve the House of the People.",
+     "effective_from": "1950-01-26",
+     "effective_to": "1951-06-18",
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 85, PDF p. 58 (1-based), printed p. 41. Complete wording visually verified and transcribed; heading is marginal and excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250. Article 85 is not in the listed provisions coming into force at once; remaining provisions commence 26 January 1950.",
+       "effective_date": "1950-01-26"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 85 footnote 1, PDF p. 71: “Subs. by the Constitution (First Amendment) Act, 1951, s. 6, for art. 85 (w.e.f. 18-6-1951).” This supports the exclusive transition boundary, not a Gazette publication page.",
+       "effective_date": "1951-06-18"
+      },
+      "text_provenance_note": "Exact visually verified transcription of the 1949 scan. Line breaks/layout spacing are joined only; original spelling, clause numbering, punctuation and em dash are preserved.",
+      "date_distinction_note": "1950-01-26 is the constitutional effective date under Article 394. It is not the Constitution adoption date.",
+      "unresolved_evidence_gaps": [
+       "The First Amendment Gazette facsimile has not been inspected; Gazette publication provenance remains outstanding.",
+       "An explicit primary record of the First Amendment President’s assent has not been inspected; the Act title date is not itself labelled assent.",
+       "This coverage ends 1951-06-17 and makes no claim about dates after the legal interval ends on 1951-06-18."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1951-06-17",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 85, PDF p. 58 (1-based), printed p. 41.",
+        "claim": "The exact original Article 85 wording for this version, visually transcribed from the scan."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 85 is not among provisions commencing at once; remaining provisions commenced on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 85 footnote 1, PDF p. 71.",
+        "claim": "Section 6 substitution took effect 1951-06-18, establishing the exclusive end boundary; coverage cutoff remains the preceding day, 1951-06-17."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N005",
+   "question": "Which Amendment Act and section inserted Article 39A, and from what date?",
+   "reference_date": "1980-01-01",
+   "question_type": "amendment_operation",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "39A_42nd_s8"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "39A_42nd_s8",
+     "provision_id": "article:39A",
+     "provision_status": "in_force",
+     "expected_text": "39A. Equal justice and free legal aid.-The State shall secure that the operation of the legal system promotes justice, on a basis of equal opportunity, and shall, in particular, provide free legal aid, by suitable legislation or schemes or in any other way, to ensure that opportunities for securing justice are not denied to any citizen by reason of economic or other disabilities.",
+     "effective_from": "1977-01-03",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Forty-second Amendment) Act, 1976, local scanned Act raw/amendments/042_Amendment_1976.pdf; SHA-256 9148fe881a4565beac0a545f710bf351e44ea551d1893b39875af8acb66ffc9f",
+      "page_or_locator": "Section 8, PDF p. 6, insertion of new Article 39A; complete operative wording visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 39A and its insertion footnote, official consolidated Constitution PDF p. 53.",
+       "effective_date": "1977-01-03"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 39A and its insertion footnote, official consolidated Constitution PDF p. 53.",
+       "snapshot_date": "2026-05-01",
+       "claim": "The official consolidated edition reproduces this Article and its insertion annotation. Its Preface, PDF p. 2, states amendments through the 106th Amendment Act, 2023 are incorporated and describes amendment footnotes as identifying changes. This is bounded evidence through 2026-05-01 only."
+      },
+      "date_distinction_note": "The local Act prints [18th December, 1976.] beneath its title. It is recorded only as the printed Act date, not as assent, Gazette publication, or commencement. The supported Article effective date is 1977-01-03 from the official consolidated footnote.",
+      "unresolved_evidence_gaps": [
+       "The underlying Gazette commencement notification for this provision was not inspected; the effective date is supported by the official consolidated Article annotation.",
+       "An explicit primary assent record and Gazette publication locator for the Act were not inspected.",
+       "No legal cessation date is established; evidence coverage ends 2026-05-01 and no validity after the snapshot is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Forty-second Amendment) Act, 1976, local scanned Act raw/amendments/042_Amendment_1976.pdf; SHA-256 9148fe881a4565beac0a545f710bf351e44ea551d1893b39875af8acb66ffc9f",
+        "page_or_locator": "Section 8, PDF p. 6, insertion of new Article 39A; complete operative wording visually inspected.",
+        "claim": "Section 8 inserts Article 39A and supplies the exact operative text transcribed from the visually inspected Act page."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Edition cover, PDF p. 1; Preface, PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01 and states that amendments through the 106th Amendment Act, 2023 are incorporated with amendment footnotes identifying changes."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 39A and its insertion footnote, official consolidated Constitution PDF p. 53.",
+        "claim": "The consolidated Article text supports Article 39A through the 2026-05-01 snapshot and records its insertion effective 1977-01-03."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "42nd Amendment Act, section 8",
+    "effective 1977-01-03"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N006",
+   "question": "From what date was clause (k) of Article 51A effective?",
+   "reference_date": "2015-01-01",
+   "question_type": "commencement",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "51A_86th_s4"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "51A_86th_s4",
+     "provision_id": "article:51A",
+     "provision_status": "in_force",
+     "expected_text": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which inspired our national struggle for freedom; (c) to uphold and protect the sovereignty, unity and integrity of India; (d) to defend the country and render national service when called upon to do so; (e) to promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women; (f) to value and preserve the rich heritage of our composite culture; (g) to protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures; (h) to develop the scientific temper, humanism and the spirit of inquiry and reform; (i) to safeguard public property and to abjure violence; (j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement. (k) who is a parent or guardian to provide opportunities for education to his child or, as the case may be, ward between the age of six and fourteen years.",
+     "effective_from": "2010-04-01",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Eighty-sixth Amendment) Act, 2002, local Act PDF raw/amendments/086_Amendment_2002.pdf; SHA-256 588aa67f5dc92dba88553ab0348aad7f9eed36b71305997cd21fe5837525f854",
+      "page_or_locator": "Section 4, PDF p. 1: clause (k) added after clause (j), visually inspected. Section 1(2) delegates commencement to Gazette notification.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 2, PDF p. 56: Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 4 (w.e.f. 1-4-2010).",
+       "effective_date": "2010-04-01"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A text and footnotes, PDF p. 56 (visually inspected); clauses (a)-(k) with 'spirit' in clauses (e) and (h).",
+       "effective_date": "2026-05-01"
+      },
+      "text_provenance_note": "Clauses (a)-(j) carried forward from the Gazette-verified 42nd Amendment text; clause (k) from the 86th Amendment Act s.4 (PDF p.1), matching the consolidated Article 51A text (PDF p.56).",
+      "date_distinction_note": "The printed '[12th December, 2002.]' and the delegated commencement are distinct; the effective date is 2010-04-01 per the consolidated annotation. The underlying S.O. 427(E) notification facsimile was not inspected locally.",
+      "unresolved_evidence_gaps": [
+       "The S.O. 427(E) commencement notification facsimile was not inspected; the date rests on the official consolidated Article annotation (same basis as prior verified records).",
+       "Evidence coverage ends 2026-05-01; no validity after the snapshot is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Eighty-sixth Amendment) Act, 2002, local Act PDF raw/amendments/086_Amendment_2002.pdf; SHA-256 588aa67f5dc92dba88553ab0348aad7f9eed36b71305997cd21fe5837525f854",
+        "page_or_locator": "Section 4, PDF p. 1.",
+        "claim": "Section 4 adds clause (k) after clause (j) of Article 51A."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51A text and footnotes 1-2, PDF p. 56 (visually inspected).",
+        "claim": "Full (a)-(k) text with 'spirit'; footnotes give both effective dates and no later change."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "86th Amendment Act, 2002, section 4",
+    "effective 2010-04-01"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N007",
+   "question": "Did Article 32A form part of the Constitution on 31 January 1977?",
+   "reference_date": "1977-01-31",
+   "question_type": "inserted_provision",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "32A_pre_42nd"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "32A_pre_42nd",
+     "provision_id": "article:32A",
+     "provision_status": "not_in_force",
+     "expected_text": null,
+     "effective_from": "1950-01-26",
+     "effective_to": "1977-02-01",
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 32 ends and Article 33 begins in sequence, original Constitution PDF pp. 35-36 (1-based), printed pp. 18-19; no Article 32A appears between them.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250; remaining provisions commenced 1950-01-26.",
+       "effective_date": "1950-01-26"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A insertion footnote 1, PDF p. 50: inserted by the Constitution (Forty-second Amendment) Act, 1976, s. 6 (w.e.f. 1-2-1977).",
+       "effective_date": "1977-02-01"
+      },
+      "date_distinction_note": "1950-01-26 is the constitutional effective date under Article 394, not a publication or adoption date.",
+      "unresolved_evidence_gaps": [
+       "The 42nd Amendment commencement Gazette notification facsimile was not inspected; the effective date is supported by the official consolidated Article annotation.",
+       "Evidence coverage ends 1977-01-31; no claim is made after the insertion boundary."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1977-01-31",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 32/Article 33 sequence, PDF pp. 35-36 (1-based), printed pp. 18-19.",
+        "claim": "The original sequence contains Article 32 followed by Article 33, with no Article 32A."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "The Constitution's remaining provisions commenced on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 32A footnote 1, PDF p. 50.",
+        "claim": "Insertion took effect 1977-02-01, so 1977-01-31 is the final covered day."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "verified not-in-force state before 1977-02-01"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N008",
+   "question": "Did Article 32A form part of the Constitution on 13 April 1978?",
+   "reference_date": "1978-04-13",
+   "question_type": "omitted_provision",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "32A_omitted_43rd"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "32A_omitted_43rd",
+     "provision_id": "article:32A",
+     "provision_status": "omitted",
+     "expected_text": null,
+     "effective_from": "1978-04-13",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Forty-third Amendment) Act, 1977, official Act PDF raw/sources/official/amendment_acts/043_Constitution_Amendment_Act_official.pdf; SHA-256 6827cab7c33b35f1f9671543295ab95862b6ad526931000ffcb3685a9134cc7b",
+      "page_or_locator": "Section 3(1), PDF p. 2: 'Article 32A of the Constitution shall be omitted'; section 3(2) deems pending Article 32 proceedings treatable as if Article 32A had been omitted from 1977-02-01 (pending-proceedings rule only). Visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A omission entry, PDF p. 50: omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 3 (w.e.f. 13-4-1978).",
+       "effective_date": "1978-04-13"
+      },
+      "text_provenance_note": "Null text records the verified omitted state, not missing wording. Section 3(2)'s pending-proceedings deeming (from 1977-02-01) is a transitional rule for pending cases; the omission itself took effect 1978-04-13.",
+      "date_distinction_note": "The bracketed '[13th April, 1978.]' is the Act's printed date; the omission's effective date is 1978-04-13 per the consolidated annotation.",
+      "unresolved_evidence_gaps": [
+       "Evidence coverage ends 2026-05-01 (consolidated snapshot); no validity claim after it."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Forty-third Amendment) Act, 1977, official Act PDF raw/sources/official/amendment_acts/043_Constitution_Amendment_Act_official.pdf; SHA-256 6827cab7c33b35f1f9671543295ab95862b6ad526931000ffcb3685a9134cc7b",
+        "page_or_locator": "Section 3, PDF p. 2.",
+        "claim": "Section 3(1) omits Article 32A; section 3(2) states the pending-proceedings rule."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 32A omission entry, PDF p. 50.",
+        "claim": "The consolidated text records Article 32A as omitted w.e.f. 13-4-1978."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "omitted by the 43rd Amendment Act, section 3, with effect from 1978-04-13"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N009",
+   "question": "How many Council of States seats were allotted to Madras under the Fourth Schedule in 1959?",
+   "reference_date": "1959-01-01",
+   "question_type": "schedule_entry",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "schedule_fourth_7th_s3_1956"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "schedule_fourth_7th_s3_1956",
+     "provision_id": "schedule:fourth",
+     "provision_status": "in_force",
+     "expected_text": "FOURTH SCHEDULE\n[Articles 4(1) and 80(2)]\nAllocation of seats in the Council of States\n\nTo each State or Union territory specified in the first column of the following table, there shall be allotted the number of seats specified in the second column thereof opposite to that State or that Union territory, as the case may be.\n\nTABLE\n\n1. Andhra Pradesh: 18\n2. Assam: 7\n3. Bihar: 22\n4. Bombay: 27\n5. Kerala: 9\n6. Madhya Pradesh: 16\n7. Madras: 17\n8. Mysore: 12\n9. Orissa: 10\n10. Punjab: 11\n11. Rajasthan: 10\n12. Uttar Pradesh: 34\n13. West Bengal: 16\n14. Jammu and Kashmir: 4\n15. Delhi: 3\n16. Himachal Pradesh: 2\n17. Manipur: 1\n18. Tripura: 1\n\nTotal: 220",
+     "effective_from": "1956-11-01",
+     "effective_to": "1960-04-01",
+     "source_reference": {
+      "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+      "page_or_locator": "Section 3(2) substituted Fourth Schedule, PDF pp.9-10 (preamble and entries 1-17 PDF p.9; entries 17-18 and Total PDF p.10). No printed folio visible.",
+      "commencement_evidence": {
+       "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+       "page_or_locator": "Section 1(2), PDF p. 6: 'It shall come into force on the 1st day of November, 1956.' No printed folio is visible on this page.",
+       "effective_date": "1956-11-01"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India [As on 1st May, 2026], Legislative Department consolidated edition, raw/sources/official/constitution/phase8/Constitution_of_India_as_on_2026-05-01_OFFICIAL_BROWSER_DOWNLOAD.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Fourth Schedule footnote 6, PDF p. 305: 'Subs. by the Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), s. 8, for \"17\" (w.e.f. 1-4-1960)' (Madras entry); corroborated by Act 56 of 1959 s.8 (Telangana HC reprint, printed p.739/PDF p.6) substituting 18 for 17 and 221 for 220, appointed day 1-4-1960 per S.O. 2863 (printed p.736/PDF p.3).",
+       "effective_date": "1960-04-01"
+      },
+      "text_provenance_note": "Complete substituted table transcribed from PDF pp.9-10 and visually inspected; leader dots removed, colon supplied as the table separator. Entries 1-18 and Total 220 as enacted.",
+      "date_distinction_note": "Effective 1956-11-01 under s.1(2) (not the 19-Oct-1956 title bracket); first later change 1960-04-01 under Act 56 of 1959 s.8 (not its 24-Dec-1959 print date).",
+      "unresolved_evidence_gaps": [
+       "The Gazette facsimile of the Seventh Amendment Act was not inspected; commencement rests on enacted s.1(2) in the cited Act PDF plus the consolidated footnote (PDF p.304 fn1).",
+       "The India Code PDF of Act 56 of 1959 was unavailable (host timeouts); its s.8 text and appointed day are taken from the cited High Court-hosted reprint, corroborated by the official consolidated footnote. No claim is made on or after 1960-04-01."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1960-03-31",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 3(2) substituted Fourth Schedule, PDF pp.9-10.",
+        "claim": "Supplies the complete 1956 allocation table (18 entries, Total 220)."
+       },
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 1(2), PDF p.6; section 3(2), PDF pp.9-10.",
+        "claim": "Whole Act in force 1956-11-01; s.3(2) substitutes the complete Fourth Schedule."
+       },
+       {
+        "source_document": "The Constitution of India [As on 1st May, 2026], Legislative Department consolidated edition, raw/sources/official/constitution/phase8/Constitution_of_India_as_on_2026-05-01_OFFICIAL_BROWSER_DOWNLOAD.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Fourth Schedule footnotes, PDF pp.304-306; Preface, PDF p.2.",
+        "claim": "Exhaustive footnote scan: earliest later Fourth Schedule marker is Act 56 of 1959 s.8 w.e.f. 1-4-1960; none falls in [1956-11-01, 1960-04-01)."
+       },
+       {
+        "source_document": "The Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), Telangana High Court-hosted law-report reprint PDF raw/sources/official/other_acts/Andhra_Pradesh_Madras_Alteration_of_Boundaries_Act_1959_56_of_1959_thc.pdf; SHA-256 df37c3bfef8584e8fcb4d063720b95affc8a46081ad2a03181d58f352ca398d0",
+        "page_or_locator": "Printed p.736 (PDF p.3) s.1(2) footnote [a] (S.O.2863); printed p.739 (PDF p.6) s.8.",
+        "claim": "Act 56 of 1959 commenced 1-4-1960 and s.8 first changed Madras 17->18 and Total 220->221."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "Madras: 17 seats",
+    "Total: 220"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N010",
+   "question": "Which territories comprised Kerala under the First Schedule in 1958?",
+   "reference_date": "1958-01-01",
+   "question_type": "schedule_entry",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "schedule_first_7th_s2_1956"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "schedule_first_7th_s2_1956",
+     "provision_id": "schedule:first",
+     "provision_status": "in_force",
+     "expected_text": "FIRST SCHEDULE\n\nI. THE STATES\n\n1. Andhra Pradesh. The territories specified in sub-section (1) of section 3 of the Andhra State Act, 1953 and the territories specified in sub-section (1) of section 3 of the States Reorganisation Act, 1956.\n\n2. Assam. The territories which immediately before the commencement of this Constitution were comprised in the Province of Assam, the Khasi States and the Assam Tribal Areas, but excluding the territories specified in the Schedule to the Assam (Alteration of Boundaries) Act, 1951.\n\n3. Bihar. The territories which immediately before the commencement of this Constitution were either comprised in the Province of Bihar or were being administered as if they formed part of that Province, but excluding the territories specified in sub-section (1) of section 3 of the Bihar and West Bengal (Transfer of Territories) Act, 1956.\n\n4. Bombay. The territories specified in sub-section (1) of section 8 of the States Reorganisation Act, 1956.\n\n5. Kerala. The territories specified in sub-section (1) of section 5 of the States Reorganisation Act, 1956.\n\n6. Madhya Pradesh. The territories specified in sub-section (1) of section 9 of the States Reorganisation Act, 1956.\n\n7. Madras. The territories which immediately before the commencement of this Constitution were either comprised in the Province of Madras or were being administered as if they formed part of that Province and the territories specified in section 4 of the States Reorganisation Act, 1956, but excluding the territories specified in sub-section (1) of section 3 and sub-section (1) of section 4 of the Andhra State Act, 1953 and the territories specified in clause (b) of sub-section (1) of section 5, section 6 and clause (d) of sub-section (1) of section 7 of the States Reorganisation Act, 1956.\n\n8. Mysore. The territories specified in sub-section (1) of section 7 of the States Reorganisation Act, 1956.\n\n9. Orissa. The territories which immediately before the commencement of this Constitution were either comprised in the Province of Orissa or were being administered as if they formed part of that Province.\n\n10. Punjab. The territories specified in section 11 of the States Reorganisation Act, 1956.\n\n11. Rajasthan. The territories specified in section 10 of the States Reorganisation Act, 1956.\n\n12. Uttar Pradesh. The territories which immediately before the commencement of this Constitution were either comprised in the Province known as the United Provinces or were being administered as if they formed part of that Province.\n\n13. West Bengal. The territories which immediately before the commencement of this Constitution were either comprised in the Province of West Bengal or were being administered as if they formed part of that Province and the territory of Chandernagore as defined in clause (c) of section 2 of the Chandernagore (Merger) Act, 1954, and also the territories specified in sub-section (1) of section 3 of the Bihar and West Bengal (Transfer of Territories) Act, 1956.\n\n14. Jammu and Kashmir. The territory which immediately before the commencement of this Constitution was comprised in the Indian State of Jammu and Kashmir.\n\nII. THE UNION TERRITORIES\n\n1. Delhi. The territory which immediately before the commencement of this Constitution was comprised in the Chief Commissioner's Province of Delhi.\n\n2. Himachal Pradesh. The territories which immediately before the commencement of this Constitution were being administered as if they were Chief Commissioner's Provinces under the names of Himachal Pradesh and Bilaspur.\n\n3. Manipur. The territory which immediately before the commencement of this Constitution was being administered as if it were a Chief Commissioner's Province under the name of Manipur.\n\n4. Tripura. The territory which immediately before the commencement of this Constitution was being administered as if it were a Chief Commissioner's Province under the name of Tripura.\n\n5. The Andaman and Nicobar Islands. The territory which immediately before the commencement of this Constitution was comprised in the Chief Commissioner's Province of the Andaman and Nicobar Islands.\n\n6. The Laccadive, Minicoy and Amindivi Islands. The territory specified in section 6 of the States Reorganisation Act, 1956.",
+     "effective_from": "1956-11-01",
+     "effective_to": "1959-10-01",
+     "source_reference": {
+      "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+      "page_or_locator": "Section 2(2) substituted Schedule, PDF pp. 6-8 (Part I entries 1-14, PDF pp. 6-8; Part II entries 1-6, PDF p. 8). No printed folio is visible on these pages.",
+      "commencement_evidence": {
+       "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+       "page_or_locator": "Section 1(2), PDF p. 6: 'It shall come into force on the 1st day of November, 1956.' No printed folio is visible on this page.",
+       "effective_date": "1956-11-01"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Rajasthan and Madhya Pradesh (Transfer of Territories) Act, 1959 (47 of 1959), India Code official PDF raw/sources/official/other_acts/Rajasthan_Madhya_Pradesh_Transfer_of_Territories_Act_1959_47_of_1959_indiacode.pdf; SHA-256 3028571b014d461a6d36e703ed8a56249d1a2d5c57c03039909dafc33e30c723",
+       "page_or_locator": "Printed p. 2 (PDF p. 2), section 2(a): ''appointed day' means the 1st day of October, 1959'; section 4: 'As from the appointed day, in the First Schedule to the Constitution' the entries against '6. Madhya Pradesh' and '11. Rajasthan' are amended. The Act heading prints '[18th September, 1959.]'; that printed date is not the effective date.",
+       "effective_date": "1959-10-01"
+      },
+      "text_provenance_note": "Complete substituted Schedule transcribed from PDF pp. 6-8 and visually inspected. The heading 'FIRST SCHEDULE' and the Part I/II headings structure the text; entry leader dots and justified spacing are removed and line-break hyphens joined ('Chief Com-missioner's' -> 'Chief Commissioner's', 'compri-sed' -> 'comprised'). Entry wording, numbering (States 1-14, Union territories 1-6) and punctuation are otherwise as enacted.",
+      "date_distinction_note": "The bracketed '[19th October, 1956.]' under the Act title and section 1(2) are distinct: the legally effective date is 1956-11-01 under section 1(2). The end boundary 1959-10-01 is the appointed day under Act 47 of 1959, section 2(a), not its printed 18 September 1959 date.",
+      "unresolved_evidence_gaps": [
+       "The Gazette of India facsimile for the Seventh Amendment Act and for Act 47 of 1959 was not inspected; the effective dates are taken from the enacted commencement/appointed-day provisions in the cited Act PDFs and corroborated by the official consolidated Constitution footnotes.",
+       "No claim is made outside [1956-11-01, 1959-10-01): from 1959-10-01 the Madhya Pradesh and Rajasthan entries changed under Act 47 of 1959, section 4, and further First Schedule changes followed (next: Act 56 of 1959 from 1960-04-01)."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1959-09-30",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 2(2) substituted Schedule, PDF pp. 6-8.",
+        "claim": "Supplies the complete First Schedule text (14 State entries and 6 Union territory entries) substituted with effect from 1956-11-01."
+       },
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Title page bracket '[19th October, 1956.]' and section 1(2), PDF p. 6; section 2(2) substitution instruction, PDF pp. 6-8. The Schedule to the Act (section 29, PDF pp. 20-26) makes no further change to First Schedule entries.",
+        "claim": "Section 1(2) brings the whole Act into force on 1956-11-01 (the only deferred commencement in the Act is section 8(2) for article 168(1)(a), Madhya Pradesh Legislative Council, which does not touch the First Schedule), and section 2(2) substitutes the complete First Schedule."
+       },
+       {
+        "source_document": "The Rajasthan and Madhya Pradesh (Transfer of Territories) Act, 1959 (47 of 1959), India Code official PDF raw/sources/official/other_acts/Rajasthan_Madhya_Pradesh_Transfer_of_Territories_Act_1959_47_of_1959_indiacode.pdf; SHA-256 3028571b014d461a6d36e703ed8a56249d1a2d5c57c03039909dafc33e30c723",
+        "page_or_locator": "Printed p. 2 (PDF p. 2), sections 2(a), 3(1) and 4; printed heading '[18th September, 1959.]'.",
+        "claim": "The first later First Schedule amendment took effect on the appointed day 1959-10-01 (Act 47 of 1959, section 4, entries 6 and 11 only), so 1959-09-30 is the last covered day of the 1956 text. The 18 September 1959 printed Act date is not the effective date."
+       },
+       {
+        "source_document": "The Constitution of India [As on 1st May, 2026], Legislative Department consolidated edition, raw/sources/official/constitution/phase8/Constitution_of_India_as_on_2026-05-01_OFFICIAL_BROWSER_DOWNLOAD.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Preface, PDF p. 2; First Schedule and footnotes, PDF pp. 284-292 (footnote 1 PDF p. 284: substitution w.e.f. 1-11-1956; Act 47 of 1959 markers PDF pp. 285 and 287: w.e.f. 1-10-1959; next marker Act 56 of 1959, PDF p. 286: w.e.f. 1-4-1960). No earlier w.e.f. marker appears in PDF pp. 284-292.",
+        "claim": "Exhaustive consolidated-footnote scan: between 1956-11-01 and 1959-10-01 no other First Schedule amendment is recorded; the Preface states footnotes identify the Acts by which amendments were made. Base entry wording preserved in the consolidated text matches the 1956 entries once later insertions are removed."
+       },
+       {
+        "source_document": "The Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), Telangana High Court-hosted law-report reprint PDF raw/sources/official/other_acts/Andhra_Pradesh_Madras_Alteration_of_Boundaries_Act_1959_56_of_1959_thc.pdf; SHA-256 df37c3bfef8584e8fcb4d063720b95affc8a46081ad2a03181d58f352ca398d0",
+        "page_or_locator": "Printed p. 736 (PDF p. 3), section 1(2) footnote '[a] The Act came into force on 1-4-1960, see S.O. 2863, D/-29-12-1959, published in Gaz. of India, 1959, Pt. II-Sec. 3(ii), Extra, p. 711'; section 6, printed p. 738 (PDF p. 5).",
+        "claim": "Corroboration that the next First Schedule change (Andhra Pradesh/Madras entries, Act 56 of 1959, section 6) commenced only on 1960-04-01, after the 1959-10-01 boundary. This host is a law-report reprint, used only to corroborate the consolidated footnote."
+       },
+       {
+        "source_document": "The Constitution (Eighth Amendment) Act, 1959, official Act PDF raw/sources/official/amendment_acts/008_Constitution_Amendment_Act_official.pdf; SHA-256 61057b407610959f0bc909741fe975b02cc458a7688218efc64003a4e4c2cff0",
+        "page_or_locator": "Operative section 2, PDF p. 4 (whole Act, 4 PDF pages).",
+        "claim": "The only intervening Constitution Amendment Act, the Eighth Amendment Act, 1959 (printed '[5th January, 1960.]'), amends article 334 only and does not touch the First Schedule. A text scan of the repository's official Amendment Act PDFs (88 files) found 'First Schedule' operative references only in the Seventh, Ninth and One Hundredth Amendment Acts."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N011",
+   "question": "Compare the current texts of Articles 50 and 51.",
+   "reference_date": "2026-05-01",
+   "question_type": "cross_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "50_original_1949",
+    "51_original_1949"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "50_original_1949",
+     "provision_id": "article:50",
+     "provision_status": "in_force",
+     "expected_text": "50. The State shall take steps to separate the judiciary from the executive in the public services of the State.",
+     "effective_from": "1950-01-26",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 50, original Constitution PDF p. 40 (1-based), printed p. 23; marginal heading excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250; Article 50 is not listed among provisions commencing at once; remaining provisions commenced 1950-01-26.",
+       "effective_date": "1950-01-26"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 50, official consolidated Constitution PDF p. 55; no Article 50-specific amendment footnote appears on the page (the sole footnote on the page annotates Article 49).",
+       "snapshot_date": "2026-05-01",
+       "claim": "The official consolidated Article reproduces the original operative wording. The edition Preface says amendments through the 106th Amendment Act, 2023 are incorporated and footnotes identify changes. No claim is made after the snapshot."
+      },
+      "date_distinction_note": "Article 394 supports the effective date; no Constitution publication or Act assent date is inferred from it.",
+      "unresolved_evidence_gaps": [
+       "No separate Gazette publication or explicit assent record for the original Constitution was inspected; neither is used as the effective-date basis.",
+       "The complete no-change history is supported by the official consolidated Article page and its footnote convention, not an independent exhaustive Act-by-Act negative search.",
+       "Evidence coverage ends 2026-05-01; no legal cessation date or later validity is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 50, original Constitution PDF p. 40 (1-based), printed p. 23; marginal heading excluded from operative text.",
+        "claim": "The original Article 50 operative wording, visually transcribed; marginal heading excluded."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 50 commenced with the remaining constitutional provisions on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 50, PDF p. 55.",
+        "claim": "The official consolidated text matches the original operative wording and shows no Article 50-specific amendment annotation through the snapshot."
+       }
+      ]
+     }
+    },
+    {
+     "version_id": "51_original_1949",
+     "provision_id": "article:51",
+     "provision_status": "in_force",
+     "expected_text": "51. The State shall endeavour to— (a) promote international peace and security; (b) maintain just and honourable relations between nations; (c) foster respect for international law and treaty obligations in the dealings of organised peoples with one another; and (d) encourage settlement of international disputes by arbitration.",
+     "effective_from": "1950-01-26",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 51, original Constitution PDF p. 40 (1-based), printed p. 23 (clauses (a)-(b)) and PDF p. 41, printed p. 24 (clauses (c)-(d)); marginal heading excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250; Article 51 is not listed among provisions commencing at once; remaining provisions commenced 1950-01-26.",
+       "effective_date": "1950-01-26"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51, official consolidated Constitution PDF p. 55; no Article 51-specific amendment footnote appears on the page (the sole footnote on the page annotates Article 49).",
+       "snapshot_date": "2026-05-01",
+       "claim": "The official consolidated Article reproduces the original operative wording. The edition Preface says amendments through the 106th Amendment Act, 2023 are incorporated and footnotes identify changes. No claim is made after the snapshot."
+      },
+      "date_distinction_note": "Article 394 supports the effective date; no Constitution publication or Act assent date is inferred from it.",
+      "unresolved_evidence_gaps": [
+       "No separate Gazette publication or explicit assent record for the original Constitution was inspected; neither is used as the effective-date basis.",
+       "The complete no-change history is supported by the official consolidated Article page and its footnote convention, not an independent exhaustive Act-by-Act negative search.",
+       "Evidence coverage ends 2026-05-01; no legal cessation date or later validity is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 51, original Constitution PDF p. 40 (1-based), printed p. 23 (clauses (a)-(b)) and PDF p. 41, printed p. 24 (clauses (c)-(d)); marginal heading excluded from operative text.",
+        "claim": "The original Article 51 operative wording, visually transcribed; marginal heading excluded."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 51 commenced with the remaining constitutional provisions on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51, PDF p. 55.",
+        "claim": "The official consolidated text matches the original operative wording and shows no Article 51-specific amendment annotation through the snapshot."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N012",
+   "question": "Compare Articles 174 and 85 as in force on 17 June 1951.",
+   "reference_date": "1951-06-17",
+   "question_type": "cross_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "174_original_1949",
+    "85_original_1949"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "174_original_1949",
+     "provision_id": "article:174",
+     "provision_status": "in_force",
+     "expected_text": "174. (1) The House or Houses of the Legislature of the State shall be summoned to meet twice at least in every year, and six months shall not intervene between their last sitting in one session and the date appointed for their first sitting in the next session. (2) Subject to the provisions of clause (1), the Governor may from time to time— (a) summon the House or either House to meet at such time and place as he thinks fit; (b) prorogue the House or Houses; (c) dissolve the Legislative Assembly.",
+     "effective_from": "1950-01-26",
+     "effective_to": "1951-06-18",
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 174, PDF p. 106 (1-based), printed p. 89. Complete wording visually verified and transcribed in results/evaluation/article_174_original_text_verification.md; heading is marginal and excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), raw/sources/Constitution_of_India_English_1949.pdf",
+       "page_or_locator": "Article 394, PDF p. 250. Article 174 is not in the listed provisions coming into force at once; remaining provisions commence 26 January 1950.",
+       "effective_date": "1950-01-26"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 1 May 2026, raw/constitution/Constitution_of_India_2024.pdf",
+       "page_or_locator": "Article 174 footnote 1, PDF p. 111: “Subs. by the Constitution (First Amendment) Act, 1951, s. 8, for art. 174 (w.e.f. 18-6-1951).” This supports the exclusive transition boundary, not a Gazette publication page.",
+       "effective_date": "1951-06-18"
+      },
+      "text_provenance_note": "Text uses the exact visually verified transcription from article_174_original_text_verification.md. Line breaks/layout spacing are joined only; original spelling, clause numbering, punctuation and em dash are preserved.",
+      "date_distinction_note": "1950-01-26 is the constitutional effective date under Article 394. It is not the Constitution adoption date.",
+      "unresolved_evidence_gaps": [
+       "The First Amendment Gazette facsimile has not been inspected; Gazette publication provenance remains outstanding.",
+       "An explicit primary record of the First Amendment President’s assent has not been inspected; the Act title date is not itself labelled assent.",
+       "This coverage ends 1951-06-17 and makes no claim about dates after the legal interval ends on 1951-06-18."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1951-06-17",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 174, PDF p. 106 (1-based), printed p. 89.",
+        "claim": "The exact original Article 174 wording for this version, visually transcribed from the scan."
+       },
+       {
+        "source_document": "The Constitution of India (1949), raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 174 is not among provisions commencing at once; remaining provisions commenced on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 174 footnote 1, PDF p. 111.",
+        "claim": "Section 8 substitution took effect 1951-06-18, establishing the exclusive end boundary; coverage cutoff remains the preceding day, 1951-06-17."
+       }
+      ]
+     }
+    },
+    {
+     "version_id": "85_original_1949",
+     "provision_id": "article:85",
+     "provision_status": "in_force",
+     "expected_text": "85. (1) The Houses of Parliament shall be summoned to meet twice at least in every year, and six months shall not intervene between their last sitting in one session and the date appointed for their first sitting in the next session. (2) Subject to the provisions of clause (1), the President may from time to time— (a) summon the Houses or either House to meet at such time and place as he thinks fit; (b) prorogue the Houses; (c) dissolve the House of the People.",
+     "effective_from": "1950-01-26",
+     "effective_to": "1951-06-18",
+     "source_reference": {
+      "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+      "page_or_locator": "Article 85, PDF p. 58 (1-based), printed p. 41. Complete wording visually verified and transcribed; heading is marginal and excluded from operative text.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+       "page_or_locator": "Article 394, PDF p. 250. Article 85 is not in the listed provisions coming into force at once; remaining provisions commence 26 January 1950.",
+       "effective_date": "1950-01-26"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 85 footnote 1, PDF p. 71: “Subs. by the Constitution (First Amendment) Act, 1951, s. 6, for art. 85 (w.e.f. 18-6-1951).” This supports the exclusive transition boundary, not a Gazette publication page.",
+       "effective_date": "1951-06-18"
+      },
+      "text_provenance_note": "Exact visually verified transcription of the 1949 scan. Line breaks/layout spacing are joined only; original spelling, clause numbering, punctuation and em dash are preserved.",
+      "date_distinction_note": "1950-01-26 is the constitutional effective date under Article 394. It is not the Constitution adoption date.",
+      "unresolved_evidence_gaps": [
+       "The First Amendment Gazette facsimile has not been inspected; Gazette publication provenance remains outstanding.",
+       "An explicit primary record of the First Amendment President’s assent has not been inspected; the Act title date is not itself labelled assent.",
+       "This coverage ends 1951-06-17 and makes no claim about dates after the legal interval ends on 1951-06-18."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1951-06-17",
+      "source_references": [
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 85, PDF p. 58 (1-based), printed p. 41.",
+        "claim": "The exact original Article 85 wording for this version, visually transcribed from the scan."
+       },
+       {
+        "source_document": "The Constitution of India (1949), local image-based scan raw/sources/Constitution_of_India_English_1949.pdf; SHA-256 9d907654a9f8000c0629000b6011e8b112a2d2b7f599a3130c618235b2b38f007",
+        "page_or_locator": "Article 394, PDF p. 250.",
+        "claim": "Article 85 is not among provisions commencing at once; remaining provisions commenced on 1950-01-26."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 85 footnote 1, PDF p. 71.",
+        "claim": "Section 6 substitution took effect 1951-06-18, establishing the exclusive end boundary; coverage cutoff remains the preceding day, 1951-06-17."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N013",
+   "question": "What did the First Schedule provide on 1 October 1959?",
+   "reference_date": "1959-10-01",
+   "question_type": "unsupported_date_abstention",
+   "question_origin": "manual_legal_question",
+   "expected_action": "abstain",
+   "expected_version_ids": [],
+   "gold_evidence": [],
+   "expected_facts": [
+    "1956 text ended 1959-10-01 under Act 47 of 1959"
+   ],
+   "verification_status": "verified_abstention",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N014",
+   "question": "What does the Second Schedule provide?",
+   "reference_date": "1957-06-01",
+   "question_type": "unsupported_schedule_abstention",
+   "question_origin": "manual_legal_question",
+   "expected_action": "abstain",
+   "expected_version_ids": [],
+   "gold_evidence": [],
+   "expected_facts": [
+    "no verified Second Schedule version in the corpus"
+   ],
+   "verification_status": "verified_abstention",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N015",
+   "question": "What does Article 19 provide?",
+   "reference_date": "2020-01-01",
+   "question_type": "unsupported_article_abstention",
+   "question_origin": "manual_legal_question",
+   "expected_action": "abstain",
+   "expected_version_ids": [],
+   "gold_evidence": [],
+   "expected_facts": [
+    "no verified Article 19 version in the corpus"
+   ],
+   "verification_status": "verified_abstention",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N016",
+   "question": "What period did Article 334 prescribe on 4 January 1960?",
+   "reference_date": "1960-01-04",
+   "question_type": "unverified_interval_abstention",
+   "question_origin": "manual_legal_question",
+   "expected_action": "abstain",
+   "expected_version_ids": [],
+   "gold_evidence": [],
+   "expected_facts": [
+    "Eighth Amendment interval is only partially verified"
+   ],
+   "verification_status": "verified_abstention",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N017",
+   "question": "What was the text of Article 51A on 1 January 2000?",
+   "reference_date": "2000-01-01",
+   "question_type": "historical_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "51A_42nd_s11"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "51A_42nd_s11",
+     "provision_id": "article:51A",
+     "provision_status": "in_force",
+     "expected_text": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which inspired our national struggle for freedom; (c) to uphold and protect the sovereignty, unity and integrity of India; (d) to defend the country and render national service when called upon to do so; (e) to promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women; (f) to value and preserve the rich heritage of our composite culture; (g) to protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures; (h) to develop the scientific temper, humanism and the spirit of inquiry and reform; (i) to safeguard public property and to abjure violence; (j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement.",
+     "effective_from": "1977-01-03",
+     "effective_to": "2010-04-01",
+     "source_reference": {
+      "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+      "page_or_locator": "Printed p. 1486 (PDF p. 4), section 11 inserting Part IVA and Article 51A clauses (a)-(j); clauses (e) and (h) read 'spirit', visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 1, PDF p. 56: Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 11 (w.e.f. 3-1-1977).",
+       "effective_date": "1977-01-03"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 2, PDF p. 56: clause (k) Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 4 (w.e.f. 1-4-2010).",
+       "effective_date": "2010-04-01"
+      },
+      "text_provenance_note": "Operative wording is transcribed from the Gazette facsimile (printed p.1486), which reads 'spirit' in clauses (e) and (h). The Legislative Department retyped compilation of the 42nd Act (PDF p.7) misprints 'sprit' in both places; that compilation was not used for operative wording. Marginal heading excluded.",
+      "date_distinction_note": "Gazette assent/publication was 18 December 1976; section 11's effective date is 1977-01-03 per the consolidated annotation.",
+      "unresolved_evidence_gaps": [
+       "The commencement notification instrument was not separately inspected; the date rests on the official consolidated Article annotation.",
+       "Evidence coverage ends 2010-03-31."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2010-03-31",
+      "source_references": [
+       {
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+        "page_or_locator": "Printed p. 1486 (PDF p. 4), section 11.",
+        "claim": "Section 11 inserts Article 51A clauses (a)-(j) with 'spirit' in clauses (e) and (h)."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51A footnotes 1-2, PDF p. 56.",
+        "claim": "Insertion w.e.f. 3-1-1977 and clause (k) insertion w.e.f. 1-4-2010 bound this version."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "clauses (a)-(j) only; no clause (k)"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N018",
+   "question": "When did Article 32A cease to be part of the Constitution?",
+   "reference_date": "1979-01-01",
+   "question_type": "commencement",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "32A_omitted_43rd"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "32A_omitted_43rd",
+     "provision_id": "article:32A",
+     "provision_status": "omitted",
+     "expected_text": null,
+     "effective_from": "1978-04-13",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Forty-third Amendment) Act, 1977, official Act PDF raw/sources/official/amendment_acts/043_Constitution_Amendment_Act_official.pdf; SHA-256 6827cab7c33b35f1f9671543295ab95862b6ad526931000ffcb3685a9134cc7b",
+      "page_or_locator": "Section 3(1), PDF p. 2: 'Article 32A of the Constitution shall be omitted'; section 3(2) deems pending Article 32 proceedings treatable as if Article 32A had been omitted from 1977-02-01 (pending-proceedings rule only). Visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A omission entry, PDF p. 50: omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 3 (w.e.f. 13-4-1978).",
+       "effective_date": "1978-04-13"
+      },
+      "text_provenance_note": "Null text records the verified omitted state, not missing wording. Section 3(2)'s pending-proceedings deeming (from 1977-02-01) is a transitional rule for pending cases; the omission itself took effect 1978-04-13.",
+      "date_distinction_note": "The bracketed '[13th April, 1978.]' is the Act's printed date; the omission's effective date is 1978-04-13 per the consolidated annotation.",
+      "unresolved_evidence_gaps": [
+       "Evidence coverage ends 2026-05-01 (consolidated snapshot); no validity claim after it."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Forty-third Amendment) Act, 1977, official Act PDF raw/sources/official/amendment_acts/043_Constitution_Amendment_Act_official.pdf; SHA-256 6827cab7c33b35f1f9671543295ab95862b6ad526931000ffcb3685a9134cc7b",
+        "page_or_locator": "Section 3, PDF p. 2.",
+        "claim": "Section 3(1) omits Article 32A; section 3(2) states the pending-proceedings rule."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 32A omission entry, PDF p. 50.",
+        "claim": "The consolidated text records Article 32A as omitted w.e.f. 13-4-1978."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "omitted with effect from 1978-04-13"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N019",
+   "question": "What does Article 39A provide?",
+   "reference_date": "2024-06-01",
+   "question_type": "current_article",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "39A_42nd_s8"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "39A_42nd_s8",
+     "provision_id": "article:39A",
+     "provision_status": "in_force",
+     "expected_text": "39A. Equal justice and free legal aid.-The State shall secure that the operation of the legal system promotes justice, on a basis of equal opportunity, and shall, in particular, provide free legal aid, by suitable legislation or schemes or in any other way, to ensure that opportunities for securing justice are not denied to any citizen by reason of economic or other disabilities.",
+     "effective_from": "1977-01-03",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Forty-second Amendment) Act, 1976, local scanned Act raw/amendments/042_Amendment_1976.pdf; SHA-256 9148fe881a4565beac0a545f710bf351e44ea551d1893b39875af8acb66ffc9f",
+      "page_or_locator": "Section 8, PDF p. 6, insertion of new Article 39A; complete operative wording visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 39A and its insertion footnote, official consolidated Constitution PDF p. 53.",
+       "effective_date": "1977-01-03"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 39A and its insertion footnote, official consolidated Constitution PDF p. 53.",
+       "snapshot_date": "2026-05-01",
+       "claim": "The official consolidated edition reproduces this Article and its insertion annotation. Its Preface, PDF p. 2, states amendments through the 106th Amendment Act, 2023 are incorporated and describes amendment footnotes as identifying changes. This is bounded evidence through 2026-05-01 only."
+      },
+      "date_distinction_note": "The local Act prints [18th December, 1976.] beneath its title. It is recorded only as the printed Act date, not as assent, Gazette publication, or commencement. The supported Article effective date is 1977-01-03 from the official consolidated footnote.",
+      "unresolved_evidence_gaps": [
+       "The underlying Gazette commencement notification for this provision was not inspected; the effective date is supported by the official consolidated Article annotation.",
+       "An explicit primary assent record and Gazette publication locator for the Act were not inspected.",
+       "No legal cessation date is established; evidence coverage ends 2026-05-01 and no validity after the snapshot is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Forty-second Amendment) Act, 1976, local scanned Act raw/amendments/042_Amendment_1976.pdf; SHA-256 9148fe881a4565beac0a545f710bf351e44ea551d1893b39875af8acb66ffc9f",
+        "page_or_locator": "Section 8, PDF p. 6, insertion of new Article 39A; complete operative wording visually inspected.",
+        "claim": "Section 8 inserts Article 39A and supplies the exact operative text transcribed from the visually inspected Act page."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Edition cover, PDF p. 1; Preface, PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01 and states that amendments through the 106th Amendment Act, 2023 are incorporated with amendment footnotes identifying changes."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 39A and its insertion footnote, official consolidated Constitution PDF p. 53.",
+        "claim": "The consolidated Article text supports Article 39A through the 2026-05-01 snapshot and records its insertion effective 1977-01-03."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "N020",
+   "question": "Which Act omitted Article 32A and from what date?",
+   "reference_date": "1980-01-01",
+   "question_type": "amendment_operation",
+   "question_origin": "manual_legal_question",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "32A_omitted_43rd"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "32A_omitted_43rd",
+     "provision_id": "article:32A",
+     "provision_status": "omitted",
+     "expected_text": null,
+     "effective_from": "1978-04-13",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Forty-third Amendment) Act, 1977, official Act PDF raw/sources/official/amendment_acts/043_Constitution_Amendment_Act_official.pdf; SHA-256 6827cab7c33b35f1f9671543295ab95862b6ad526931000ffcb3685a9134cc7b",
+      "page_or_locator": "Section 3(1), PDF p. 2: 'Article 32A of the Constitution shall be omitted'; section 3(2) deems pending Article 32 proceedings treatable as if Article 32A had been omitted from 1977-02-01 (pending-proceedings rule only). Visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A omission entry, PDF p. 50: omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 3 (w.e.f. 13-4-1978).",
+       "effective_date": "1978-04-13"
+      },
+      "text_provenance_note": "Null text records the verified omitted state, not missing wording. Section 3(2)'s pending-proceedings deeming (from 1977-02-01) is a transitional rule for pending cases; the omission itself took effect 1978-04-13.",
+      "date_distinction_note": "The bracketed '[13th April, 1978.]' is the Act's printed date; the omission's effective date is 1978-04-13 per the consolidated annotation.",
+      "unresolved_evidence_gaps": [
+       "Evidence coverage ends 2026-05-01 (consolidated snapshot); no validity claim after it."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Forty-third Amendment) Act, 1977, official Act PDF raw/sources/official/amendment_acts/043_Constitution_Amendment_Act_official.pdf; SHA-256 6827cab7c33b35f1f9671543295ab95862b6ad526931000ffcb3685a9134cc7b",
+        "page_or_locator": "Section 3, PDF p. 2.",
+        "claim": "Section 3(1) omits Article 32A; section 3(2) states the pending-proceedings rule."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 32A omission entry, PDF p. 50.",
+        "claim": "The consolidated text records Article 32A as omitted w.e.f. 13-4-1978."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "43rd Amendment Act, 1977, section 3",
+    "effective 1978-04-13"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S001",
+   "question": "Did Article 32A form part of the Constitution on 1 February 1977?",
+   "reference_date": "1977-02-01",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "32A_42nd_s6"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "32A_42nd_s6",
+     "provision_id": "article:32A",
+     "provision_status": "in_force",
+     "expected_text": "32A. Notwithstanding anything in article 32, the Supreme Court shall not consider the constitutional validity of any State law in any proceedings under that article unless the constitutional validity of any Central law is also in issue in such proceedings.",
+     "effective_from": "1977-02-01",
+     "effective_to": "1978-04-13",
+     "source_reference": {
+      "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+      "page_or_locator": "Printed p. 1485 (PDF p. 3), section 6: 'After article 32 of the Constitution, the following article shall be inserted' — Article 32A text visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A footnote 1, PDF p. 50: Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 6 (w.e.f. 1-2-1977).",
+       "effective_date": "1977-02-01"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A omission entry, PDF p. 50: omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 3 (w.e.f. 13-4-1978).",
+       "effective_date": "1978-04-13"
+      },
+      "text_provenance_note": "Operative wording transcribed from the Gazette facsimile (printed p.1485), not from the retyped Legislative Department compilation.",
+      "date_distinction_note": "The Gazette prints assent/publication on 18 December 1976; the legally effective date for section 6 is 1977-02-01 per the consolidated annotation. The 43rd Act s.3(2) deeming for pending proceedings does not alter this text interval.",
+      "unresolved_evidence_gaps": [
+       "The commencement notification instrument for section 6 was not separately inspected; the date rests on the official consolidated Article annotation.",
+       "Evidence coverage ends 1978-04-12; no claim is made on or after the omission date."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1978-04-12",
+      "source_references": [
+       {
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+        "page_or_locator": "Printed p. 1485 (PDF p. 3), section 6.",
+        "claim": "Section 6 inserts Article 32A and supplies its exact operative text."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 32A footnote 1 and omission entry, PDF p. 50.",
+        "claim": "Insertion w.e.f. 1-2-1977 and omission w.e.f. 13-4-1978 bound this version."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S002",
+   "question": "Did Article 32A form part of the Constitution on 12 April 1978?",
+   "reference_date": "1978-04-12",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "32A_42nd_s6"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "32A_42nd_s6",
+     "provision_id": "article:32A",
+     "provision_status": "in_force",
+     "expected_text": "32A. Notwithstanding anything in article 32, the Supreme Court shall not consider the constitutional validity of any State law in any proceedings under that article unless the constitutional validity of any Central law is also in issue in such proceedings.",
+     "effective_from": "1977-02-01",
+     "effective_to": "1978-04-13",
+     "source_reference": {
+      "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+      "page_or_locator": "Printed p. 1485 (PDF p. 3), section 6: 'After article 32 of the Constitution, the following article shall be inserted' — Article 32A text visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A footnote 1, PDF p. 50: Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 6 (w.e.f. 1-2-1977).",
+       "effective_date": "1977-02-01"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 32A omission entry, PDF p. 50: omitted by the Constitution (Forty-third Amendment) Act, 1977, s. 3 (w.e.f. 13-4-1978).",
+       "effective_date": "1978-04-13"
+      },
+      "text_provenance_note": "Operative wording transcribed from the Gazette facsimile (printed p.1485), not from the retyped Legislative Department compilation.",
+      "date_distinction_note": "The Gazette prints assent/publication on 18 December 1976; the legally effective date for section 6 is 1977-02-01 per the consolidated annotation. The 43rd Act s.3(2) deeming for pending proceedings does not alter this text interval.",
+      "unresolved_evidence_gaps": [
+       "The commencement notification instrument for section 6 was not separately inspected; the date rests on the official consolidated Article annotation.",
+       "Evidence coverage ends 1978-04-12; no claim is made on or after the omission date."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1978-04-12",
+      "source_references": [
+       {
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+        "page_or_locator": "Printed p. 1485 (PDF p. 3), section 6.",
+        "claim": "Section 6 inserts Article 32A and supplies its exact operative text."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 32A footnote 1 and omission entry, PDF p. 50.",
+        "claim": "Insertion w.e.f. 1-2-1977 and omission w.e.f. 13-4-1978 bound this version."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S003",
+   "question": "What did Article 51A provide on 3 January 1977?",
+   "reference_date": "1977-01-03",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "51A_42nd_s11"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "51A_42nd_s11",
+     "provision_id": "article:51A",
+     "provision_status": "in_force",
+     "expected_text": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which inspired our national struggle for freedom; (c) to uphold and protect the sovereignty, unity and integrity of India; (d) to defend the country and render national service when called upon to do so; (e) to promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women; (f) to value and preserve the rich heritage of our composite culture; (g) to protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures; (h) to develop the scientific temper, humanism and the spirit of inquiry and reform; (i) to safeguard public property and to abjure violence; (j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement.",
+     "effective_from": "1977-01-03",
+     "effective_to": "2010-04-01",
+     "source_reference": {
+      "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+      "page_or_locator": "Printed p. 1486 (PDF p. 4), section 11 inserting Part IVA and Article 51A clauses (a)-(j); clauses (e) and (h) read 'spirit', visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 1, PDF p. 56: Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 11 (w.e.f. 3-1-1977).",
+       "effective_date": "1977-01-03"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 2, PDF p. 56: clause (k) Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 4 (w.e.f. 1-4-2010).",
+       "effective_date": "2010-04-01"
+      },
+      "text_provenance_note": "Operative wording is transcribed from the Gazette facsimile (printed p.1486), which reads 'spirit' in clauses (e) and (h). The Legislative Department retyped compilation of the 42nd Act (PDF p.7) misprints 'sprit' in both places; that compilation was not used for operative wording. Marginal heading excluded.",
+      "date_distinction_note": "Gazette assent/publication was 18 December 1976; section 11's effective date is 1977-01-03 per the consolidated annotation.",
+      "unresolved_evidence_gaps": [
+       "The commencement notification instrument was not separately inspected; the date rests on the official consolidated Article annotation.",
+       "Evidence coverage ends 2010-03-31."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2010-03-31",
+      "source_references": [
+       {
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+        "page_or_locator": "Printed p. 1486 (PDF p. 4), section 11.",
+        "claim": "Section 11 inserts Article 51A clauses (a)-(j) with 'spirit' in clauses (e) and (h)."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51A footnotes 1-2, PDF p. 56.",
+        "claim": "Insertion w.e.f. 3-1-1977 and clause (k) insertion w.e.f. 1-4-2010 bound this version."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S004",
+   "question": "What did Article 51A provide on 31 March 2010?",
+   "reference_date": "2010-03-31",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "51A_42nd_s11"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "51A_42nd_s11",
+     "provision_id": "article:51A",
+     "provision_status": "in_force",
+     "expected_text": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which inspired our national struggle for freedom; (c) to uphold and protect the sovereignty, unity and integrity of India; (d) to defend the country and render national service when called upon to do so; (e) to promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women; (f) to value and preserve the rich heritage of our composite culture; (g) to protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures; (h) to develop the scientific temper, humanism and the spirit of inquiry and reform; (i) to safeguard public property and to abjure violence; (j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement.",
+     "effective_from": "1977-01-03",
+     "effective_to": "2010-04-01",
+     "source_reference": {
+      "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+      "page_or_locator": "Printed p. 1486 (PDF p. 4), section 11 inserting Part IVA and Article 51A clauses (a)-(j); clauses (e) and (h) read 'spirit', visually inspected.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 1, PDF p. 56: Ins. by the Constitution (Forty-second Amendment) Act, 1976, s. 11 (w.e.f. 3-1-1977).",
+       "effective_date": "1977-01-03"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 2, PDF p. 56: clause (k) Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 4 (w.e.f. 1-4-2010).",
+       "effective_date": "2010-04-01"
+      },
+      "text_provenance_note": "Operative wording is transcribed from the Gazette facsimile (printed p.1486), which reads 'spirit' in clauses (e) and (h). The Legislative Department retyped compilation of the 42nd Act (PDF p.7) misprints 'sprit' in both places; that compilation was not used for operative wording. Marginal heading excluded.",
+      "date_distinction_note": "Gazette assent/publication was 18 December 1976; section 11's effective date is 1977-01-03 per the consolidated annotation.",
+      "unresolved_evidence_gaps": [
+       "The commencement notification instrument was not separately inspected; the date rests on the official consolidated Article annotation.",
+       "Evidence coverage ends 2010-03-31."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2010-03-31",
+      "source_references": [
+       {
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bombay High Court-hosted facsimile raw/sources/official/gazette/C042_42nd_Amendment_Gazette_1976-12-18_bombayhc.pdf; SHA-256 15782bcf1a55fd5f18392f73831f0e0e3242484c5019253a107115dbe8a09f8a",
+        "page_or_locator": "Printed p. 1486 (PDF p. 4), section 11.",
+        "claim": "Section 11 inserts Article 51A clauses (a)-(j) with 'spirit' in clauses (e) and (h)."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51A footnotes 1-2, PDF p. 56.",
+        "claim": "Insertion w.e.f. 3-1-1977 and clause (k) insertion w.e.f. 1-4-2010 bound this version."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S005",
+   "question": "What did Article 51A provide on 1 April 2010?",
+   "reference_date": "2010-04-01",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "51A_86th_s4"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "51A_86th_s4",
+     "provision_id": "article:51A",
+     "provision_status": "in_force",
+     "expected_text": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which inspired our national struggle for freedom; (c) to uphold and protect the sovereignty, unity and integrity of India; (d) to defend the country and render national service when called upon to do so; (e) to promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women; (f) to value and preserve the rich heritage of our composite culture; (g) to protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures; (h) to develop the scientific temper, humanism and the spirit of inquiry and reform; (i) to safeguard public property and to abjure violence; (j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement. (k) who is a parent or guardian to provide opportunities for education to his child or, as the case may be, ward between the age of six and fourteen years.",
+     "effective_from": "2010-04-01",
+     "effective_to": null,
+     "source_reference": {
+      "source_document": "The Constitution (Eighty-sixth Amendment) Act, 2002, local Act PDF raw/amendments/086_Amendment_2002.pdf; SHA-256 588aa67f5dc92dba88553ab0348aad7f9eed36b71305997cd21fe5837525f854",
+      "page_or_locator": "Section 4, PDF p. 1: clause (k) added after clause (j), visually inspected. Section 1(2) delegates commencement to Gazette notification.",
+      "commencement_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A footnote 2, PDF p. 56: Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 4 (w.e.f. 1-4-2010).",
+       "effective_date": "2010-04-01"
+      },
+      "supporting_current_text_evidence": {
+       "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Article 51A text and footnotes, PDF p. 56 (visually inspected); clauses (a)-(k) with 'spirit' in clauses (e) and (h).",
+       "effective_date": "2026-05-01"
+      },
+      "text_provenance_note": "Clauses (a)-(j) carried forward from the Gazette-verified 42nd Amendment text; clause (k) from the 86th Amendment Act s.4 (PDF p.1), matching the consolidated Article 51A text (PDF p.56).",
+      "date_distinction_note": "The printed '[12th December, 2002.]' and the delegated commencement are distinct; the effective date is 2010-04-01 per the consolidated annotation. The underlying S.O. 427(E) notification facsimile was not inspected locally.",
+      "unresolved_evidence_gaps": [
+       "The S.O. 427(E) commencement notification facsimile was not inspected; the date rests on the official consolidated Article annotation (same basis as prior verified records).",
+       "Evidence coverage ends 2026-05-01; no validity after the snapshot is claimed."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "2026-05-01",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Eighty-sixth Amendment) Act, 2002, local Act PDF raw/amendments/086_Amendment_2002.pdf; SHA-256 588aa67f5dc92dba88553ab0348aad7f9eed36b71305997cd21fe5837525f854",
+        "page_or_locator": "Section 4, PDF p. 1.",
+        "claim": "Section 4 adds clause (k) after clause (j) of Article 51A."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Article 51A text and footnotes 1-2, PDF p. 56 (visually inspected).",
+        "claim": "Full (a)-(k) text with 'spirit'; footnotes give both effective dates and no later change."
+       },
+       {
+        "source_document": "The Constitution of India, official consolidated edition as on 2026-05-01, raw/constitution/Constitution_of_India_2024.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Cover PDF p. 1; Preface PDF p. 2.",
+        "claim": "The official edition is as of 2026-05-01, incorporates amendments through the 106th Amendment Act, 2023, and describes its amendment-footnote convention."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S006",
+   "question": "What did the Fourth Schedule provide on 31 March 1960?",
+   "reference_date": "1960-03-31",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "schedule_fourth_7th_s3_1956"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "schedule_fourth_7th_s3_1956",
+     "provision_id": "schedule:fourth",
+     "provision_status": "in_force",
+     "expected_text": "FOURTH SCHEDULE\n[Articles 4(1) and 80(2)]\nAllocation of seats in the Council of States\n\nTo each State or Union territory specified in the first column of the following table, there shall be allotted the number of seats specified in the second column thereof opposite to that State or that Union territory, as the case may be.\n\nTABLE\n\n1. Andhra Pradesh: 18\n2. Assam: 7\n3. Bihar: 22\n4. Bombay: 27\n5. Kerala: 9\n6. Madhya Pradesh: 16\n7. Madras: 17\n8. Mysore: 12\n9. Orissa: 10\n10. Punjab: 11\n11. Rajasthan: 10\n12. Uttar Pradesh: 34\n13. West Bengal: 16\n14. Jammu and Kashmir: 4\n15. Delhi: 3\n16. Himachal Pradesh: 2\n17. Manipur: 1\n18. Tripura: 1\n\nTotal: 220",
+     "effective_from": "1956-11-01",
+     "effective_to": "1960-04-01",
+     "source_reference": {
+      "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+      "page_or_locator": "Section 3(2) substituted Fourth Schedule, PDF pp.9-10 (preamble and entries 1-17 PDF p.9; entries 17-18 and Total PDF p.10). No printed folio visible.",
+      "commencement_evidence": {
+       "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+       "page_or_locator": "Section 1(2), PDF p. 6: 'It shall come into force on the 1st day of November, 1956.' No printed folio is visible on this page.",
+       "effective_date": "1956-11-01"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Constitution of India [As on 1st May, 2026], Legislative Department consolidated edition, raw/sources/official/constitution/phase8/Constitution_of_India_as_on_2026-05-01_OFFICIAL_BROWSER_DOWNLOAD.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+       "page_or_locator": "Fourth Schedule footnote 6, PDF p. 305: 'Subs. by the Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), s. 8, for \"17\" (w.e.f. 1-4-1960)' (Madras entry); corroborated by Act 56 of 1959 s.8 (Telangana HC reprint, printed p.739/PDF p.6) substituting 18 for 17 and 221 for 220, appointed day 1-4-1960 per S.O. 2863 (printed p.736/PDF p.3).",
+       "effective_date": "1960-04-01"
+      },
+      "text_provenance_note": "Complete substituted table transcribed from PDF pp.9-10 and visually inspected; leader dots removed, colon supplied as the table separator. Entries 1-18 and Total 220 as enacted.",
+      "date_distinction_note": "Effective 1956-11-01 under s.1(2) (not the 19-Oct-1956 title bracket); first later change 1960-04-01 under Act 56 of 1959 s.8 (not its 24-Dec-1959 print date).",
+      "unresolved_evidence_gaps": [
+       "The Gazette facsimile of the Seventh Amendment Act was not inspected; commencement rests on enacted s.1(2) in the cited Act PDF plus the consolidated footnote (PDF p.304 fn1).",
+       "The India Code PDF of Act 56 of 1959 was unavailable (host timeouts); its s.8 text and appointed day are taken from the cited High Court-hosted reprint, corroborated by the official consolidated footnote. No claim is made on or after 1960-04-01."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1960-03-31",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 3(2) substituted Fourth Schedule, PDF pp.9-10.",
+        "claim": "Supplies the complete 1956 allocation table (18 entries, Total 220)."
+       },
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 1(2), PDF p.6; section 3(2), PDF pp.9-10.",
+        "claim": "Whole Act in force 1956-11-01; s.3(2) substitutes the complete Fourth Schedule."
+       },
+       {
+        "source_document": "The Constitution of India [As on 1st May, 2026], Legislative Department consolidated edition, raw/sources/official/constitution/phase8/Constitution_of_India_as_on_2026-05-01_OFFICIAL_BROWSER_DOWNLOAD.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Fourth Schedule footnotes, PDF pp.304-306; Preface, PDF p.2.",
+        "claim": "Exhaustive footnote scan: earliest later Fourth Schedule marker is Act 56 of 1959 s.8 w.e.f. 1-4-1960; none falls in [1956-11-01, 1960-04-01)."
+       },
+       {
+        "source_document": "The Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), Telangana High Court-hosted law-report reprint PDF raw/sources/official/other_acts/Andhra_Pradesh_Madras_Alteration_of_Boundaries_Act_1959_56_of_1959_thc.pdf; SHA-256 df37c3bfef8584e8fcb4d063720b95affc8a46081ad2a03181d58f352ca398d0",
+        "page_or_locator": "Printed p.736 (PDF p.3) s.1(2) footnote [a] (S.O.2863); printed p.739 (PDF p.6) s.8.",
+        "claim": "Act 56 of 1959 commenced 1-4-1960 and s.8 first changed Madras 17->18 and Total 220->221."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S007",
+   "question": "What did the Fourth Schedule provide on 1 April 1960?",
+   "reference_date": "1960-04-01",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "abstain",
+   "expected_version_ids": [],
+   "gold_evidence": [],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified_abstention",
+   "evaluation_status": "suitable_for_evaluation"
+  },
+  {
+   "question_id": "S008",
+   "question": "What did the First Schedule provide on 1 November 1956?",
+   "reference_date": "1956-11-01",
+   "question_type": "synthetic_boundary_probe",
+   "question_origin": "synthetic_diagnostic",
+   "expected_action": "answer",
+   "expected_version_ids": [
+    "schedule_first_7th_s2_1956"
+   ],
+   "gold_evidence": [
+    {
+     "version_id": "schedule_first_7th_s2_1956",
+     "provision_id": "schedule:first",
+     "provision_status": "in_force",
+     "expected_text": "FIRST SCHEDULE\n\nI. THE STATES\n\n1. Andhra Pradesh. The territories specified in sub-section (1) of section 3 of the Andhra State Act, 1953 and the territories specified in sub-section (1) of section 3 of the States Reorganisation Act, 1956.\n\n2. Assam. The territories which immediately before the commencement of this Constitution were comprised in the Province of Assam, the Khasi States and the Assam Tribal Areas, but excluding the territories specified in the Schedule to the Assam (Alteration of Boundaries) Act, 1951.\n\n3. Bihar. The territories which immediately before the commencement of this Constitution were either comprised in the Province of Bihar or were being administered as if they formed part of that Province, but excluding the territories specified in sub-section (1) of section 3 of the Bihar and West Bengal (Transfer of Territories) Act, 1956.\n\n4. Bombay. The territories specified in sub-section (1) of section 8 of the States Reorganisation Act, 1956.\n\n5. Kerala. The territories specified in sub-section (1) of section 5 of the States Reorganisation Act, 1956.\n\n6. Madhya Pradesh. The territories specified in sub-section (1) of section 9 of the States Reorganisation Act, 1956.\n\n7. Madras. The territories which immediately before the commencement of this Constitution were either comprised in the Province of Madras or were being administered as if they formed part of that Province and the territories specified in section 4 of the States Reorganisation Act, 1956, but excluding the territories specified in sub-section (1) of section 3 and sub-section (1) of section 4 of the Andhra State Act, 1953 and the territories specified in clause (b) of sub-section (1) of section 5, section 6 and clause (d) of sub-section (1) of section 7 of the States Reorganisation Act, 1956.\n\n8. Mysore. The territories specified in sub-section (1) of section 7 of the States Reorganisation Act, 1956.\n\n9. Orissa. The territories which immediately before the commencement of this Constitution were either comprised in the Province of Orissa or were being administered as if they formed part of that Province.\n\n10. Punjab. The territories specified in section 11 of the States Reorganisation Act, 1956.\n\n11. Rajasthan. The territories specified in section 10 of the States Reorganisation Act, 1956.\n\n12. Uttar Pradesh. The territories which immediately before the commencement of this Constitution were either comprised in the Province known as the United Provinces or were being administered as if they formed part of that Province.\n\n13. West Bengal. The territories which immediately before the commencement of this Constitution were either comprised in the Province of West Bengal or were being administered as if they formed part of that Province and the territory of Chandernagore as defined in clause (c) of section 2 of the Chandernagore (Merger) Act, 1954, and also the territories specified in sub-section (1) of section 3 of the Bihar and West Bengal (Transfer of Territories) Act, 1956.\n\n14. Jammu and Kashmir. The territory which immediately before the commencement of this Constitution was comprised in the Indian State of Jammu and Kashmir.\n\nII. THE UNION TERRITORIES\n\n1. Delhi. The territory which immediately before the commencement of this Constitution was comprised in the Chief Commissioner's Province of Delhi.\n\n2. Himachal Pradesh. The territories which immediately before the commencement of this Constitution were being administered as if they were Chief Commissioner's Provinces under the names of Himachal Pradesh and Bilaspur.\n\n3. Manipur. The territory which immediately before the commencement of this Constitution was being administered as if it were a Chief Commissioner's Province under the name of Manipur.\n\n4. Tripura. The territory which immediately before the commencement of this Constitution was being administered as if it were a Chief Commissioner's Province under the name of Tripura.\n\n5. The Andaman and Nicobar Islands. The territory which immediately before the commencement of this Constitution was comprised in the Chief Commissioner's Province of the Andaman and Nicobar Islands.\n\n6. The Laccadive, Minicoy and Amindivi Islands. The territory specified in section 6 of the States Reorganisation Act, 1956.",
+     "effective_from": "1956-11-01",
+     "effective_to": "1959-10-01",
+     "source_reference": {
+      "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+      "page_or_locator": "Section 2(2) substituted Schedule, PDF pp. 6-8 (Part I entries 1-14, PDF pp. 6-8; Part II entries 1-6, PDF p. 8). No printed folio is visible on these pages.",
+      "commencement_evidence": {
+       "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+       "page_or_locator": "Section 1(2), PDF p. 6: 'It shall come into force on the 1st day of November, 1956.' No printed folio is visible on this page.",
+       "effective_date": "1956-11-01"
+      },
+      "end_boundary_evidence": {
+       "source_document": "The Rajasthan and Madhya Pradesh (Transfer of Territories) Act, 1959 (47 of 1959), India Code official PDF raw/sources/official/other_acts/Rajasthan_Madhya_Pradesh_Transfer_of_Territories_Act_1959_47_of_1959_indiacode.pdf; SHA-256 3028571b014d461a6d36e703ed8a56249d1a2d5c57c03039909dafc33e30c723",
+       "page_or_locator": "Printed p. 2 (PDF p. 2), section 2(a): ''appointed day' means the 1st day of October, 1959'; section 4: 'As from the appointed day, in the First Schedule to the Constitution' the entries against '6. Madhya Pradesh' and '11. Rajasthan' are amended. The Act heading prints '[18th September, 1959.]'; that printed date is not the effective date.",
+       "effective_date": "1959-10-01"
+      },
+      "text_provenance_note": "Complete substituted Schedule transcribed from PDF pp. 6-8 and visually inspected. The heading 'FIRST SCHEDULE' and the Part I/II headings structure the text; entry leader dots and justified spacing are removed and line-break hyphens joined ('Chief Com-missioner's' -> 'Chief Commissioner's', 'compri-sed' -> 'comprised'). Entry wording, numbering (States 1-14, Union territories 1-6) and punctuation are otherwise as enacted.",
+      "date_distinction_note": "The bracketed '[19th October, 1956.]' under the Act title and section 1(2) are distinct: the legally effective date is 1956-11-01 under section 1(2). The end boundary 1959-10-01 is the appointed day under Act 47 of 1959, section 2(a), not its printed 18 September 1959 date.",
+      "unresolved_evidence_gaps": [
+       "The Gazette of India facsimile for the Seventh Amendment Act and for Act 47 of 1959 was not inspected; the effective dates are taken from the enacted commencement/appointed-day provisions in the cited Act PDFs and corroborated by the official consolidated Constitution footnotes.",
+       "No claim is made outside [1956-11-01, 1959-10-01): from 1959-10-01 the Madhya Pradesh and Rajasthan entries changed under Act 47 of 1959, section 4, and further First Schedule changes followed (next: Act 56 of 1959 from 1960-04-01)."
+      ]
+     },
+     "evidence_coverage": {
+      "verified_through": "1959-09-30",
+      "source_references": [
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 2(2) substituted Schedule, PDF pp. 6-8.",
+        "claim": "Supplies the complete First Schedule text (14 State entries and 6 Union territory entries) substituted with effect from 1956-11-01."
+       },
+       {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Title page bracket '[19th October, 1956.]' and section 1(2), PDF p. 6; section 2(2) substitution instruction, PDF pp. 6-8. The Schedule to the Act (section 29, PDF pp. 20-26) makes no further change to First Schedule entries.",
+        "claim": "Section 1(2) brings the whole Act into force on 1956-11-01 (the only deferred commencement in the Act is section 8(2) for article 168(1)(a), Madhya Pradesh Legislative Council, which does not touch the First Schedule), and section 2(2) substitutes the complete First Schedule."
+       },
+       {
+        "source_document": "The Rajasthan and Madhya Pradesh (Transfer of Territories) Act, 1959 (47 of 1959), India Code official PDF raw/sources/official/other_acts/Rajasthan_Madhya_Pradesh_Transfer_of_Territories_Act_1959_47_of_1959_indiacode.pdf; SHA-256 3028571b014d461a6d36e703ed8a56249d1a2d5c57c03039909dafc33e30c723",
+        "page_or_locator": "Printed p. 2 (PDF p. 2), sections 2(a), 3(1) and 4; printed heading '[18th September, 1959.]'.",
+        "claim": "The first later First Schedule amendment took effect on the appointed day 1959-10-01 (Act 47 of 1959, section 4, entries 6 and 11 only), so 1959-09-30 is the last covered day of the 1956 text. The 18 September 1959 printed Act date is not the effective date."
+       },
+       {
+        "source_document": "The Constitution of India [As on 1st May, 2026], Legislative Department consolidated edition, raw/sources/official/constitution/phase8/Constitution_of_India_as_on_2026-05-01_OFFICIAL_BROWSER_DOWNLOAD.pdf; SHA-256 4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b",
+        "page_or_locator": "Preface, PDF p. 2; First Schedule and footnotes, PDF pp. 284-292 (footnote 1 PDF p. 284: substitution w.e.f. 1-11-1956; Act 47 of 1959 markers PDF pp. 285 and 287: w.e.f. 1-10-1959; next marker Act 56 of 1959, PDF p. 286: w.e.f. 1-4-1960). No earlier w.e.f. marker appears in PDF pp. 284-292.",
+        "claim": "Exhaustive consolidated-footnote scan: between 1956-11-01 and 1959-10-01 no other First Schedule amendment is recorded; the Preface states footnotes identify the Acts by which amendments were made. Base entry wording preserved in the consolidated text matches the 1956 entries once later insertions are removed."
+       },
+       {
+        "source_document": "The Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), Telangana High Court-hosted law-report reprint PDF raw/sources/official/other_acts/Andhra_Pradesh_Madras_Alteration_of_Boundaries_Act_1959_56_of_1959_thc.pdf; SHA-256 df37c3bfef8584e8fcb4d063720b95affc8a46081ad2a03181d58f352ca398d0",
+        "page_or_locator": "Printed p. 736 (PDF p. 3), section 1(2) footnote '[a] The Act came into force on 1-4-1960, see S.O. 2863, D/-29-12-1959, published in Gaz. of India, 1959, Pt. II-Sec. 3(ii), Extra, p. 711'; section 6, printed p. 738 (PDF p. 5).",
+        "claim": "Corroboration that the next First Schedule change (Andhra Pradesh/Madras entries, Act 56 of 1959, section 6) commenced only on 1960-04-01, after the 1959-10-01 boundary. This host is a law-report reprint, used only to corroborate the consolidated footnote."
+       },
+       {
+        "source_document": "The Constitution (Eighth Amendment) Act, 1959, official Act PDF raw/sources/official/amendment_acts/008_Constitution_Amendment_Act_official.pdf; SHA-256 61057b407610959f0bc909741fe975b02cc458a7688218efc64003a4e4c2cff0",
+        "page_or_locator": "Operative section 2, PDF p. 4 (whole Act, 4 PDF pages).",
+        "claim": "The only intervening Constitution Amendment Act, the Eighth Amendment Act, 1959 (printed '[5th January, 1960.]'), amends article 334 only and does not touch the First Schedule. A text scan of the repository's official Amendment Act PDFs (88 files) found 'First Schedule' operative references only in the Seventh, Ninth and One Hundredth Amendment Acts."
+       }
+      ]
+     }
+    }
+   ],
+   "expected_facts": [
+    "mechanically generated boundary probe; not a legal benchmark item"
+   ],
+   "verification_status": "verified",
+   "evaluation_status": "suitable_for_evaluation"
+  }
+ ]
+}

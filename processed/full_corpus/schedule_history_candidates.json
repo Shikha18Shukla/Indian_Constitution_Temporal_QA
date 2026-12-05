@@ -1,0 +1,44 @@
+{
+  "dataset_id": "indian-constitution-schedule-history-candidates-v1",
+  "schema_file": "schedule_history_candidates.schema.json",
+  "interval_convention": "[effective_from, effective_to)",
+  "coverage_note": "Audit-only Schedule-history leads. These records are deliberately unverified and carry no operative text, so they can never enter System C retrieval. The First Schedule lead below was finished as a verified record set in schedule_history_versions.json (1 whole-Schedule version and 20 entry-level versions for [1956-11-01, 1959-10-01)); this candidate row is retained unchanged in status and text-null form purely as the audit trail to that verification. Later per-entry amendment observations remain unverified leads and are not retrievable.",
+  "records": [
+    {
+      "candidate_id": "schedule_first_7th_1956",
+      "provision_id": "schedule:first",
+      "provision_type": "schedule",
+      "article_number": null,
+      "operation_type": "substituted",
+      "effective_from": "1956-11-01",
+      "effective_to": "1959-10-01",
+      "source_amendment": {
+        "amendment_number": 7,
+        "title": "Constitution (Seventh Amendment) Act, 1956",
+        "act_date": "1956-10-19"
+      },
+      "source_section": "Section 2(2)",
+      "source_reference": {
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Amendment_Act_official.pdf; SHA-256 301c37b48ef6b42451f524c41aaab36db200a5a18f4e41d380bc39dcba4b627f",
+        "page_or_locator": "Section 1(2) and section 2(2), PDF p. 6: the Act comes into force on 1956-11-01 and substitutes the First Schedule. Official consolidated First Schedule footnote 1, PDF p. 284, repeats the substitution with effect from 1-11-1956."
+      },
+      "verification_status": "unverified",
+      "verification_notes": "Audit lead only; status and null text are unchanged by design. The lead has since been finished elsewhere: the substituted Schedule text was transcribed from section 2(2), PDF pp. 6-8, the 1959-10-01 end boundary was proved from Act 47 of 1959, sections 2(a) and 4 (printed p. 2), and an exhaustive consolidated-footnote scan (PDF pp. 284-292) found no intervening First Schedule change. The resulting verified records are schedule_first_7th_s2_1956 (whole Schedule) and its 20 entry-level records in schedule_history_versions.json. This candidate row itself remains unverified and non-retrievable.",
+      "text": null,
+      "unresolved_evidence": [
+        "This audit candidate carries no operative text by design; the verified text lives only in schedule_history_versions.json.",
+        "Later per-entry First Schedule amendments (from 1959-10-01 onward) are not bounded in this candidate artifact beyond the lead observations below."
+      ]
+    }
+  ],
+  "unresolved_observations": [
+    "Observed in the consolidated First Schedule footnotes at PDF p. 284 but not independently page-verified from each amending Act: Andhra Pradesh and Mysore (Transfer of Territory) Act, 1968 (36 of 1968), s. 4, w.e.f. 1-10-1968.",
+    "Observed in the same footnote block: Andhra Pradesh Reorganisation Act, 2014 (6 of 2014), s. 10, w.e.f. 2-6-2014.",
+    "Observed in the same footnote block: State of Nagaland Act, 1962 (27 of 1962), s. 4, w.e.f. 1-12-1963.",
+    "Observed in the same footnote block: North-Eastern Areas (Reorganisation) Act, 1971 (81 of 1971), s. 9, w.e.f. 21-1-1972.",
+    "Observed in the same footnote block: Constitution (One Hundredth Amendment) Act, 2015, s. 3, w.e.f. 31-7-2015.",
+    "Boundary proved for the verified interval: Rajasthan and Madhya Pradesh (Transfer of Territories) Act, 1959 (47 of 1959), s. 4, appointed day 1-10-1959 (printed p. 2); next change Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959 (56 of 1959), s. 6, from 1-4-1960 (S.O. 2863).",
+    "The Naga Hills-Tuensang Area Act, 1957 (42 of 1957), in force 1957-12-01, amended the Sixth Schedule and the Delimitation Order only; it is not a First Schedule change.",
+    "These observations are leads only. They are not verified Schedule versions, do not carry text, and are not retrievable."
+  ]
+}

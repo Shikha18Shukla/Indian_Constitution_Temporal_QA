@@ -1,0 +1,2639 @@
+{
+  "report_type": "offline temporal retrieval ablation on verified gold",
+  "generated_on": "2026-12-05",
+  "no_api_calls": true,
+  "summary": {
+    "gold_question_count": 29,
+    "deployed_version_selection_accuracy": 1.0,
+    "deployed_evidence_coverage_mean": 1.0,
+    "ranking_ablation": {
+      "bm25_chunk1800": {
+        "n": 24,
+        "recall@1": 0.20833333333333334,
+        "recall@5": 0.9444444444444445,
+        "recall@10": 0.9583333333333335,
+        "mrr@10": 0.5972222222222222,
+        "ndcg@5": 0.6756364842310069
+      },
+      "bm25_chunk600": {
+        "n": 24,
+        "recall@1": 0.38636363636363646,
+        "recall@5": 0.8768939393939396,
+        "recall@10": 0.9071969696969696,
+        "mrr@10": 0.7340277777777778,
+        "ndcg@5": 0.7242474529228541
+      },
+      "dense_chunk1800": {
+        "n": 24,
+        "recall@1": 0.2916666666666667,
+        "recall@5": 0.5000000000000001,
+        "recall@10": 0.8194444444444445,
+        "mrr@10": 0.4462301587301587,
+        "ndcg@5": 0.41275800239141497
+      },
+      "dense_chunk600": {
+        "n": 24,
+        "recall@1": 0.20833333333333334,
+        "recall@5": 0.4772727272727273,
+        "recall@10": 0.6969696969696971,
+        "mrr@10": 0.40838293650793656,
+        "ndcg@5": 0.39769358444961084
+      },
+      "rrf_deployed_w4_chunk1800": {
+        "n": 24,
+        "recall@1": 0.23611111111111108,
+        "recall@5": 0.9444444444444445,
+        "recall@10": 0.9583333333333335,
+        "mrr@10": 0.6041666666666666,
+        "ndcg@5": 0.6624709730632877
+      },
+      "rrf_deployed_w4_chunk600": {
+        "n": 24,
+        "recall@1": 0.30303030303030304,
+        "recall@5": 0.8352272727272729,
+        "recall@10": 0.9071969696969696,
+        "mrr@10": 0.6749999999999999,
+        "ndcg@5": 0.6624641258206512
+      },
+      "rrf_equal_w1_chunk1800": {
+        "n": 24,
+        "recall@1": 0.3333333333333333,
+        "recall@5": 0.7638888888888888,
+        "recall@10": 0.9722222222222223,
+        "mrr@10": 0.5386904761904763,
+        "ndcg@5": 0.5622046132048729
+      },
+      "rrf_equal_w1_chunk600": {
+        "n": 24,
+        "recall@1": 0.29924242424242425,
+        "recall@5": 0.7102272727272729,
+        "recall@10": 0.9242424242424242,
+        "mrr@10": 0.588938492063492,
+        "ndcg@5": 0.5606680735186654
+      }
+    },
+    "dense_available": true,
+    "limitations": [
+      "Ranking ablation bypasses the deployed exact-provision priority tier and top-K; deployed System C (since the 2026-12-05 integration) ranks within the tier with this same BM25/dense/RRF fusion and applies top-K, so these metrics approximate deployed order but without the tier boost.",
+      "Gold relevance is version-level: a chunk is relevant iff its version_id equals the gold expected_version_id. Entry-level chunks duplicating whole-Schedule text count as non-relevant for whole-Schedule gold queries (strict).",
+      "First Schedule gold queries are synthetic, derived from the verified record text; they are reported under their own gold_source and are not an external benchmark.",
+      "Verified absence-state gold questions (no operative text) are scored for version selection only and excluded from ranking metrics."
+    ]
+  },
+  "deployed_rows": [
+    {
+      "question_id": "Q021",
+      "question": "What exact operative text did Article 174 contain on 17 June 1951?",
+      "reference_date": "1951-06-17",
+      "expected_version_id": "174_original_1949",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q022",
+      "question": "Under the original Article 174, how often had the State Legislature to meet, and what maximum gap was specified?",
+      "reference_date": "1951-06-17",
+      "expected_version_id": "174_original_1949",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q023",
+      "question": "What powers did clause (2) give the Governor under Article 174 on 17 June 1951?",
+      "reference_date": "1951-06-17",
+      "expected_version_id": "174_original_1949",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q024",
+      "question": "What inter-session interval rule appears in the replacement Article 174 as of 1 May 2026?",
+      "reference_date": "2026-05-01",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q025",
+      "question": "Under Article 174 as of 1 May 2026, what may the Governor do under clause (2)?",
+      "reference_date": "2026-05-01",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q026",
+      "question": "What is the complete operative wording of the substituted Article 174 shown in the official Constitution edition as on 1 May 2026?",
+      "reference_date": "2026-05-01",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q027",
+      "question": "What operation did Section 8 of the Constitution (First Amendment) Act, 1951 perform on Article 174?",
+      "reference_date": "2026-05-01",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q028",
+      "question": "From what date did the Section 8 substitution of Article 174 take effect?",
+      "reference_date": "2026-05-01",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q029",
+      "question": "Which Article 174 version was in force on 17 June 1951, and what annual-meeting rule did it state?",
+      "reference_date": "1951-06-17",
+      "expected_version_id": "174_original_1949",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q030",
+      "question": "Which wording of Article 174 applied beginning on 18 June 1951?",
+      "reference_date": "1951-06-18",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q031",
+      "question": "As of 1 May 2026, which verified Article 174 version and operative rule does the documented record support?",
+      "reference_date": "2026-05-01",
+      "expected_version_id": "174_first_amendment_s8",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q101",
+      "question": "Did Article 39A form part of the Constitution on 1977-01-02?",
+      "reference_date": "1977-01-02",
+      "expected_version_id": "39A_pre_42nd",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "39A_pre_42nd"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": null,
+      "ranking_scorable": false,
+      "note": "gold version has no operative text (verified absence state)"
+    },
+    {
+      "question_id": "Q102",
+      "question": "What exact operative text of Article 39A was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "39A_42nd_s8",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "39A_42nd_s8"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q103",
+      "question": "Did Article 43A form part of the Constitution on 1977-01-02?",
+      "reference_date": "1977-01-02",
+      "expected_version_id": "43A_pre_42nd",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "43A_pre_42nd"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": null,
+      "ranking_scorable": false,
+      "note": "gold version has no operative text (verified absence state)"
+    },
+    {
+      "question_id": "Q104",
+      "question": "What exact operative text of Article 43A was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "43A_42nd_s9",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "43A_42nd_s9"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q105",
+      "question": "Did Article 48A form part of the Constitution on 1977-01-02?",
+      "reference_date": "1977-01-02",
+      "expected_version_id": "48A_pre_42nd",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "48A_pre_42nd"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": null,
+      "ranking_scorable": false,
+      "note": "gold version has no operative text (verified absence state)"
+    },
+    {
+      "question_id": "Q106",
+      "question": "What exact operative text of Article 48A was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "48A_42nd_s10",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "48A_42nd_s10"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q107",
+      "question": "What exact operative text of Article 52 was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "52_original_1949",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "52_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q108",
+      "question": "What exact operative text of Article 56 was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "56_original_1949",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "56_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q109",
+      "question": "What exact operative text of Article 57 was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "57_original_1949",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "57_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q110",
+      "question": "What exact operative text of Article 63 was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "63_original_1949",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "63_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q111",
+      "question": "What exact operative text of Article 85 was in force on 1951-06-17?",
+      "reference_date": "1951-06-17",
+      "expected_version_id": "85_original_1949",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "85_original_1949"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q112",
+      "question": "What exact operative text of Article 85 was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "85_first_amendment_s6",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "85_first_amendment_s6"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "Q113",
+      "question": "Did Article 134A form part of the Constitution on 1979-07-31?",
+      "reference_date": "1979-07-31",
+      "expected_version_id": "134A_pre_44th",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "134A_pre_44th"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": null,
+      "ranking_scorable": false,
+      "note": "gold version has no operative text (verified absence state)"
+    },
+    {
+      "question_id": "Q114",
+      "question": "What exact operative text of Article 134A was in force on 2024-01-01?",
+      "reference_date": "2024-01-01",
+      "expected_version_id": "134A_44th_s20",
+      "gold_source": "verified_expansion_benchmark",
+      "selected_version_ids": [
+        "134A_44th_s20"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "question": "Which territories comprise Kerala in the First Schedule?",
+      "reference_date": "1957-06-01",
+      "expected_version_id": "schedule_first_7th_s2_1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "selected_version_ids": [
+        "schedule_first_7th_s2_1956",
+        "schedule_first_7th_s2_1956_state_1",
+        "schedule_first_7th_s2_1956_state_2",
+        "schedule_first_7th_s2_1956_state_3",
+        "schedule_first_7th_s2_1956_state_4",
+        "schedule_first_7th_s2_1956_state_5",
+        "schedule_first_7th_s2_1956_state_6",
+        "schedule_first_7th_s2_1956_state_7",
+        "schedule_first_7th_s2_1956_state_8",
+        "schedule_first_7th_s2_1956_state_9",
+        "schedule_first_7th_s2_1956_state_10",
+        "schedule_first_7th_s2_1956_state_11",
+        "schedule_first_7th_s2_1956_state_12",
+        "schedule_first_7th_s2_1956_state_13",
+        "schedule_first_7th_s2_1956_state_14",
+        "schedule_first_7th_s2_1956_ut_1",
+        "schedule_first_7th_s2_1956_ut_2",
+        "schedule_first_7th_s2_1956_ut_3",
+        "schedule_first_7th_s2_1956_ut_4",
+        "schedule_first_7th_s2_1956_ut_5",
+        "schedule_first_7th_s2_1956_ut_6"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "question": "Which territories comprise Bombay in the First Schedule?",
+      "reference_date": "1959-09-30",
+      "expected_version_id": "schedule_first_7th_s2_1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "selected_version_ids": [
+        "schedule_first_7th_s2_1956",
+        "schedule_first_7th_s2_1956_state_1",
+        "schedule_first_7th_s2_1956_state_2",
+        "schedule_first_7th_s2_1956_state_3",
+        "schedule_first_7th_s2_1956_state_4",
+        "schedule_first_7th_s2_1956_state_5",
+        "schedule_first_7th_s2_1956_state_6",
+        "schedule_first_7th_s2_1956_state_7",
+        "schedule_first_7th_s2_1956_state_8",
+        "schedule_first_7th_s2_1956_state_9",
+        "schedule_first_7th_s2_1956_state_10",
+        "schedule_first_7th_s2_1956_state_11",
+        "schedule_first_7th_s2_1956_state_12",
+        "schedule_first_7th_s2_1956_state_13",
+        "schedule_first_7th_s2_1956_state_14",
+        "schedule_first_7th_s2_1956_ut_1",
+        "schedule_first_7th_s2_1956_ut_2",
+        "schedule_first_7th_s2_1956_ut_3",
+        "schedule_first_7th_s2_1956_ut_4",
+        "schedule_first_7th_s2_1956_ut_5",
+        "schedule_first_7th_s2_1956_ut_6"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "question": "What was the extent of Delhi under the First Schedule?",
+      "reference_date": "1956-11-01",
+      "expected_version_id": "schedule_first_7th_s2_1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "selected_version_ids": [
+        "schedule_first_7th_s2_1956",
+        "schedule_first_7th_s2_1956_state_1",
+        "schedule_first_7th_s2_1956_state_2",
+        "schedule_first_7th_s2_1956_state_3",
+        "schedule_first_7th_s2_1956_state_4",
+        "schedule_first_7th_s2_1956_state_5",
+        "schedule_first_7th_s2_1956_state_6",
+        "schedule_first_7th_s2_1956_state_7",
+        "schedule_first_7th_s2_1956_state_8",
+        "schedule_first_7th_s2_1956_state_9",
+        "schedule_first_7th_s2_1956_state_10",
+        "schedule_first_7th_s2_1956_state_11",
+        "schedule_first_7th_s2_1956_state_12",
+        "schedule_first_7th_s2_1956_state_13",
+        "schedule_first_7th_s2_1956_state_14",
+        "schedule_first_7th_s2_1956_ut_1",
+        "schedule_first_7th_s2_1956_ut_2",
+        "schedule_first_7th_s2_1956_ut_3",
+        "schedule_first_7th_s2_1956_ut_4",
+        "schedule_first_7th_s2_1956_ut_5",
+        "schedule_first_7th_s2_1956_ut_6"
+      ],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": true
+    },
+    {
+      "question_id": "FS-AS-ABSTAIN",
+      "question": "What does the First Schedule provide?",
+      "reference_date": "1959-10-01",
+      "expected_version_id": null,
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "selected_version_ids": [],
+      "version_selection_correct": true,
+      "evidence_coverage": 1.0,
+      "ranking_scorable": false
+    }
+  ],
+  "ranking_rows": [
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.125,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 8
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q021",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1111111111111111,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 9
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q022",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q023",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q024",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q025",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 7
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 14
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 6
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 10
+    },
+    {
+      "question_id": "Q026",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 17
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 7
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 13
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 7
+    },
+    {
+      "question_id": "Q027",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 15
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 10
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q028",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 13
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 7
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q029",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.125,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 8
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.125,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 8
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q030",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1111111111111111,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 9
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 7
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 13
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.125,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 8
+    },
+    {
+      "question_id": "Q031",
+      "gold_source": "frozen_benchmark_adjudicated_overlay",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 17
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q102",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q104",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 6
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 10
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 6
+    },
+    {
+      "question_id": "Q106",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 13
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q107",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q108",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q109",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q110",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 6
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q111",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 7
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 6
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "first_gold_rank": 4
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "first_gold_rank": 5
+    },
+    {
+      "question_id": "Q112",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1111111111111111,
+      "ndcg@5": 0.0,
+      "first_gold_rank": 9
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk1800",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 1.0,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "bm25_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "Q114",
+      "gold_source": "verified_expansion_benchmark",
+      "method": "dense_chunk600",
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.4776237035032179,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.6508205185601091,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.3333333333333333,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "bm25_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.45454545454545453,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5531464700081437,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.45454545454545453,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5087403079104241,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.36363636363636365,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.48522855511632257,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-KE-1957",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.09090909090909091,
+      "recall@10": 0.18181818181818182,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.21398626473452756,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.4776237035032179,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.6508205185601091,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "bm25_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.45454545454545453,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5531464700081437,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.45454545454545453,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5531464700081437,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.45454545454545453,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5087403079104241,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-BO-1959",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.2727272727272727,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.3156484524795145,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "bm25_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_deployed_w4_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_equal_w1_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.41618115554873086,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "dense_chunk1800",
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.23463936301137822,
+      "first_gold_rank": 3
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "bm25_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.36363636363636365,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5087403079104241,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_deployed_w4_chunk600",
+      "recall@1": 0.09090909090909091,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.36363636363636365,
+      "mrr@10": 1.0,
+      "ndcg@5": 0.5087403079104241,
+      "first_gold_rank": 1
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "rrf_equal_w1_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.36363636363636365,
+      "mrr@10": 0.5,
+      "ndcg@5": 0.38356636737133565,
+      "first_gold_rank": 2
+    },
+    {
+      "question_id": "FS-DL-1956",
+      "gold_source": "synthetic_from_verified_schedule_record",
+      "method": "dense_chunk600",
+      "recall@1": 0.0,
+      "recall@5": 0.18181818181818182,
+      "recall@10": 0.2727272727272727,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@5": 0.3156484524795145,
+      "first_gold_rank": 3
+    }
+  ],
+  "unscorable": []
+}

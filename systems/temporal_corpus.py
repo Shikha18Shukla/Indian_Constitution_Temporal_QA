@@ -10,20 +10,23 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 import json
+import hashlib
 import os
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET_PATH = ROOT / "processed" / "canonical" / "article_versions_verified.json"
+DEFAULT_DATASET_PATH = ROOT / "processed" / "full_corpus" / "temporal_corpus_stage2.json"
 LEGACY_PILOT_DATASET_PATH = ROOT / "processed" / "canonical" / "article_versions_pilot.json"
 DEFAULT_SCHEMA_PATH = ROOT / "processed" / "canonical" / "article_versions_dataset.schema.json"
 GENERIC_PROVISION_SCHEMA_PATH = ROOT / "processed" / "full_corpus" / "temporal_provision_versions.schema.json"
+SCHEDULE_VERSIONS_SCHEMA_PATH = ROOT / "processed" / "full_corpus" / "schedule_history_versions.schema.json"
+STAGE2_DATASET_SCHEMA_PATH = ROOT / "processed" / "full_corpus" / "temporal_corpus_stage2.schema.json"
 VERIFIED_STATUS_THRESHOLD = "verified"
 
 
 def configured_dataset_path(value: str | Path | None = None) -> Path:
-    """Resolve an explicitly configured runtime dataset, defaulting to the pilot."""
+    """Resolve an explicitly configured runtime dataset, defaulting to the Stage 2 manifest."""
     configured = value if value is not None else os.getenv("TEMPORAL_DATASET_PATH")
     if configured is None or not str(configured).strip():
         return DEFAULT_DATASET_PATH
@@ -39,6 +42,7 @@ class TemporalCorpusError(ValueError):
 class TemporalCorpus:
     dataset_id: str
     records: tuple[dict, ...]
+    audit_candidates: tuple[dict, ...] = ()
 
     def select(self, reference_date: str, article_numbers: list[str] | None = None,
                provision_ids: list[str] | None = None) -> list[dict]:
@@ -62,7 +66,7 @@ class TemporalCorpus:
         provision_targets = _provision_id_scope(provision_ids)
         selected = []
         excluded = []
-        for record in self.records:
+        for record in (*self.records, *self.audit_candidates):
             if not _record_matches_targets(record, targets, provision_targets):
                 continue
             reason = _record_exclusion_reason(record, day)
@@ -76,10 +80,11 @@ class TemporalCorpus:
                        provision_ids: list[str] | None = None) -> list[dict]:
         """Return records for audit logging only; callers must not retrieve from these."""
         if not article_numbers and not provision_ids:
-            return list(self.records)
+            return [*self.records, *self.audit_candidates]
         targets = {value.upper() for value in article_numbers} if article_numbers else set()
         provision_targets = _provision_id_scope(provision_ids) or set()
-        return [record for record in self.records if _record_matches_targets(record, targets, provision_targets)]
+        return [record for record in (*self.records, *self.audit_candidates)
+                if _record_matches_targets(record, targets, provision_targets)]
 
 
 def _record_provision_id(record: dict) -> str:
@@ -91,15 +96,18 @@ def _record_provision_id(record: dict) -> str:
 
 
 def _provision_id_scope(provision_ids: list[str] | None) -> set[str] | None:
+    """Return the requested provision ids exactly as given.
+
+    Matching itself (in ``_provision_ids_intersect``) already handles a bare
+    parent request selecting descendant records and a descendant request
+    selecting the containing whole-provision record. Expanding ancestors
+    here was a defect: a request for one entry (e.g.
+    ``schedule:first/states/5``) also matched every sibling entry through
+    their shared ancestor.
+    """
     if not provision_ids:
         return None
-    scope = set()
-    for provision_id in provision_ids:
-        scope.add(provision_id)
-        parts = provision_id.split("/")
-        for end in range(1, len(parts)):
-            scope.add("/".join(parts[:end]))
-    return scope
+    return set(provision_ids)
 
 
 def _provision_ids_intersect(record_id: str, targets: set[str] | None) -> bool:
@@ -133,7 +141,7 @@ def load_temporal_corpus(
     dataset_path: Path = DEFAULT_DATASET_PATH,
     schema_path: Path = DEFAULT_SCHEMA_PATH,
 ) -> TemporalCorpus:
-    """Read the canonical dataset and run its schema and cross-record validator."""
+    """Read the configured dataset and validate its schema and cross-record rules."""
     dataset_path = Path(dataset_path)
     try:
         dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
@@ -141,6 +149,10 @@ def load_temporal_corpus(
         raise TemporalCorpusError(f"Cannot read temporal dataset {dataset_path}: {exc}") from exc
     if isinstance(dataset, dict) and dataset.get("dataset_id") == "indian-constitution-temporal-provisions-v1":
         errors = _validate_generic_provision_dataset(dataset, GENERIC_PROVISION_SCHEMA_PATH)
+    elif isinstance(dataset, dict) and dataset.get("dataset_id") == "indian-constitution-schedule-history-versions-v1":
+        errors = _validate_schedule_versions_dataset(dataset)
+    elif isinstance(dataset, dict) and dataset.get("dataset_id") == "indian-constitution-stage2-temporal-corpus-v1":
+        return _load_stage2_temporal_corpus(dataset, dataset_path)
     else:
         try:
             from processed.canonical.validate_article_versions import validate_dataset
@@ -245,6 +257,15 @@ def _validate_generic_provision_dataset(dataset: dict, schema_path: Path) -> lis
     return errors
 
 
+def _validate_schedule_versions_dataset(dataset: dict) -> list[str]:
+    """Validate a Schedule-history versions dataset (whole and entry level)."""
+    try:
+        from processed.full_corpus.validate_schedule_history_versions import validate_dataset
+    except ImportError:
+        from validate_schedule_history_versions import validate_dataset
+    return validate_dataset(dataset)
+
+
 def _check_generic_boundary(evidence: object, expected: date | None, rid: str,
                             label: str, errors: list[str]) -> None:
     if not isinstance(evidence, dict):
@@ -315,7 +336,7 @@ def excluded_candidates(
     result = []
     targets = {value.upper() for value in article_numbers} if article_numbers else None
     provision_targets = _provision_id_scope(provision_ids)
-    for record in corpus.records:
+    for record in (*corpus.records, *corpus.audit_candidates):
         if not _record_matches_targets(record, targets, provision_targets):
             continue
         reason = _record_exclusion_reason(record, day)
@@ -354,5 +375,127 @@ def _exclusion_record(record: dict, reason: str) -> dict:
         "effective_from": record.get("effective_from"),
         "effective_to": record.get("effective_to"),
         "evidence_verified_through": coverage.get("verified_through") if isinstance(coverage, dict) else None,
+        "provision_id": record.get("provision_id"),
+        "record_type": record.get("record_type"),
+        "source_document": (record.get("source_reference") or {}).get("source_document") if isinstance(record.get("source_reference"), dict) else None,
+        "source_locator": (record.get("source_reference") or {}).get("page_or_locator") if isinstance(record.get("source_reference"), dict) else None,
         "exclusion_reason": reason,
+    }
+
+
+def _load_stage2_temporal_corpus(dataset: dict, manifest_path: Path) -> TemporalCorpus:
+    """Load Stage 2's unified manifest while keeping audit material non-retrievable."""
+    try:
+        from processed.canonical.validate_article_versions import validate_dataset, validate_json_schema
+    except ImportError:
+        from validate_article_versions import validate_dataset, validate_json_schema
+    try:
+        schema = json.loads(STAGE2_DATASET_SCHEMA_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise TemporalCorpusError(f"Cannot read Stage 2 corpus schema: {exc}") from exc
+    schema_errors = validate_json_schema(dataset, schema, STAGE2_DATASET_SCHEMA_PATH)
+    if schema_errors:
+        raise TemporalCorpusError("Stage 2 manifest failed schema validation: " + "; ".join(schema_errors[:5]))
+
+    artifacts = dataset["artifacts"]
+    loaded: dict[str, Any] = {}
+    for name, artifact in artifacts.items():
+        path = (ROOT / artifact["path"]).resolve()
+        if not path.is_relative_to(ROOT.resolve()):
+            raise TemporalCorpusError(f"Stage 2 artifact escapes project root: {name}")
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError as exc:
+            raise TemporalCorpusError(f"Cannot read Stage 2 artifact {name}: {exc}") from exc
+        if digest != artifact["sha256"]:
+            raise TemporalCorpusError(f"Stage 2 artifact hash mismatch: {name}")
+        if artifact["file_format"] == "json":
+            try:
+                value = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise TemporalCorpusError(f"Cannot parse Stage 2 JSON artifact {name}: {exc}") from exc
+            count = len(value.get("records", [])) if isinstance(value, dict) else None
+        elif artifact["file_format"] == "jsonl":
+            try:
+                value = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            except (OSError, json.JSONDecodeError) as exc:
+                raise TemporalCorpusError(f"Cannot parse Stage 2 JSONL artifact {name}: {exc}") from exc
+            count = len(value)
+        else:
+            value = None
+            count = None
+        if artifact.get("record_count") is not None and count != artifact["record_count"]:
+            raise TemporalCorpusError(f"Stage 2 artifact record count mismatch: {name}")
+        loaded[name] = value
+
+    runtime = loaded["runtime_versions"]
+    if not isinstance(runtime, dict) or not isinstance(runtime.get("records"), list):
+        raise TemporalCorpusError("Stage 2 runtime-version source must contain records")
+    errors = validate_dataset(runtime, DEFAULT_SCHEMA_PATH)
+    if errors:
+        raise TemporalCorpusError("Stage 2 runtime versions failed canonical validation: " + "; ".join(errors[:5]))
+    if artifacts["official_constitution_snapshot"].get("page_count") != 402:
+        raise TemporalCorpusError("Stage 2 official Constitution snapshot must retain the authenticated 402-page identity")
+
+    inventory = loaded["provision_inventory"]
+    if not isinstance(inventory, dict) or len(inventory.get("records", [])) != 3304:
+        raise TemporalCorpusError("Stage 2 provision inventory must retain all 3,304 source rows")
+    candidate_rows = loaded["candidate_provisions"]
+    event_rows = loaded["temporal_events"]
+    if any(row.get("verification_status", "UNREVIEWED").casefold() == "verified" for row in candidate_rows):
+        raise TemporalCorpusError("Stage 2 candidate provisions cannot be marked verified")
+    if any(row.get("legal_operation_status") != "unverified" for row in event_rows):
+        raise TemporalCorpusError("Stage 2 event candidates cannot assert verified legal operations")
+
+    # Optional verified Schedule-history artifact. Manifests predating this
+    # artifact load exactly as before (Article records only); when present,
+    # only its schema-validated records are merged, and the verified-only
+    # gate in select()/TemporalArticleIndex still decides retrievability.
+    schedule_records: tuple[dict, ...] = ()
+    schedule_dataset = loaded.get("schedule_history_versions")
+    if schedule_dataset is not None:
+        if not isinstance(schedule_dataset, dict) or not isinstance(schedule_dataset.get("records"), list):
+            raise TemporalCorpusError("Stage 2 Schedule-history artifact must contain records")
+        schedule_errors = _validate_schedule_versions_dataset(schedule_dataset)
+        if schedule_errors:
+            raise TemporalCorpusError(
+                "Stage 2 Schedule-history versions failed validation: " + "; ".join(schedule_errors[:5])
+            )
+        schedule_records = tuple(schedule_dataset["records"])
+
+    audit_candidates = tuple(_stage2_audit_candidate(row) for row in candidate_rows)
+    combined_records = tuple(runtime["records"]) + schedule_records
+    skipped = sum(record["verification_status"] != VERIFIED_STATUS_THRESHOLD for record in combined_records)
+    if skipped:
+        print(
+            f"System C excluded {skipped} non-verified canonical version record(s); "
+            f"eligibility threshold is {VERIFIED_STATUS_THRESHOLD!r}.",
+            file=sys.stderr,
+        )
+    return TemporalCorpus(dataset["dataset_id"], combined_records, audit_candidates)
+
+
+def _stage2_audit_candidate(row: dict) -> dict:
+    """Create an ID/routing-only diagnostic record; never provide its text to retrieval."""
+    provision_id = row.get("candidate_provision_id")
+    if not isinstance(provision_id, str) or not provision_id.strip():
+        raise TemporalCorpusError("Stage 2 candidate row has no provision identifier")
+    article_number = None
+    if provision_id.startswith("article:"):
+        article_number = provision_id.split(":", 1)[1].upper()
+    page = row.get("official_pdf_page")
+    locator = f"official snapshot candidate PDF p. {page}" if page is not None else row.get("old_source_locator")
+    source = row.get("official_source_url") or row.get("old_source_path") or ""
+    return {
+        "version_id": row.get("candidate_record_id"),
+        "provision_id": provision_id,
+        "article_number": article_number,
+        "record_type": "audit_only_current_text_candidate",
+        "verification_status": "unverified",
+        "effective_from": None,
+        "effective_to": None,
+        "evidence_coverage": None,
+        "source_reference": {"source_document": source, "page_or_locator": locator or "Not available in source metadata"},
+        "candidate_text_status": row.get("candidate_extraction_status"),
+        "candidate_source_status": row.get("difference_classification"),
     }

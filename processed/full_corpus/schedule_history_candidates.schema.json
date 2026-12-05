@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Indian Constitution Schedule History Candidates",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "schema_file",
+    "interval_convention",
+    "coverage_note",
+    "records",
+    "unresolved_observations"
+  ],
+  "properties": {
+    "dataset_id": {"const": "indian-constitution-schedule-history-candidates-v1"},
+    "schema_file": {"const": "schedule_history_candidates.schema.json"},
+    "interval_convention": {"const": "[effective_from, effective_to)"},
+    "coverage_note": {"type": "string", "minLength": 1},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "unresolved_observations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "provision_id",
+        "provision_type",
+        "operation_type",
+        "effective_from",
+        "effective_to",
+        "source_amendment",
+        "source_section",
+        "source_reference",
+        "verification_status",
+        "verification_notes",
+        "text",
+        "unresolved_evidence"
+      ],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "provision_id": {"type": "string", "minLength": 1},
+        "provision_type": {"type": "string", "minLength": 1},
+        "article_number": {"type": ["string", "null"]},
+        "operation_type": {
+          "enum": ["baseline", "not_in_force", "inserted", "substituted", "amended", "omitted"]
+        },
+        "effective_from": {"type": ["string", "null"], "format": "date"},
+        "effective_to": {"type": ["string", "null"], "format": "date"},
+        "source_amendment": {
+          "type": ["object", "null"],
+          "required": ["amendment_number", "title", "act_date"],
+          "properties": {
+            "amendment_number": {"type": "integer"},
+            "title": {"type": "string", "minLength": 1},
+            "act_date": {"type": "string", "format": "date"}
+          },
+          "additionalProperties": false
+        },
+        "source_section": {"type": ["string", "null"]},
+        "source_reference": {
+          "type": "object",
+          "required": ["source_document", "page_or_locator"],
+          "properties": {
+            "source_document": {"type": "string", "minLength": 1},
+            "page_or_locator": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "verification_status": {"const": "unverified"},
+        "verification_notes": {"type": "string", "minLength": 1},
+        "text": {"type": "null"},
+        "unresolved_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,7 +1,7 @@
 """System B tests use local PDFs, deterministic embeddings, and mocked Gemini."""
 
 import json
-from contextlib import redirect_stderr
+from contextlib import closing, redirect_stderr
 import io
 import os
 from pathlib import Path
@@ -159,7 +159,7 @@ class SystemBTests(unittest.TestCase):
         self.assertTrue(all(chunk.section_or_heading == "Right to education" for chunk in chunks))
 
     def test_persistent_embedding_index_and_semantic_similarity_retrieval(self):
-        with sqlite3.connect(self.index_path) as conn:
+        with closing(sqlite3.connect(self.index_path)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         self.assertEqual(count, len(self.chunks))
         self.assertEqual(self.index.metadata["embedding_model"], "test-embedding-model")
@@ -212,6 +212,16 @@ class SystemBTests(unittest.TestCase):
                 "Compare Article 243ZF with Article 243Z-I and Article 21A."
             ),
             ["243ZF", "243Z-I", "21A"],
+        )
+
+    def test_plural_article_identifiers_are_detected(self):
+        # Q020's "Articles 14 and 21" previously bypassed the metadata-priority
+        # branch because only singular "Article"/"Art." was recognised.
+        self.assertEqual(
+            SQLiteVectorIndex._explicit_article_numbers(
+                "What wording difference is observable between Articles 14 and 21?"
+            ),
+            ["14", "21"],
         )
 
     def test_article_45_question_retrieves_the_consolidated_operative_provision(self):

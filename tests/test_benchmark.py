@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from contextlib import closing
 import json
 import sqlite3
 import unittest
@@ -21,7 +22,7 @@ class BenchmarkValidationTests(unittest.TestCase):
 
     def test_static_index_snapshot_provenance_matches_index_metadata(self):
         index_path = Path(__file__).resolve().parents[1] / self.dataset["corpus_provenance"]["index_path"]
-        with sqlite3.connect(f"file:{index_path}?mode=ro", uri=True) as conn:
+        with closing(sqlite3.connect(f"file:{index_path}?mode=ro", uri=True)) as conn:
             index_metadata = dict(conn.execute("SELECT key, value FROM metadata"))
         self.assertEqual(self.dataset["corpus_provenance"]["corpus_snapshot"], index_metadata["corpus_snapshot"])
         self.assertEqual(int(self.dataset["corpus_provenance"]["chunk_count"]), int(index_metadata["chunk_count"]))
@@ -29,7 +30,7 @@ class BenchmarkValidationTests(unittest.TestCase):
     def test_article_19_gold_excerpts_are_exact_index_substrings(self):
         index_path = Path(__file__).resolve().parents[1] / self.dataset["corpus_provenance"]["index_path"]
         question = next(q for q in self.dataset["questions"] if q["question_id"] == "Q002")
-        with sqlite3.connect(f"file:{index_path}?mode=ro", uri=True) as conn:
+        with closing(sqlite3.connect(f"file:{index_path}?mode=ro", uri=True)) as conn:
             indexed = {
                 row[0]: row[1]
                 for row in conn.execute("SELECT chunk_id, chunk_text FROM chunks")

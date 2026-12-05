@@ -1,0 +1,1365 @@
+{
+  "report_type": "offline retrieval evaluation on the frozen development benchmark",
+  "generated_on": "2026-12-05",
+  "no_api_calls": true,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "index": {
+    "path": "processed\\static_rag\\index.sqlite3",
+    "sha256": "42502e3cc66fa72bd4c288c440098b2a1e617e291a96cf9aad22acd4f2587adb"
+  },
+  "benchmark": {
+    "path": "benchmark\\questions.json",
+    "sha256": "da991b43f616bbe9c48c56f7335ea09c5773d9a60e0fd02e362331202865ee1a"
+  },
+  "rrf_settings": {
+    "k": 60,
+    "lexical_weight": 4
+  },
+  "scorable_question_count": 14,
+  "unscorable_question_count": 18,
+  "unscorable_questions": [
+    {
+      "question_id": "Q008",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q009",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q010",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q011",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q012",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q013",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q014",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q015",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q016",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q017",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q018",
+      "evaluation_status": "pending_source_verification",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q021",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q022",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q023",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q028",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q029",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q030",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    },
+    {
+      "question_id": "Q032",
+      "evaluation_status": "suitable_for_evaluation",
+      "reason": "no verified gold chunk mapped into the frozen static index",
+      "gold_chunk_ids": []
+    }
+  ],
+  "summary": {
+    "dense": {
+      "scorable_questions": 14,
+      "recall@1": 0.21428571428571427,
+      "recall@5": 0.25,
+      "recall@10": 0.25,
+      "article_recall@1": 0.21428571428571427,
+      "article_recall@5": 0.2857142857142857,
+      "article_recall@10": 0.2857142857142857,
+      "mrr@10": 0.25,
+      "ndcg@5": 0.2419180576596101,
+      "hit@1": 0.21428571428571427,
+      "hit@5": 0.2857142857142857,
+      "hit@10": 0.2857142857142857
+    },
+    "bm25": {
+      "scorable_questions": 14,
+      "recall@1": 0.35714285714285715,
+      "recall@5": 0.7142857142857143,
+      "recall@10": 0.7142857142857143,
+      "article_recall@1": 0.35714285714285715,
+      "article_recall@5": 0.6428571428571429,
+      "article_recall@10": 0.6428571428571429,
+      "mrr@10": 0.5059523809523809,
+      "ndcg@5": 0.5583276132300105,
+      "hit@1": 0.35714285714285715,
+      "hit@5": 0.7142857142857143,
+      "hit@10": 0.7142857142857143
+    },
+    "rrf_weighted": {
+      "scorable_questions": 14,
+      "recall@1": 0.25,
+      "recall@5": 0.5357142857142857,
+      "recall@10": 0.7142857142857143,
+      "article_recall@1": 0.25,
+      "article_recall@5": 0.5357142857142857,
+      "article_recall@10": 0.6428571428571429,
+      "mrr@10": 0.39552154195011335,
+      "ndcg@5": 0.3972575936889179,
+      "hit@1": 0.2857142857142857,
+      "hit@5": 0.5714285714285714,
+      "hit@10": 0.7142857142857143
+    },
+    "rrf_equal": {
+      "scorable_questions": 14,
+      "recall@1": 0.21428571428571427,
+      "recall@5": 0.39285714285714285,
+      "recall@10": 0.5,
+      "article_recall@1": 0.21428571428571427,
+      "article_recall@5": 0.39285714285714285,
+      "article_recall@10": 0.5357142857142857,
+      "mrr@10": 0.3023809523809523,
+      "ndcg@5": 0.30526468674779167,
+      "hit@1": 0.21428571428571427,
+      "hit@5": 0.42857142857142855,
+      "hit@10": 0.5714285714285714
+    },
+    "deployed_rrf_article_priority": {
+      "scorable_questions": 14,
+      "recall@1": 0.8214285714285714,
+      "recall@5": 0.9285714285714286,
+      "recall@10": 1.0,
+      "article_recall@1": 0.9285714285714286,
+      "article_recall@5": 1.0,
+      "article_recall@10": 1.0,
+      "mrr@10": 0.9375,
+      "ndcg@5": 0.9285714285714286,
+      "hit@1": 0.9285714285714286,
+      "hit@5": 0.9285714285714286,
+      "hit@10": 1.0
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "Q001",
+      "question": "What guarantee does Article 14 state?",
+      "gold_chunk_ids_present": [
+        "chunk-6100b381e336b62ecb405068"
+      ],
+      "target_articles": [
+        "14"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 32,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 15,
+          "ndcg@5": 0.0
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.1111111111111111,
+          "first_gold_rank": 9,
+          "ndcg@5": 0.0
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_gold_rank": 3,
+          "ndcg@5": 0.5
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q002",
+      "question": "List the freedoms stated in Article 19(1).",
+      "gold_chunk_ids_present": [
+        "chunk-d21f8f962357632e557f6731",
+        "chunk-d21f8f962357632e557f6731",
+        "chunk-b9871ed7fee6588a145ac1da"
+      ],
+      "target_articles": [
+        "19"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.5,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 0.5,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.5,
+          "first_gold_rank": 2,
+          "ndcg@5": 0.38685280723454163
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 59,
+          "ndcg@5": 0.0
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 35,
+          "ndcg@5": 0.0
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.5,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.1,
+          "first_gold_rank": 10,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 0.5,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q003",
+      "question": "What does Article 21 say about deprivation of life or personal liberty?",
+      "gold_chunk_ids_present": [
+        "chunk-d6191916210d8ec466f42f4e"
+      ],
+      "target_articles": [
+        "21"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "bm25": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_weighted": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_equal": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q004",
+      "question": "What does Article 21A provide?",
+      "gold_chunk_ids_present": [
+        "chunk-1078db9e04620397c7d1e229"
+      ],
+      "target_articles": [
+        "21A"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 105,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.5,
+          "first_gold_rank": 2,
+          "ndcg@5": 0.6309297535714575
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.2,
+          "first_gold_rank": 5,
+          "ndcg@5": 0.38685280723454163
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q005",
+      "question": "What does the current Article 45 direct the State to endeavour to provide?",
+      "gold_chunk_ids_present": [
+        "chunk-f1dbc92527e9d297fff1dfca"
+      ],
+      "target_articles": [
+        "45"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 459,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.25,
+          "first_gold_rank": 4,
+          "ndcg@5": 0.43067655807339306
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 15,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q006",
+      "question": "Does Article 14 phrase its equality guarantee only for citizens, or for any person?",
+      "gold_chunk_ids_present": [
+        "chunk-6100b381e336b62ecb405068"
+      ],
+      "target_articles": [
+        "14"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "bm25": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_weighted": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_equal": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q007",
+      "question": "According to Article 21's text, is deprivation of life or personal liberty stated without qualification?",
+      "gold_chunk_ids_present": [
+        "chunk-d6191916210d8ec466f42f4e"
+      ],
+      "target_articles": [
+        "21"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "bm25": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_weighted": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "rrf_equal": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q019",
+      "question": "As stated in the current text, what age ranges are addressed by Articles 21A and 45?",
+      "gold_chunk_ids_present": [
+        "chunk-1078db9e04620397c7d1e229",
+        "chunk-f1dbc92527e9d297fff1dfca"
+      ],
+      "target_articles": [
+        "21A",
+        "45"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 35,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.5,
+          "first_gold_rank": 2,
+          "ndcg@5": 0.6240505200038379
+        },
+        "rrf_weighted": {
+          "recall@1": 0.5,
+          "hit@1": true,
+          "article_recall@1": 0.5,
+          "recall@5": 0.5,
+          "hit@5": true,
+          "article_recall@5": 0.5,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 0.6131471927654584
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.5,
+          "hit@5": true,
+          "article_recall@5": 0.5,
+          "recall@10": 0.5,
+          "hit@10": true,
+          "article_recall@10": 0.5,
+          "mrr@10": 0.5,
+          "first_gold_rank": 2,
+          "ndcg@5": 0.38685280723454163
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 0.5,
+          "hit@1": true,
+          "article_recall@1": 0.5,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q020",
+      "question": "What wording difference in the beneficiary phrase can be observed between Articles 14 and 21?",
+      "gold_chunk_ids_present": [
+        "chunk-6100b381e336b62ecb405068",
+        "chunk-d6191916210d8ec466f42f4e"
+      ],
+      "target_articles": [
+        "14",
+        "21"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 122,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 41,
+          "ndcg@5": 0.0
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 39,
+          "ndcg@5": 0.0
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 40,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 0.5,
+          "hit@1": true,
+          "article_recall@1": 0.5,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q024",
+      "question": "What inter-session interval rule appears in the replacement Article 174 as of 1 May 2026?",
+      "gold_chunk_ids_present": [
+        "chunk-b7bfe1824bde4311da347023"
+      ],
+      "target_articles": [
+        "174"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 299,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.5,
+          "first_gold_rank": 2,
+          "ndcg@5": 0.6309297535714575
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_gold_rank": 3,
+          "ndcg@5": 0.5
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.1,
+          "first_gold_rank": 10,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q025",
+      "question": "Under Article 174 as of 1 May 2026, what may the Governor do under clause (2)?",
+      "gold_chunk_ids_present": [
+        "chunk-b7bfe1824bde4311da347023"
+      ],
+      "target_articles": [
+        "174"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 139,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.5,
+          "first_gold_rank": 2,
+          "ndcg@5": 0.6309297535714575
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.2,
+          "first_gold_rank": 5,
+          "ndcg@5": 0.38685280723454163
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 12,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q026",
+      "question": "What is the complete operative wording of the substituted Article 174 shown in the official Constitution edition as on 1 May 2026?",
+      "gold_chunk_ids_present": [
+        "chunk-b7bfe1824bde4311da347023"
+      ],
+      "target_articles": [
+        "174"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 1000,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 15,
+          "ndcg@5": 0.0
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 23,
+          "ndcg@5": 0.0
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 68,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q027",
+      "question": "What operation did Section 8 of the Constitution (First Amendment) Act, 1951 perform on Article 174?",
+      "gold_chunk_ids_present": [
+        "chunk-a8006a35aacce04c0f993b14"
+      ],
+      "target_articles": [
+        "174"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 255,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.3333333333333333,
+          "first_gold_rank": 3,
+          "ndcg@5": 0.5
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "first_gold_rank": 7,
+          "ndcg@5": 0.0
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 24,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 1.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.125,
+          "first_gold_rank": 8,
+          "ndcg@5": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q031",
+      "question": "As of 1 May 2026, which verified Article 174 version and operative rule does the documented record support?",
+      "gold_chunk_ids_present": [
+        "chunk-b7bfe1824bde4311da347023"
+      ],
+      "target_articles": [
+        "174"
+      ],
+      "methods": {
+        "dense": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 950,
+          "ndcg@5": 0.0
+        },
+        "bm25": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 0.25,
+          "first_gold_rank": 4,
+          "ndcg@5": 0.43067655807339306
+        },
+        "rrf_weighted": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 11,
+          "ndcg@5": 0.0
+        },
+        "rrf_equal": {
+          "recall@1": 0.0,
+          "hit@1": false,
+          "article_recall@1": 0.0,
+          "recall@5": 0.0,
+          "hit@5": false,
+          "article_recall@5": 0.0,
+          "recall@10": 0.0,
+          "hit@10": false,
+          "article_recall@10": 0.0,
+          "mrr@10": 0.0,
+          "first_gold_rank": 35,
+          "ndcg@5": 0.0
+        },
+        "deployed_rrf_article_priority": {
+          "recall@1": 1.0,
+          "hit@1": true,
+          "article_recall@1": 1.0,
+          "recall@5": 1.0,
+          "hit@5": true,
+          "article_recall@5": 1.0,
+          "recall@10": 1.0,
+          "hit@10": true,
+          "article_recall@10": 1.0,
+          "mrr@10": 1.0,
+          "first_gold_rank": 1,
+          "ndcg@5": 1.0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Only questions whose verified gold chunk IDs exist in the frozen static index are scored.",
+    "Gold sets are small and questions are not independently sampled; report descriptive, not inferential, results.",
+    "The static index is not the System C temporal corpus; these results do not measure temporal version selection.",
+    "Article-priority ranking is the deployed System B ordering; the other four methods are pure scoring comparisons.",
+    "No cross-encoder reranker was evaluated because no suitable local reranker is installed and validated."
+  ]
+}

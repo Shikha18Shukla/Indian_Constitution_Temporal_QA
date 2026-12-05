@@ -45,19 +45,52 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS_PATH = ROOT / "results" / "system_c" / "runs.jsonl"
 DEFAULT_TOP_K = 5
 ARTICLE_IDENTIFIER = re.compile(
-    r"\b(?:article|art\.?)\s*(\d{1,3}[a-z]{0,3}(?:-[a-z])?)\b", re.I,
+    r"\b(?:articles?|arts?\.?)\s*"
+    r"(?P<numbers>\d{1,3}[a-z]{0,3}(?:-[a-z])?"
+    r"(?:\s*(?:,|and|&)\s*\d{1,3}[a-z]{0,3}(?:-[a-z])?)*)",
+    re.I,
+)
+ARTICLE_NUMBER = re.compile(r"\d{1,3}[a-z]{0,3}(?:-[a-z])?", re.I)
+TRAILING_CLAUSE_PATH = re.compile(
+    r"\s*((?:\(\s*(?:\d+|[a-z]|[ivxlcdm]{2,4})\s*\)\s*)+)", re.I,
 )
 CLAUSE_IDENTIFIER = re.compile(r"\b(?:clause|subclause|paragraph)\s*\(\s*([0-9a-zivxlcdm]+)\s*\)", re.I)
 SCHEDULE_IDENTIFIER = re.compile(r"\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\s+schedule\b", re.I)
+# Questions about an Amendment Act's own text (title date, commencement
+# mechanism, operation sections) are not Article-version questions. Routing
+# them through the heading-only Article resolver produces unrelated evidence.
+AMENDMENT_ACT_REFERENCE = re.compile(
+    r"\bamendment\b[^.;]{0,40}\bact\b|\bact\b[^.;]{0,40}\bamendment\b", re.I,
+)
+
+
+def references_amendment_act(question: str) -> bool:
+    """Return True when the question explicitly refers to an Amendment Act."""
+    return bool(AMENDMENT_ACT_REFERENCE.search(question))
+
+
+def _article_matches(question: str) -> list[tuple[str, int, int]]:
+    """Return (identifier, start, end) for each Article in a reference.
+
+    Handles coordinated lists that share one keyword, such as
+    ``Articles 14 and 21`` or ``Articles 21A, 45 and 51A``, while preserving
+    suffix-aware identity so Article 21 and 21A stay distinct.
+    """
+    matches = []
+    for reference in ARTICLE_IDENTIFIER.finditer(question):
+        offset = reference.start("numbers")
+        for number in ARTICLE_NUMBER.finditer(reference.group("numbers")):
+            matches.append((number.group(0), offset + number.start(), offset + number.end()))
+    return matches
 
 
 def identify_article_numbers(question: str) -> list[str]:
     """Extract explicit Article identifiers, including inserted and hyphenated forms."""
     identifiers = []
-    for match in ARTICLE_IDENTIFIER.finditer(question):
-        number = match.group(1).upper()
-        if number not in identifiers:
-            identifiers.append(number)
+    for number, _start, _end in _article_matches(question):
+        identifier = number.upper()
+        if identifier not in identifiers:
+            identifiers.append(identifier)
     return identifiers
 
 
@@ -70,19 +103,19 @@ def identify_provision_ids(question: str) -> list[str]:
     """
     found = []
     clauses = list(CLAUSE_IDENTIFIER.finditer(question))
-    article_matches = list(ARTICLE_IDENTIFIER.finditer(question))
-    if article_matches:
-        for article in article_matches:
-            # ARTICLE_IDENTIFIER captures the complete identifier, including
-            # inserted/hyphenated suffixes, in its first and only group.
-            number = article.group(1).upper()
+    for number, start, end in _article_matches(question):
+        provision_id = f"article:{number.upper()}"
+        trailing_path = TRAILING_CLAUSE_PATH.match(question, end)
+        if trailing_path:
+            labels = re.findall(r"\(\s*([0-9a-zivxlcdm]+)\s*\)", trailing_path.group(1), re.I)
+            provision_id += "".join(f"/({label.casefold()})" for label in labels)
+        else:
             nearby_clause = next((clause for clause in clauses
-                if abs(clause.start() - article.end()) < 80 or abs(article.start() - clause.end()) < 80), None)
-            provision_id = f"article:{number}"
+                if abs(clause.start() - end) < 80 or abs(start - clause.end()) < 80), None)
             if nearby_clause:
-                provision_id += f"/({nearby_clause.group(1)})"
-            if provision_id not in found:
-                found.append(provision_id)
+                provision_id += f"/({nearby_clause.group(1).casefold()})"
+        if provision_id not in found:
+            found.append(provision_id)
     for schedule in SCHEDULE_IDENTIFIER.finditer(question):
         provision_id = f"schedule:{schedule.group(1).casefold()}"
         if provision_id not in found:
@@ -206,6 +239,35 @@ def _eligible_log_fields(versions: list[dict]) -> tuple[list[str], list[dict], l
     )
 
 
+BRACKETED_CITATION = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9_\-]{2,})\]")
+
+
+def _citation_diagnostics(answer: object, evidence: list) -> dict:
+    """Non-blocking citation check: which retrieved chunks the answer cites.
+
+    This records diagnostics only; it never changes abstention or run
+    status, so saved-run comparisons remain interpretable.
+    """
+    retrieved = {item.metadata.get("chunk_id") for item in evidence} - {None}
+    if not isinstance(answer, str) or not answer.strip():
+        return {"cited_chunk_ids": [], "invalid_citation_ids": [],
+                "citation_validation": "generation_missing"}
+    cited = set(BRACKETED_CITATION.findall(answer))
+    # Plain bracketed prose (e.g. "[1956-11-01, ...]") is not a chunk id;
+    # only temporal-/chunk-like ids are treated as citation attempts.
+    attempts = {value for value in cited if value.startswith(("temporal-", "chunk-", "fulltext-"))}
+    invalid = sorted(attempts - retrieved)
+    valid = sorted(attempts & retrieved)
+    if invalid:
+        status = "invalid_citation_present"
+    elif valid:
+        status = "valid"
+    else:
+        status = "missing_citation"
+    return {"cited_chunk_ids": valid, "invalid_citation_ids": invalid,
+            "citation_validation": status}
+
+
 def _temporal_abstention_reason(
     excluded: list[dict], reference_date: str | None = None,
 ) -> str:
@@ -267,6 +329,8 @@ def _temporal_state(reason: str | None, eligible: list[dict], evidence: list) ->
         return "evidence_unavailable"
     if reason == "no_temporal_version_record":
         return "no_temporal_version_record"
+    if reason == "amendment_text_not_in_verified_corpus":
+        return "amendment_text_unavailable"
     if reason == "legal_interval_mismatch":
         return "no_version_for_reference_date"
     if reason:
@@ -337,8 +401,23 @@ def run_experiment(
     requested = identify_article_numbers(question)
     explicit_provisions = identify_provision_ids(question)
     resolution = provision_resolution
+    amendment_text_only = (
+        not requested and not explicit_provisions and references_amendment_act(question)
+    )
     if not requested and not explicit_provisions and resolution is None:
-        resolution = _resolve_without_explicit_identifier(question)
+        if amendment_text_only:
+            resolution = {
+                "status": "amendment_text_unsupported",
+                "provision_ids": [],
+                "candidates": [],
+                "basis": "amendment_act_reference",
+                "warning": (
+                    "The question asks about Amendment Act text; the verified temporal "
+                    "corpus contains Article versions, not Amendment Act text."
+                ),
+            }
+        else:
+            resolution = _resolve_without_explicit_identifier(question)
     requested_provisions = explicit_provisions or (
         list(resolution.get("provision_ids", []))
         if resolution and resolution.get("status") == "resolved" else []
@@ -346,7 +425,7 @@ def run_experiment(
     candidate_records = corpus.candidates_for(requested or None, requested_provisions or None)
     resolution_failed = bool(
         not requested and not explicit_provisions and resolution
-        and resolution.get("status") in {"ambiguous", "unresolved"}
+        and resolution.get("status") in {"ambiguous", "unresolved", "amendment_text_unsupported"}
     )
     run_timestamp = timestamp or _utc_timestamp()
     retrieval_started_at = _utc_timestamp()
@@ -399,7 +478,10 @@ def run_experiment(
     retrieval_completed_at = _utc_timestamp()
 
     if resolution_failed:
-        reason = "provision_ambiguous" if resolution.get("status") == "ambiguous" else "provision_unresolved"
+        if resolution.get("status") == "amendment_text_unsupported":
+            reason = "amendment_text_not_in_verified_corpus"
+        else:
+            reason = "provision_ambiguous" if resolution.get("status") == "ambiguous" else "provision_unresolved"
     elif comparison_date and not eligible:
         reason = _temporal_abstention_reason(excluded, reference_date)
     elif comparison_date and not comparison_eligible:
@@ -455,11 +537,11 @@ def run_experiment(
         "retrieval_method": (
             "unverified_current_text_fallback"
             if fallback_used else (
-                "explicit Article metadata selection within verified date-eligible versions"
-                if requested and evidence else (
-                    "BM25 and exact cosine RRF over verified date-eligible versions"
-                    if embedder is not None else "BM25 lexical retrieval over verified date-eligible versions"
-                )
+                "temporal filter first, then BM25+dense cosine RRF (K=60, lexical weight 4) "
+                "with exact-provision priority tier over verified date-eligible versions; top-K applied"
+                if embedder is not None else
+                "temporal filter first, then BM25 ranking with exact-provision priority tier "
+                "over verified date-eligible versions; top-K applied"
             )
         ),
         "fallback_used": fallback_used,
@@ -506,6 +588,9 @@ def run_experiment(
         "generation_elapsed_seconds": None,
         "abstention_status": reason is not None,
         "abstention_reason": reason,
+        "cited_chunk_ids": [],
+        "invalid_citation_ids": [],
+        "citation_validation": "not_checked",
         "temporal_state": (
             "unverified_current_text_fallback" if fallback_used
             else _temporal_state(reason, eligible, evidence)
@@ -552,6 +637,7 @@ def run_experiment(
             "I cannot answer from a verified Article version effective on "
             f"{reference_date}. The available verified temporal evidence is insufficient."
         )
+        record["citation_validation"] = "abstention_no_generation"
         record["run_status"] = "abstained"
         _append_jsonl(Path(output_path), record)
         return record
@@ -575,12 +661,14 @@ def run_experiment(
                 raise ApiRequestError("Gemini returned an empty text response")
             record["generation_elapsed_seconds"] = round(time.perf_counter() - generation_started, 6)
             _log_generation_success(record, answer)
+            record.update(_citation_diagnostics(answer, logged_evidence))
             record["run_status"] = "succeeded"
         except Exception as exc:
             record["generation_elapsed_seconds"] = round(time.perf_counter() - generation_started, 6)
             classified = exc if isinstance(exc, (MissingApiKeyError, ApiRequestError)) else classify_api_error(exc)
     if classified is not None:
         _log_generation_failure(record, classified)
+        record["citation_validation"] = "generation_failed"
         record["error_message"] = str(classified)
         record["run_status"] = "failed"
         record["abstention_status"] = False
@@ -622,7 +710,19 @@ def main(argv=None) -> int:
         requested_provisions = identify_provision_ids(args.question)
         provision_resolution = None
         if not requested and not requested_provisions:
-            provision_resolution = _resolve_without_explicit_identifier(args.question)
+            if references_amendment_act(args.question):
+                provision_resolution = {
+                    "status": "amendment_text_unsupported",
+                    "provision_ids": [],
+                    "candidates": [],
+                    "basis": "amendment_act_reference",
+                    "warning": (
+                        "The question asks about Amendment Act text; the verified temporal "
+                        "corpus contains Article versions, not Amendment Act text."
+                    ),
+                }
+            else:
+                provision_resolution = _resolve_without_explicit_identifier(args.question)
         if provision_resolution and provision_resolution.get("status") != "resolved":
             date_eligible = []
         else:

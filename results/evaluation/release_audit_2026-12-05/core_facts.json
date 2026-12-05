@@ -1,0 +1,421 @@
+{
+  "hashes": {
+    "frozen_benchmark_questions.json": "da991b43f616bbe9c48c56f7335ea09c5773d9a60e0fd02e362331202865ee1a",
+    "adjudicated_scores_csv": "dbbf2542a098e6bfaa3eeca6de5c7a175b7fdd3e120e7a3f341447967fb77ff8",
+    "saved_system_a_runs": "fac22af456bce2ae2ac374d71b7a1aad0bbc6ec092f35e0092f066f9c1c575ab",
+    "saved_system_b_runs": "689affa9c12c2f60e0b99f4120d199870ea158756758594d66286f76e4e78df8",
+    "saved_system_c_runs": "1fcee55d13905ad65c58c1b393c11872f3b18bef2b80c9024c3cc34650a74291",
+    "frozen_v1_articles": "69b5a2fedcceb25a44f4873afedf1b375238fc80c4de0d501668353ad6126313",
+    "consolidated_2026_pdf": "4c8e93689ec245e26db08e22b5ff3ad645c98736f0e5b7c8b6638acd7861f85b"
+  },
+  "article_coverage": {
+    "134A": [
+      [
+        "134A_44th_s20",
+        "verified",
+        "1979-08-01",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "134A_pre_44th",
+        "verified",
+        "1950-01-26",
+        "1979-08-01",
+        "1979-07-31"
+      ]
+    ],
+    "174": [
+      [
+        "174_first_amendment_s8",
+        "verified",
+        "1951-06-18",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "174_original_1949",
+        "verified",
+        "1950-01-26",
+        "1951-06-18",
+        "1951-06-17"
+      ]
+    ],
+    "21A": [
+      [
+        "21A_pre_86th",
+        "partially_verified",
+        "1950-01-26",
+        "2010-04-01",
+        null
+      ],
+      [
+        "21A_v1",
+        "partially_verified",
+        "2010-04-01",
+        null,
+        null
+      ]
+    ],
+    "32A": [
+      [
+        "32A_42nd_s6",
+        "verified",
+        "1977-02-01",
+        "1978-04-13",
+        "1978-04-12"
+      ],
+      [
+        "32A_omitted_43rd",
+        "verified",
+        "1978-04-13",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "32A_pre_42nd",
+        "verified",
+        "1950-01-26",
+        "1977-02-01",
+        "1977-01-31"
+      ]
+    ],
+    "334": [
+      [
+        "334_104th_s2",
+        "verified",
+        "2020-01-25",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "334_23rd_s5",
+        "partially_verified",
+        "1970-01-23",
+        "1980-01-25",
+        "1980-01-24"
+      ],
+      [
+        "334_45th_s2",
+        "verified",
+        "1980-01-25",
+        "1989-12-20",
+        "1989-12-19"
+      ],
+      [
+        "334_62nd_s2",
+        "verified",
+        "1989-12-20",
+        "2000-01-25",
+        "2000-01-24"
+      ],
+      [
+        "334_79th_s2",
+        "verified",
+        "2000-01-25",
+        "2010-01-25",
+        "2010-01-24"
+      ],
+      [
+        "334_8th_s2",
+        "partially_verified",
+        "1960-01-05",
+        "1970-01-23",
+        "1970-01-22"
+      ],
+      [
+        "334_95th_s2",
+        "verified",
+        "2010-01-25",
+        "2020-01-25",
+        "2020-01-24"
+      ],
+      [
+        "334_original_1949",
+        "partially_verified",
+        "1950-01-26",
+        "1960-01-05",
+        "1960-01-04"
+      ]
+    ],
+    "39A": [
+      [
+        "39A_42nd_s8",
+        "verified",
+        "1977-01-03",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "39A_pre_42nd",
+        "verified",
+        "1950-01-26",
+        "1977-01-03",
+        "1977-01-02"
+      ]
+    ],
+    "43A": [
+      [
+        "43A_42nd_s9",
+        "verified",
+        "1977-01-03",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "43A_pre_42nd",
+        "verified",
+        "1950-01-26",
+        "1977-01-03",
+        "1977-01-02"
+      ]
+    ],
+    "45": [
+      [
+        "45_pre_86th",
+        "partially_verified",
+        "1950-01-26",
+        "2010-04-01",
+        null
+      ],
+      [
+        "45_v2",
+        "partially_verified",
+        "2010-04-01",
+        null,
+        null
+      ]
+    ],
+    "48A": [
+      [
+        "48A_42nd_s10",
+        "verified",
+        "1977-01-03",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "48A_pre_42nd",
+        "verified",
+        "1950-01-26",
+        "1977-01-03",
+        "1977-01-02"
+      ]
+    ],
+    "50": [
+      [
+        "50_original_1949",
+        "verified",
+        "1950-01-26",
+        null,
+        "2026-05-01"
+      ]
+    ],
+    "51": [
+      [
+        "51_original_1949",
+        "verified",
+        "1950-01-26",
+        null,
+        "2026-05-01"
+      ]
+    ],
+    "51A": [
+      [
+        "51A_42nd_s11",
+        "verified",
+        "1977-01-03",
+        "2010-04-01",
+        "2010-03-31"
+      ],
+      [
+        "51A_86th_s4",
+        "verified",
+        "2010-04-01",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "51A_pre_42nd",
+        "verified",
+        "1950-01-26",
+        "1977-01-03",
+        "1977-01-02"
+      ]
+    ],
+    "52": [
+      [
+        "52_original_1949",
+        "verified",
+        "1950-01-26",
+        null,
+        "2026-05-01"
+      ]
+    ],
+    "56": [
+      [
+        "56_original_1949",
+        "verified",
+        "1950-01-26",
+        null,
+        "2026-05-01"
+      ]
+    ],
+    "57": [
+      [
+        "57_original_1949",
+        "verified",
+        "1950-01-26",
+        null,
+        "2026-05-01"
+      ]
+    ],
+    "63": [
+      [
+        "63_original_1949",
+        "verified",
+        "1950-01-26",
+        null,
+        "2026-05-01"
+      ]
+    ],
+    "85": [
+      [
+        "85_first_amendment_s6",
+        "verified",
+        "1951-06-18",
+        null,
+        "2026-05-01"
+      ],
+      [
+        "85_original_1949",
+        "verified",
+        "1950-01-26",
+        "1951-06-18",
+        "1951-06-17"
+      ]
+    ]
+  },
+  "article_status_counts": {
+    "partially_verified": 7,
+    "verified": 29
+  },
+  "schedule_counts": {
+    "schedule:first": 21,
+    "schedule:fourth": 19
+  },
+  "schedule_status_counts": {
+    "verified": 40
+  },
+  "candidates": {
+    "n": 2744,
+    "verified_any": 0
+  },
+  "events": {
+    "n": 1040,
+    "legal_operation_statuses": {
+      "unverified": 1040
+    }
+  },
+  "abc_174": {
+    "source_file": "C:\\Users\\shikh\\Desktop\\Indian_Constitution_Temporal_QA\\results\\evaluation\\adjudicated_per_question_scores.csv",
+    "question_ids": [
+      "Q021",
+      "Q022",
+      "Q023",
+      "Q024",
+      "Q025",
+      "Q026",
+      "Q027",
+      "Q028",
+      "Q029",
+      "Q030",
+      "Q031"
+    ],
+    "primary_metric": "temporal validity accuracy",
+    "systems": {
+      "system_a": {
+        "n": 11,
+        "temporal_validity_passes": 7,
+        "temporal_validity_rate": 0.6363636363636364,
+        "temporal_validity_wilson_95": [
+          0.35380117450784887,
+          0.8483352890463243
+        ],
+        "substantive_correct_answers": 4,
+        "substantive_accuracy_rate_strict": 0.36363636363636365,
+        "substantive_accuracy_wilson_95": [
+          0.15166471095367573,
+          0.6461988254921511
+        ]
+      },
+      "system_b": {
+        "n": 11,
+        "temporal_validity_passes": 5,
+        "temporal_validity_rate": 0.45454545454545453,
+        "temporal_validity_wilson_95": [
+          0.21271271622459764,
+          0.719908462590678
+        ],
+        "substantive_correct_answers": 3,
+        "substantive_accuracy_rate_strict": 0.2727272727272727,
+        "substantive_accuracy_wilson_95": [
+          0.09746059290024889,
+          0.5656453011761291
+        ]
+      },
+      "system_c": {
+        "n": 11,
+        "temporal_validity_passes": 11,
+        "temporal_validity_rate": 1.0,
+        "temporal_validity_wilson_95": [
+          0.7411670330319684,
+          1.0
+        ],
+        "substantive_correct_answers": 11,
+        "substantive_accuracy_rate_strict": 1.0,
+        "substantive_accuracy_wilson_95": [
+          0.7411670330319684,
+          1.0
+        ]
+      }
+    },
+    "paired_exact_tests": {
+      "system_c_vs_system_a": {
+        "a_only_pass": 4,
+        "b_only_pass": 0,
+        "discordant_pairs": 4,
+        "two_sided_exact_mcnemar_p_nominal": 0.125
+      },
+      "system_c_vs_system_b": {
+        "a_only_pass": 6,
+        "b_only_pass": 0,
+        "discordant_pairs": 6,
+        "two_sided_exact_mcnemar_p_nominal": 0.03125
+      },
+      "system_a_vs_system_b": {
+        "a_only_pass": 2,
+        "b_only_pass": 0,
+        "discordant_pairs": 2,
+        "two_sided_exact_mcnemar_p_nominal": 0.5
+      },
+      "interpretation": "Nominal paired exact-test values are descriptive only. The set has 11 question items from one Article, was authored after system development, and is not an independent held-out sample; Article-clustered inference cannot be estimated from one Article. Do not claim confirmatory statistical significance."
+    },
+    "limitations": [
+      "Single Article (Article 174), 11 related questions; questions were used in system development/evaluation.",
+      "Wilson intervals treat item outcomes as binomial and are descriptive; item independence is not established.",
+      "Q032 is excluded because it is a separate evidence-coverage abstention control."
+    ]
+  },
+  "routing_audit": {
+    "eligible": 25,
+    "failure_class_counts": {
+      "abstain_amendment_text_outside_article_corpus": 2,
+      "abstain_no_verified_version_for_requested_provision": 6,
+      "abstain_requested_version_partially_verified": 5,
+      "correct_verified_answer": 11,
+      "coverage_abstention_pass": 1
+    },
+    "sum": 25
+  }
+}

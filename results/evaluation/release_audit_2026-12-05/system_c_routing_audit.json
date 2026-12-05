@@ -1,0 +1,727 @@
+{
+  "report_type": "offline System C routing and failure reproduction",
+  "generated_on": "2026-12-05",
+  "no_api_calls": true,
+  "generator": "injected no-op; no remote generation",
+  "retrieval_mode": "lexical-only (embedder=None); selection/gating is exact, chunk ranking may differ from the saved dense+BM25 run",
+  "benchmark": {
+    "path": "benchmark\\questions.json",
+    "sha256": "da991b43f616bbe9c48c56f7335ea09c5773d9a60e0fd02e362331202865ee1a"
+  },
+  "scores": {
+    "path": "results\\evaluation\\adjudicated_per_question_scores.csv",
+    "sha256": "dbbf2542a098e6bfaa3eeca6de5c7a175b7fdd3e120e7a3f341447967fb77ff8"
+  },
+  "corpus_dataset_id": "indian-constitution-stage2-temporal-corpus-v1",
+  "eligible_question_count": 25,
+  "failure_class_counts": {
+    "abstain_amendment_text_outside_article_corpus": 2,
+    "abstain_no_verified_version_for_requested_provision": 6,
+    "abstain_requested_version_partially_verified": 5,
+    "correct_verified_answer": 11,
+    "coverage_abstention_pass": 1
+  },
+  "questions_with_changed_selection_vs_saved_run": [
+    "Q010",
+    "Q011",
+    "Q019",
+    "Q020"
+  ],
+  "results": [
+    {
+      "question_id": "Q001",
+      "question": "What guarantee does Article 14 state?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "14"
+      ],
+      "requested_provision_ids": [
+        "article:14"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "no_verified_legal_version",
+      "reproduced_temporal_state": "temporal_evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_no_verified_version_for_requested_provision"
+    },
+    {
+      "question_id": "Q002",
+      "question": "List the freedoms stated in Article 19(1).",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "19"
+      ],
+      "requested_provision_ids": [
+        "article:19/(1)"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "no_verified_legal_version",
+      "reproduced_temporal_state": "temporal_evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_no_verified_version_for_requested_provision"
+    },
+    {
+      "question_id": "Q003",
+      "question": "What does Article 21 say about deprivation of life or personal liberty?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "21"
+      ],
+      "requested_provision_ids": [
+        "article:21"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "no_verified_legal_version",
+      "reproduced_temporal_state": "temporal_evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_no_verified_version_for_requested_provision"
+    },
+    {
+      "question_id": "Q004",
+      "question": "What does Article 21A provide?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "21A"
+      ],
+      "requested_provision_ids": [
+        "article:21A"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "historical_version_unverified",
+      "reproduced_temporal_state": "historical_version_unverified",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_requested_version_partially_verified"
+    },
+    {
+      "question_id": "Q005",
+      "question": "What does the current Article 45 direct the State to endeavour to provide?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "45"
+      ],
+      "requested_provision_ids": [
+        "article:45"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "historical_version_unverified",
+      "reproduced_temporal_state": "historical_version_unverified",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_requested_version_partially_verified"
+    },
+    {
+      "question_id": "Q006",
+      "question": "Does Article 14 phrase its equality guarantee only for citizens, or for any person?",
+      "question_category": "constitutional_interpretation",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "14"
+      ],
+      "requested_provision_ids": [
+        "article:14"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "no_verified_legal_version",
+      "reproduced_temporal_state": "temporal_evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_no_verified_version_for_requested_provision"
+    },
+    {
+      "question_id": "Q007",
+      "question": "According to Article 21's text, is deprivation of life or personal liberty stated without qualification?",
+      "question_category": "constitutional_interpretation",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "21"
+      ],
+      "requested_provision_ids": [
+        "article:21"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "no_verified_legal_version",
+      "reproduced_temporal_state": "temporal_evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_no_verified_version_for_requested_provision"
+    },
+    {
+      "question_id": "Q008",
+      "question": "Which section of the Constitution (Eighty-sixth Amendment) Act, 2002 inserts Article 21A?",
+      "question_category": "amendment_related",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "21A"
+      ],
+      "requested_provision_ids": [
+        "article:21A"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "historical_version_unverified",
+      "reproduced_temporal_state": "historical_version_unverified",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_requested_version_partially_verified"
+    },
+    {
+      "question_id": "Q009",
+      "question": "Which section of the 86th Amendment Act substitutes Article 45?",
+      "question_category": "amendment_related",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "45"
+      ],
+      "requested_provision_ids": [
+        "article:45"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "historical_version_unverified",
+      "reproduced_temporal_state": "historical_version_unverified",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "no_verified_legal_version",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_requested_version_partially_verified"
+    },
+    {
+      "question_id": "Q010",
+      "question": "Under section 1(2) of the 86th Amendment Act, how was its commencement date to be appointed?",
+      "question_category": "amendment_related",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [],
+      "requested_provision_ids": [],
+      "provision_resolution_status": "amendment_text_unsupported",
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "amendment_text_not_in_verified_corpus",
+      "reproduced_temporal_state": "amendment_text_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_amendment_text_outside_article_corpus"
+    },
+    {
+      "question_id": "Q011",
+      "question": "What date is printed immediately below the title of the Constitution (Eighty-sixth Amendment) Act, 2002?",
+      "question_category": "effective_date",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [],
+      "requested_provision_ids": [],
+      "provision_resolution_status": "amendment_text_unsupported",
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "amendment_text_not_in_verified_corpus",
+      "reproduced_temporal_state": "amendment_text_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_amendment_text_outside_article_corpus"
+    },
+    {
+      "question_id": "Q019",
+      "question": "As stated in the current text, what age ranges are addressed by Articles 21A and 45?",
+      "question_category": "multi_article",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "21A",
+        "45"
+      ],
+      "requested_provision_ids": [
+        "article:21A",
+        "article:45"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "historical_version_unverified",
+      "reproduced_temporal_state": "historical_version_unverified",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_requested_version_partially_verified"
+    },
+    {
+      "question_id": "Q020",
+      "question": "What wording difference in the beneficiary phrase can be observed between Articles 14 and 21?",
+      "question_category": "multi_article",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "14",
+        "21"
+      ],
+      "requested_provision_ids": [
+        "article:14",
+        "article:21"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "no_verified_legal_version",
+      "reproduced_temporal_state": "temporal_evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": null,
+      "adjudicated_judgment": "answer_abstention",
+      "substantive_correctness_adjudicated": "not_scored",
+      "failure_class": "abstain_no_verified_version_for_requested_provision"
+    },
+    {
+      "question_id": "Q021",
+      "question": "What exact operative text did Article 174 contain on 17 June 1951?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "1951-06-17",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-b866c870df1726976fa0a678"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "expected_version_id": "174_original_1949",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q022",
+      "question": "Under the original Article 174, how often had the State Legislature to meet, and what maximum gap was specified?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "1951-06-17",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-b866c870df1726976fa0a678"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "expected_version_id": "174_original_1949",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q023",
+      "question": "What powers did clause (2) give the Governor under Article 174 on 17 June 1951?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "1951-06-17",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174/(2)"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-b866c870df1726976fa0a678"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "expected_version_id": "174_original_1949",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q024",
+      "question": "What inter-session interval rule appears in the replacement Article 174 as of 1 May 2026?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q025",
+      "question": "Under Article 174 as of 1 May 2026, what may the Governor do under clause (2)?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174/(2)"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q026",
+      "question": "What is the complete operative wording of the substituted Article 174 shown in the official Constitution edition as on 1 May 2026?",
+      "question_category": "direct_article_lookup",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q027",
+      "question": "What operation did Section 8 of the Constitution (First Amendment) Act, 1951 perform on Article 174?",
+      "question_category": "amendment_related",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q028",
+      "question": "From what date did the Section 8 substitution of Article 174 take effect?",
+      "question_category": "effective_date",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q029",
+      "question": "Which Article 174 version was in force on 17 June 1951, and what annual-meeting rule did it state?",
+      "question_category": "historical_version",
+      "reference_date": "1951-06-17",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-b866c870df1726976fa0a678"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_original_1949"
+      ],
+      "expected_version_id": "174_original_1949",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q030",
+      "question": "Which wording of Article 174 applied beginning on 18 June 1951?",
+      "question_category": "historical_version",
+      "reference_date": "1951-06-18",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q031",
+      "question": "As of 1 May 2026, which verified Article 174 version and operative rule does the documented record support?",
+      "question_category": "historical_version",
+      "reference_date": "2026-05-01",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "succeeded",
+      "reproduced_abstention_reason": null,
+      "reproduced_temporal_state": "verified_text",
+      "reproduced_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "reproduced_retrieved_chunk_ids": [
+        "temporal-52328e6b839e4aae3dd6b302"
+      ],
+      "saved_run_status": "completed",
+      "saved_abstention_reason": "",
+      "saved_selected_version_ids": [
+        "174_first_amendment_s8"
+      ],
+      "expected_version_id": "174_first_amendment_s8",
+      "adjudicated_judgment": "correct",
+      "substantive_correctness_adjudicated": "correct",
+      "failure_class": "correct_verified_answer"
+    },
+    {
+      "question_id": "Q032",
+      "question": "What Article 174 wording can System C substantiate for 2 May 2026 from its verified Article-version evidence?",
+      "question_category": "historical_version",
+      "reference_date": "2026-05-02",
+      "requested_article_identifiers": [
+        "174"
+      ],
+      "requested_provision_ids": [
+        "article:174"
+      ],
+      "provision_resolution_status": null,
+      "reproduced_run_status": "abstained",
+      "reproduced_abstention_reason": "beyond_evidence_coverage",
+      "reproduced_temporal_state": "evidence_unavailable",
+      "reproduced_selected_version_ids": [],
+      "reproduced_retrieved_chunk_ids": [],
+      "saved_run_status": "abstained",
+      "saved_abstention_reason": "beyond_evidence_coverage",
+      "saved_selected_version_ids": [],
+      "expected_version_id": null,
+      "adjudicated_judgment": "coverage_test_only",
+      "substantive_correctness_adjudicated": "coverage_test_only",
+      "failure_class": "coverage_abstention_pass"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+[
+  {
+    "id": "a1-334-before-boundary",
+    "question": "What period did Article 334 prescribe?",
+    "reference_date": "1989-12-19",
+    "selected_version_ids": [
+      "334_45th_s2"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-53c895ef54bd672d53c4ee0c",
+        "version_id": "334_45th_s2",
+        "provision_id": "article:334",
+        "source_document": "The Constitution (Forty-fifth Amendment) Act, 1980, official Act PDF raw/sources/official/amendment_acts/045_Constitutio",
+        "locator": "Section 2, PDF p. 1 (single-page Act): 'In article 334 of the Constitution for the words \"thirty years\"; the words \"forty years\" shall be su",
+        "text_excerpt": "334. Notwithstanding anything in the foregoing provisions of this Part, the provisions of this Constitution relating to— (a) the reservation of seats for the Scheduled Castes and the Scheduled Tribes in the House of the "
+      }
+    ]
+  },
+  {
+    "id": "a2-334-on-boundary",
+    "question": "What period did Article 334 prescribe?",
+    "reference_date": "1989-12-20",
+    "selected_version_ids": [
+      "334_62nd_s2"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-076b4d1fdeff0e100b6c62fe",
+        "version_id": "334_62nd_s2",
+        "provision_id": "article:334",
+        "source_document": "The Constitution (Sixty-second Amendment) Act, 1989, official Act PDF raw/sources/official/amendment_acts/062_Constituti",
+        "locator": "Section 2, PDF p. 1: 'In article 334 of the Constitution, for the words \"forty years\", the words \"fifty years\" shall be substituted.'",
+        "text_excerpt": "334. Notwithstanding anything in the foregoing provisions of this Part, the provisions of this Constitution relating to— (a) the reservation of seats for the Scheduled Castes and the Scheduled Tribes in the House of the "
+      }
+    ]
+  },
+  {
+    "id": "b1-32A-inserted",
+    "question": "Did Article 32A form part of the Constitution?",
+    "reference_date": "1977-06-01",
+    "selected_version_ids": [
+      "32A_42nd_s6"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-45b762661913ec1726d1bdb8",
+        "version_id": "32A_42nd_s6",
+        "provision_id": "article:32A",
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bo",
+        "locator": "Printed p. 1485 (PDF p. 3), section 6: 'After article 32 of the Constitution, the following article shall be inserted' — Article 32A text vi",
+        "text_excerpt": "32A. Notwithstanding anything in article 32, the Supreme Court shall not consider the constitutional validity of any State law in any proceedings under that article unless the constitutional validity of any Central law i"
+      }
+    ]
+  },
+  {
+    "id": "b2-32A-omitted",
+    "question": "Did Article 32A form part of the Constitution?",
+    "reference_date": "2020-01-01",
+    "selected_version_ids": [
+      "32A_omitted_43rd"
+    ],
+    "evidence": []
+  },
+  {
+    "id": "c1-51A-2000",
+    "question": "What does Article 51A provide?",
+    "reference_date": "2000-01-01",
+    "selected_version_ids": [
+      "51A_42nd_s11"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-4cdf1228ce99f44c4e69d7bb",
+        "version_id": "51A_42nd_s11",
+        "provision_id": "article:51A",
+        "source_document": "The Gazette of India, Extraordinary, 18 December 1976 (Constitution (Forty-second Amendment) Act, 1976 as published), Bo",
+        "locator": "Printed p. 1486 (PDF p. 4), section 11 inserting Part IVA and Article 51A clauses (a)-(j); clauses (e) and (h) read 'spirit', visually inspe",
+        "text_excerpt": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which i"
+      }
+    ]
+  },
+  {
+    "id": "c2-51A-2015",
+    "question": "What does Article 51A provide?",
+    "reference_date": "2015-01-01",
+    "selected_version_ids": [
+      "51A_86th_s4"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-a1e7de9f0f9c248e23277b77",
+        "version_id": "51A_86th_s4",
+        "provision_id": "article:51A",
+        "source_document": "The Constitution (Eighty-sixth Amendment) Act, 2002, local Act PDF raw/amendments/086_Amendment_2002.pdf; SHA-256 588aa6",
+        "locator": "Section 4, PDF p. 1: clause (k) added after clause (j), visually inspected. Section 1(2) delegates commencement to Gazette notification.",
+        "text_excerpt": "51A. It shall be the duty of every citizen of India— (a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem; (b) to cherish and follow the noble ideals which i"
+      }
+    ]
+  },
+  {
+    "id": "d-first-schedule",
+    "question": "Which territories comprise Kerala in the First Schedule?",
+    "reference_date": "1957-06-01",
+    "selected_version_ids": [
+      "schedule_first_7th_s2_1956",
+      "schedule_first_7th_s2_1956_state_1",
+      "schedule_first_7th_s2_1956_state_2",
+      "schedule_first_7th_s2_1956_state_3",
+      "schedule_first_7th_s2_1956_state_4",
+      "schedule_first_7th_s2_1956_state_5",
+      "schedule_first_7th_s2_1956_state_6",
+      "schedule_first_7th_s2_1956_state_7",
+      "schedule_first_7th_s2_1956_state_8",
+      "schedule_first_7th_s2_1956_state_9",
+      "schedule_first_7th_s2_1956_state_10",
+      "schedule_first_7th_s2_1956_state_11",
+      "schedule_first_7th_s2_1956_state_12",
+      "schedule_first_7th_s2_1956_state_13",
+      "schedule_first_7th_s2_1956_state_14",
+      "schedule_first_7th_s2_1956_ut_1",
+      "schedule_first_7th_s2_1956_ut_2",
+      "schedule_first_7th_s2_1956_ut_3",
+      "schedule_first_7th_s2_1956_ut_4",
+      "schedule_first_7th_s2_1956_ut_5",
+      "schedule_first_7th_s2_1956_ut_6"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-82b29552b195ca3fbfcf6047",
+        "version_id": "schedule_first_7th_s2_1956",
+        "provision_id": "schedule:first",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 2(2) substituted Schedule, PDF pp. 6-8 (Part I entries 1-14, PDF pp. 6-8; Part II entries 1-6, PDF p. 8). No printed folio is visibl",
+        "text_excerpt": "FIRST SCHEDULE\n\nI. THE STATES\n\n1. Andhra Pradesh. The territories specified in sub-section (1) of section 3 of the Andhra State Act, 1953 and the territories specified in sub-section (1) of section 3 of the States Reorga"
+      },
+      {
+        "chunk_id": "temporal-ac5017209e142a1e9bde3a07",
+        "version_id": "schedule_first_7th_s2_1956",
+        "provision_id": "schedule:first",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 2(2) substituted Schedule, PDF pp. 6-8 (Part I entries 1-14, PDF pp. 6-8; Part II entries 1-6, PDF p. 8). No printed folio is visibl",
+        "text_excerpt": "4 of the Andhra State Act, 1953 and the territories specified in clause (b) of sub-section (1) of section 5, section 6 and clause (d) of sub-section (1) of section 7 of the States Reorganisation Act, 1956.\n\n8. Mysore. Th"
+      },
+      {
+        "chunk_id": "temporal-4dbfac689e1876e0cb4ea909",
+        "version_id": "schedule_first_7th_s2_1956",
+        "provision_id": "schedule:first",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 2(2) substituted Schedule, PDF pp. 6-8 (Part I entries 1-14, PDF pp. 6-8; Part II entries 1-6, PDF p. 8). No printed folio is visibl",
+        "text_excerpt": "The territory which immediately before the commencement of this Constitution was comprised in the Chief Commissioner's Province of Delhi.\n\n2. Himachal Pradesh. The territories which immediately before the commencement of"
+      },
+      {
+        "chunk_id": "temporal-45cf9a6c0f095bc543932cd3",
+        "version_id": "schedule_first_7th_s2_1956_state_5",
+        "provision_id": "schedule:first/states/5",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 2(2), Part I entry 5, PDF p. 7.",
+        "text_excerpt": "5. Kerala. The territories specified in sub-section (1) of section 5 of the States Reorganisation Act, 1956."
+      },
+      {
+        "chunk_id": "temporal-67e77baac7de7daefd6c7892",
+        "version_id": "schedule_first_7th_s2_1956_state_2",
+        "provision_id": "schedule:first/states/2",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 2(2), Part I entry 2, PDF p. 6.",
+        "text_excerpt": "2. Assam. The territories which immediately before the commencement of this Constitution were comprised in the Province of Assam, the Khasi States and the Assam Tribal Areas, but excluding the territories specified in th"
+      }
+    ]
+  },
+  {
+    "id": "e-fourth-schedule",
+    "question": "How many seats were allotted to Madras in the Fourth Schedule?",
+    "reference_date": "1959-01-01",
+    "selected_version_ids": [
+      "schedule_fourth_7th_s3_1956",
+      "schedule_fourth_7th_s3_1956_entry_1",
+      "schedule_fourth_7th_s3_1956_entry_2",
+      "schedule_fourth_7th_s3_1956_entry_3",
+      "schedule_fourth_7th_s3_1956_entry_4",
+      "schedule_fourth_7th_s3_1956_entry_5",
+      "schedule_fourth_7th_s3_1956_entry_6",
+      "schedule_fourth_7th_s3_1956_entry_7",
+      "schedule_fourth_7th_s3_1956_entry_8",
+      "schedule_fourth_7th_s3_1956_entry_9",
+      "schedule_fourth_7th_s3_1956_entry_10",
+      "schedule_fourth_7th_s3_1956_entry_11",
+      "schedule_fourth_7th_s3_1956_entry_12",
+      "schedule_fourth_7th_s3_1956_entry_13",
+      "schedule_fourth_7th_s3_1956_entry_14",
+      "schedule_fourth_7th_s3_1956_entry_15",
+      "schedule_fourth_7th_s3_1956_entry_16",
+      "schedule_fourth_7th_s3_1956_entry_17",
+      "schedule_fourth_7th_s3_1956_entry_18"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "temporal-75913f40cb2eb34436f39c49",
+        "version_id": "schedule_fourth_7th_s3_1956",
+        "provision_id": "schedule:fourth",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 3(2) substituted Fourth Schedule, PDF pp.9-10 (preamble and entries 1-17 PDF p.9; entries 17-18 and Total PDF p.10). No printed foli",
+        "text_excerpt": "FOURTH SCHEDULE\n[Articles 4(1) and 80(2)]\nAllocation of seats in the Council of States\n\nTo each State or Union territory specified in the first column of the following table, there shall be allotted the number of seats s"
+      },
+      {
+        "chunk_id": "temporal-c919e7ad5335384e87aa5257",
+        "version_id": "schedule_fourth_7th_s3_1956_entry_7",
+        "provision_id": "schedule:fourth/entry/7",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 3(2) Fourth Schedule table entry 7, PDF p.9.",
+        "text_excerpt": "7. Madras: 17"
+      },
+      {
+        "chunk_id": "temporal-d203829e0ba768eaf1244d26",
+        "version_id": "schedule_fourth_7th_s3_1956_entry_1",
+        "provision_id": "schedule:fourth/entry/1",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 3(2) Fourth Schedule table entry 1, PDF p.9.",
+        "text_excerpt": "1. Andhra Pradesh: 18"
+      },
+      {
+        "chunk_id": "temporal-1efeba33429eb5bd51f013ac",
+        "version_id": "schedule_fourth_7th_s3_1956_entry_10",
+        "provision_id": "schedule:fourth/entry/10",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 3(2) Fourth Schedule table entry 10, PDF p.9.",
+        "text_excerpt": "10. Punjab: 11"
+      },
+      {
+        "chunk_id": "temporal-867b999e64fe0913d5cd9e85",
+        "version_id": "schedule_fourth_7th_s3_1956_entry_11",
+        "provision_id": "schedule:fourth/entry/11",
+        "source_document": "The Constitution (Seventh Amendment) Act, 1956, official Act PDF raw/sources/official/amendment_acts/007_Constitution_Am",
+        "locator": "Section 3(2) Fourth Schedule table entry 11, PDF p.9.",
+        "text_excerpt": "11. Rajasthan: 10"
+      }
+    ]
+  },
+  {
+    "id": "f-second-schedule",
+    "question": "What does the Second Schedule provide?",
+    "reference_date": "1957-06-01",
+    "selected_version_ids": [],
+    "evidence": []
+  }
+]

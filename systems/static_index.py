@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sqlite3
 from collections import Counter
+from contextlib import closing
 import math
 
 import numpy as np
@@ -152,15 +153,20 @@ class SQLiteVectorIndex:
         identifiers = []
         # Inserted Article identifiers can contain multiple letters (for
         # example 243ZF), and some use a hyphenated suffix (for example
-        # 243Z-I). Capture the whole token so it is not silently missed.
+        # 243Z-I). Coordinated references can share one keyword, as in
+        # "Articles 14 and 21"; collect every number in the list.
         pattern = re.compile(
-            r"\b(?:article|art\.?)\s*(\d{1,3}[a-z]{0,3}(?:-[a-z])?)\b",
+            r"\b(?:articles?|arts?\.?)\s*"
+            r"(?P<numbers>\d{1,3}[a-z]{0,3}(?:-[a-z])?"
+            r"(?:\s*(?:,|and|&)\s*\d{1,3}[a-z]{0,3}(?:-[a-z])?)*)",
             re.IGNORECASE,
         )
+        number_pattern = re.compile(r"\d{1,3}[a-z]{0,3}(?:-[a-z])?", re.IGNORECASE)
         for match in pattern.finditer(question):
-            identifier = match.group(1).upper()
-            if identifier not in identifiers:
-                identifiers.append(identifier)
+            for number in number_pattern.finditer(match.group("numbers")):
+                identifier = number.group(0).upper()
+                if identifier not in identifiers:
+                    identifiers.append(identifier)
         return identifiers
 
     @classmethod
@@ -196,7 +202,7 @@ class SQLiteVectorIndex:
         if not self.index_path.is_file():
             raise FileNotFoundError(f"Static RAG index not found: {self.index_path}; run build-index first")
         self.embedder = embedder
-        with sqlite3.connect(self.index_path) as conn:
+        with closing(sqlite3.connect(self.index_path)) as conn:
             rows = dict(conn.execute("SELECT key, value FROM metadata"))
             self.metadata = {
                 **rows,
@@ -211,7 +217,7 @@ class SQLiteVectorIndex:
         if top_k < 1:
             raise ValueError("top_k must be at least 1")
         query = _unit_vector(self.embedder.embed_query(question))
-        with sqlite3.connect(self.index_path) as conn:
+        with closing(sqlite3.connect(self.index_path)) as conn:
             rows = conn.execute(
                 "SELECT chunk_id, chunk_text, metadata_json, embedding, embedding_dimensions FROM chunks"
             ).fetchall()

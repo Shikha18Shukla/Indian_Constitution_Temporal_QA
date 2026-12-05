@@ -1,0 +1,29 @@
+{
+  "benchmark_id": "indian-constitution-temporal-expansion-v1",
+  "path": "benchmark/questions_temporal_expansion_v1.json",
+  "sha256": "c29acf07c37ef1717305f734d4037c8aeea282351c91739028448ca4a1b9e553",
+  "question_count": 28,
+  "counts_by_type": {
+    "amendment_operation": 2,
+    "commencement": 2,
+    "cross_article": 2,
+    "current_article": 3,
+    "historical_article": 3,
+    "inserted_provision": 1,
+    "omitted_provision": 1,
+    "schedule_entry": 2,
+    "synthetic_boundary_probe": 8,
+    "unsupported_article_abstention": 1,
+    "unsupported_date_abstention": 1,
+    "unsupported_schedule_abstention": 1,
+    "unverified_interval_abstention": 1
+  },
+  "counts_by_origin": {
+    "manual_legal_question": 20,
+    "synthetic_diagnostic": 8
+  },
+  "counts_by_action": {
+    "abstain": 5,
+    "answer": 23
+  }
+}

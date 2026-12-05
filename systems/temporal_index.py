@@ -20,6 +20,10 @@ import numpy as np
 
 DEFAULT_CHUNK_SIZE = 1800
 DEFAULT_CHUNK_OVERLAP = 200
+# Mirrors systems.static_index.SQLiteVectorIndex (asserted equal in tests) so
+# the deployed temporal ranking is the same fusion measured offline.
+RRF_K = 60
+LEXICAL_RRF_WEIGHT = 4
 COMPREHENSIVE_QUERY = re.compile(r"\b(all|complete|full|every|each|list|freedoms|clauses)\b", re.I)
 
 
@@ -249,29 +253,13 @@ class TemporalArticleIndex:
                 parts = provision_id.split("/")
                 for end in range(1, len(parts)):
                     provision_targets.add("/".join(parts[:end]))
-        if provision_targets:
-            matches = [index for index, chunk in enumerate(self.chunks)
-                       if chunk["provision_id"] in provision_targets]
-            matches.sort(key=lambda index: (
-                self.chunks[index]["provision_id"], self.chunks[index]["effective_from"],
-                self.chunks[index]["text_offsets"][0], self.chunks[index]["chunk_id"],
-            ))
-            if matches:
-                return [TemporalEvidence(self.chunks[index], 1.0, True) for index in matches]
-        if targets:
-            matches = [
-                index for index, chunk in enumerate(self.chunks)
-                if (chunk.get("article_number") or "").upper() in targets
-            ]
-            matches.sort(key=lambda index: (
-                self.chunks[index]["article_number"].upper(),
-                self.chunks[index]["effective_from"],
-                self.chunks[index]["text_offsets"][0],
-                self.chunks[index]["chunk_id"],
-            ))
-            if matches:
-                return [TemporalEvidence(self.chunks[index], 1.0, True) for index in matches]
-
+        # Ranking is always computed over the date-eligible chunks (the
+        # temporal filter ran in corpus.select before this index was built).
+        # Exact provision/article matches form a priority tier at the head
+        # of the ranking — they are never bypassed, but they no longer
+        # short-circuit ranking or top-K: within the tier, chunks are
+        # ordered by the same BM25 / dense / RRF fusion measured offline
+        # (RRF K=60, lexical weight 4, as in systems.static_index).
         scores = self._bm25_scores(question)
         lexical_order = sorted(
             (index for index, score in enumerate(scores) if score > 0),
@@ -289,8 +277,8 @@ class TemporalArticleIndex:
             )
             dense_ranks = {index: rank for rank, index in enumerate(dense_order, start=1)}
             hybrid_scores = {
-                index: 1 / (60 + dense_ranks[index])
-                + (4 / (60 + lexical_ranks[index]) if index in lexical_ranks else 0)
+                index: 1 / (RRF_K + dense_ranks[index])
+                + (LEXICAL_RRF_WEIGHT / (RRF_K + lexical_ranks[index]) if index in lexical_ranks else 0)
                 for index in range(len(self.chunks))
             }
             ranked = sorted(range(len(self.chunks)), key=lambda index: (-hybrid_scores[index], self.chunks[index]["chunk_id"]))
@@ -298,20 +286,39 @@ class TemporalArticleIndex:
             dense_scores = None
             dense_ranks = {}
             hybrid_scores = {index: scores[index] for index in range(len(self.chunks))}
-            ranked = lexical_order
-        selected = ranked[:top_k]
+            tail = [
+                index for index in range(len(self.chunks)) if index not in lexical_ranks
+            ]
+            tail.sort(key=lambda index: (
+                self.chunks[index]["provision_id"], self.chunks[index]["effective_from"],
+                self.chunks[index]["text_offsets"][0], self.chunks[index]["chunk_id"],
+            ))
+            ranked = [*lexical_order, *tail]
+
+        def _is_tier(index: int) -> bool:
+            chunk = self.chunks[index]
+            if provision_targets and chunk["provision_id"] in provision_targets:
+                return True
+            return bool(targets and (chunk.get("article_number") or "").upper() in targets)
+
+        tier = [index for index in ranked if _is_tier(index)]
+        rest = [index for index in ranked if not _is_tier(index)]
+        final_order = [*tier, *rest]
+        selected = final_order[:top_k]
         if selected and COMPREHENSIVE_QUERY.search(question):
+            # Completeness exception (documented): a comprehensive query
+            # ("list all …") returns every chunk of each selected version,
+            # in final ranked order. Non-comprehensive queries strictly
+            # respect top-K.
             selected_versions = {self.chunks[index]["version_id"] for index in selected}
             selected = [
-                index for index, chunk in enumerate(self.chunks)
-                if chunk["version_id"] in selected_versions
+                index for index in final_order
+                if self.chunks[index]["version_id"] in selected_versions
             ]
-            selected.sort(key=lambda index: (
-                self.chunks[index]["version_id"], self.chunks[index]["text_offsets"][0],
-            ))
+        tier_set = set(tier)
         return [
             TemporalEvidence(
-                self.chunks[index], float(hybrid_scores[index]), False,
+                self.chunks[index], float(hybrid_scores[index]), index in tier_set,
                 float(dense_scores[index]) if dense_scores is not None else None,
                 dense_ranks.get(index), lexical_ranks.get(index), float(hybrid_scores[index]),
             )

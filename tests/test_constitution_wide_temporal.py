@@ -162,7 +162,8 @@ class ConstitutionWideTemporalTests(unittest.TestCase):
         self.assertIn("Original text", seen[0])
         self.assertIn("Amended text", seen[0])
         self.assertEqual(result["retrieval_method"],
-                         "explicit Article metadata selection within verified date-eligible versions")
+                         "temporal filter first, then BM25 ranking with exact-provision priority tier "
+                         "over verified date-eligible versions; top-K applied")
         self.assertTrue(result["temporal_filtering_used"])
 
     def test_comparison_abstains_when_second_date_has_no_verified_version(self):
