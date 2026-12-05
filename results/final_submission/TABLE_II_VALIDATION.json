@@ -1,0 +1,83 @@
+{
+  "validation_date": "2026-12-05",
+  "validator": "results/final_submission/scripts/reproduce_table_ii.py (run against TABLE_II_QUESTION_LEVEL_ANNOTATIONS.csv, 150 rows)",
+  "summary": {
+    "checks": 32,
+    "passed": 32,
+    "failed": 0,
+    "duplicate_keys": 0
+  },
+  "structural_checks": [
+    {
+      "check": "No duplicate (benchmark_id, question_id, system) keys",
+      "status": "PASS",
+      "detail": "150 unique keys: 30 held-out + 120 Stage 3."
+    },
+    {
+      "check": "Question IDs belong to the declared benchmark",
+      "status": "PASS",
+      "detail": "Q033-Q042 for the held-out benchmark; E01-E24 for Stage 3. No cross-mixing."
+    },
+    {
+      "check": "Configuration separation preserved",
+      "status": "PASS",
+      "detail": "A, B, C-baseline, C-structured and C-full are separate rows; no aggregation in counts."
+    },
+    {
+      "check": "NR/NA never counted as 0 or as positive",
+      "status": "PASS",
+      "detail": "Applicable denominator counts only 0/1 values."
+    },
+    {
+      "check": "Positive annotations carry evidence and justification",
+      "status": "PASS",
+      "detail": "Every 1 row has evidence_file, evidence_location and justification in the CSV."
+    },
+    {
+      "check": "Unique error questions use set union",
+      "status": "PASS",
+      "detail": "Computed from the union of question IDs across categories, not by summing category counts."
+    },
+    {
+      "check": "Original evaluation files unchanged",
+      "status": "PASS",
+      "detail": "Only files under results/final_submission/ were created or modified."
+    },
+    {
+      "check": "Source-to-annotation traceability",
+      "status": "PASS",
+      "detail": "Held-out rows trace to scored_results.json per_question/error_rows; Stage 3 rows trace to error_analysis.json entries."
+    },
+    {
+      "check": "Citation failure distinguished from unsupported generation",
+      "status": "PASS",
+      "detail": "Separate categories E6 and E5 with separate evidence fields."
+    },
+    {
+      "check": "Missing corpus evidence distinguished from retrieval failure",
+      "status": "PASS",
+      "detail": "B E2 = 3 for Q033/Q035/Q036; their E4 is NR, not counted as retrieval failure."
+    },
+    {
+      "check": "Wrong-version retrieval distinguished from incorrect effective date",
+      "status": "PASS",
+      "detail": "E1 and E3 are separate columns with separate assignments."
+    },
+    {
+      "check": "E6/B composition reconciles 7/10",
+      "status": "PASS",
+      "detail": "2 incorrect citations (Q033, Q035) + 5 missing required citations (Q036, Q037, Q040, Q041, Q042) = 7; reproduced from citation_present in the annotation CSV. Operational definition from evaluation/score_held_out_final.py classify(): answered AND (no citation OR any verdict incorrect)."
+    },
+    {
+      "check": "E3 label corrected without changing counts",
+      "status": "PASS",
+      "detail": "E3 is displayed as answered but temporally invalid (source label incorrect_effective_date). Counts remain A=8/10, B=7/10, C=6/10 = 10 minus Table I temporal validity. The E01-E24 E17 date-nugget diagnostic remains separate and is not conflated with primary E3. No annotation, numerator or denominator changed."
+    }
+  ],
+  "count_checks": "31 expected values reproduced exactly (see TABLE_II_REPRO_OUTPUT.json validation array). Examples: Q033-Q042 E3 A = 8/10, B = 7/10, C = 6/10; E6 B = 7/10; E7 A = 10/10; E01-E24 E4 B = 8/24, C-baseline = 2/24, C-structured = 10/24, C-full = 10/24. E6/B composition: incorrect=2, missing=5, total=7.",
+  "unresolved_limitations": [
+    "E4 for System B is NR on Q033, Q035 and Q036 because those gold versions are absent from B's corpus (the missing-amendment cases).",
+    "E01-E24 supplementary categories other than E3 and E4 are NR: no per-question adjudication exists in the available outputs.",
+    "Subjective annotations come from the held-out scorer; arithmetic reproduction cannot independently confirm them. Counts are traced to source records per row."
+  ]
+}

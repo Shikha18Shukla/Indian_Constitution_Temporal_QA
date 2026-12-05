@@ -10,7 +10,7 @@ question requires abstention). Machine-readable:
 |---|---:|---:|---:|
 | 1. Wrong-version retrieval | n/a (no retrieval) | 0 | 0 |
 | 2. Missing amendment/version in corpus | n/a (no corpus) | 3 (Q033, Q035, Q036) | 0 |
-| 3. Incorrect effective date / temporal validity | 8 | 7 | 6 |
+| 3. Answered but temporally invalid (source label: incorrect effective date) / temporal validity complement | 8 | 7 | 6 |
 | 4. Retrieval failure (recall@5 = 0, scorable) | n/a | 0 | 0 |
 | 5. Unsupported generation | 7 | 6 | 3 |
 | 6. Citation failure | n/a (no citations) | 7 | 0 |

@@ -1,0 +1,126 @@
+{
+  "release": "final_integrated_release",
+  "version": "1.0",
+  "date": "2026-12-06",
+  "paper_title": "Amendment-Aware Temporal Retrieval-Augmented Generation for Indian Constitutional Legal Question Answering",
+  "word_count": 7112,
+  "pdf_pages": 13,
+  "source_of_truth": "Temporal_RAG_Research_Paper_Final.md",
+  "generated_outputs": [
+    "Temporal_RAG_Research_Paper_Final.docx",
+    "Temporal_RAG_Research_Paper_Final.pdf"
+  ],
+  "generation_scripts": [
+    "results/final_submission/scripts/generate_release_docs.py",
+    "results/final_submission/scripts/verify_release_sync.py"
+  ],
+  "sync_verification": "PASS - all section headings and probed values present in MD, DOCX and PDF",
+  "benchmark_populations": {
+    "primary_held_out": {
+      "id": "Q033-Q042",
+      "questions": 10,
+      "systems": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "development": {
+      "id": "D01-D24",
+      "questions": 24
+    },
+    "diagnostic": {
+      "id": "E01-E24",
+      "questions": 24,
+      "configurations": [
+        "A",
+        "B",
+        "C-baseline",
+        "C-structured",
+        "C-full"
+      ]
+    },
+    "note": "Never combined into one benchmark."
+  },
+  "table_i": {
+    "temporal_validity": {
+      "A": "2/10",
+      "B": "3/10",
+      "C": "4/10"
+    },
+    "answer_correctness": {
+      "A": "2/10",
+      "B": "3/10",
+      "C": "4/10"
+    },
+    "citation_correctness": {
+      "A": "N/A",
+      "B": "4/6",
+      "C": "23/23"
+    },
+    "recall_at_5": {
+      "A": "N/A",
+      "B": "7/7",
+      "C": "10/10"
+    },
+    "unsupported_claim_rate": {
+      "A": "7/10",
+      "B": "6/10",
+      "C": "3/10"
+    }
+  },
+  "table_ii_verdict": "Publication-ready with qualifications; 32 reproduction checks pass.",
+  "preserved_originals": [
+    "Temporal_RAG_Final_Paper.md",
+    "Temporal_RAG_Final_Paper.docx",
+    "Temporal_RAG_Final_Paper.pdf",
+    "benchmark inputs",
+    "historical evaluation outputs"
+  ],
+  "pending_author_confirmations": [
+    "LEXTREME reference",
+    "Ross et al. 2024 reference",
+    "project self-citation author list"
+  ],
+  "git_operations": "none",
+  "files": [
+    {
+      "file": "FINAL_AUTHOR_CHECKLIST.md",
+      "bytes": 2472,
+      "sha256": "4cfa3c533810722e2d90b89bb7befb7c9a4f3d19bc36be9f3694607fc93bef11"
+    },
+    {
+      "file": "FINAL_CLAIM_TO_EVIDENCE_MAP.md",
+      "bytes": 5840,
+      "sha256": "b9c1a7dbf1b4e36a6993b87e28496a2d19114ca2fdbd71697b224a4bbca3c890"
+    },
+    {
+      "file": "FINAL_EVIDENCE_AND_METRIC_AUDIT.md",
+      "bytes": 9876,
+      "sha256": "5cffdb8de3fef9b686f956fb882925e2164207364f638a43244086e1d4518b0e"
+    },
+    {
+      "file": "FINAL_REFERENCES_AUDIT.md",
+      "bytes": 3872,
+      "sha256": "dd09be91a0771dff9484ac48bfa8c992e136e795bf2b3f4d9a5c675007865c4a"
+    },
+    {
+      "file": "Temporal_RAG_Research_Paper_Final.docx",
+      "bytes": 55753,
+      "sha256": "eaa24fb5e66d15259f4e54222bbff683944e7251f498e50977c4109e2dee134e"
+    },
+    {
+      "file": "Temporal_RAG_Research_Paper_Final.md",
+      "bytes": 50412,
+      "sha256": "ea03b9723cb747ede67c9c0b4a1814c4c639b19f98c56a3f70afddf8478994e5"
+    },
+    {
+      "file": "Temporal_RAG_Research_Paper_Final.pdf",
+      "bytes": 44024,
+      "sha256": "f9ba06034176651af237f09b60d2f33583511770f4fb7c8f17fb216ce450cd1b"
+    }
+  ],
+  "notes": "Intermediate composition sources are preserved in build_intermediate/ (not deleted). The final Markdown is the concatenated source of truth.",
+  "revision": "Revision 2 (2026-12-06): E3 renamed to Answered but temporally invalid; counts unchanged; DOCX/PDF regenerated and re-verified.",
+  "e3_note": "E3 displayed as Answered but temporally invalid (source label incorrect_effective_date). Outcome-level classification: answered and not temporally valid. A=8/10, B=7/10, C=6/10. The E01-E24 E17 date-nugget finding is a separate diagnostic."
+}

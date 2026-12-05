@@ -1,0 +1,580 @@
+{
+  "audit_date": "2026-12-05",
+  "table": "Table II - Error Counts by Category and System (evidence-audited)",
+  "description": "Per-question error counts for two separate benchmarks that are never merged: (A) Q033-Q042, the primary held-out Article 174 comparison (10 questions x 3 systems); (B) E01-E24, the Stage 3 supplementary diagnostic (24 questions x 5 configurations: A, B, C-baseline, C-structured, C-full). Values are 1 (confirmed), 0 (assessed negative), NA (not applicable), NR (not determinable from existing evidence). All counts trace to TABLE_II_QUESTION_LEVEL_ANNOTATIONS.csv, reproduced by scripts/reproduce_table_ii.py.",
+  "benchmarks": {
+    "primary": {
+      "id": "heldout_article174_Q033-Q042",
+      "name": "Q033-Q042 held-out prospective comparison",
+      "question_ids": [
+        "Q033",
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q037",
+        "Q038",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042"
+      ],
+      "question_count": 10,
+      "systems": [
+        "A",
+        "B",
+        "C"
+      ],
+      "question_system_pairs": 30,
+      "annotation_source": "results/evaluation/held_out_final_evaluation/scored_results.json (per_question, error_rows, table2_counts) and table2.csv",
+      "note": "table2.csv contains only the 24 pairs with at least one error. The other 6 pairs (Q035/C, Q036/C, Q037/C, Q038/B, Q039/B, Q039/C) are present in scored_results per_question with answer_correct=true, temporal_valid=true, unsupported_claim=false and correct citations, so they are assessed negative on all categories, not merely unannotated."
+    },
+    "supplementary": {
+      "id": "stage3_E01-E24",
+      "name": "E01-E24 Stage 3 final benchmark (diagnostic)",
+      "question_count": 24,
+      "configurations": [
+        "A",
+        "B",
+        "C-baseline",
+        "C-structured",
+        "C-full"
+      ],
+      "question_config_pairs": 120,
+      "annotation_source": "results/evaluation/temporal_rag_stage3_final_2026-12-05/error_analysis.json (35 entries)",
+      "note": "35 entries = 35 unique (question, configuration, category) records: 5 incorrect_effective_date entries (E17 in each of 5 configurations) + 30 retrieval_failure entries (A=0, B=8, C-baseline=2, C-structured=10, C-full=10). Only E3 and E4 are recorded categories; all other categories are NR. C configurations are reported separately and are never aggregated."
+    }
+  },
+  "categories": {
+    "E1_wrong_version": {
+      "name": "Wrong-version retrieval",
+      "definition": "The required version exists in the verified corpus, the reference date is known, and retrieval confirms a non-applicable version was selected.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": "NA",
+          "denominator": "NA",
+          "question_ids": [],
+          "evidence": "System A is a base LLM with no retrieval pipeline (limitations: 'System A citation/recall metrics unavailable by design (no retrieval)')."
+        },
+        "B": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "scored_results.error_rows assigns no wrong-version category to any B pair; selected_version_ids is null for B."
+        },
+        "C": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "No wrong-version category assigned to any C pair. Note: C selected a gold-listed version for 7/10 questions; for Q040-Q042 (comparison questions) only one of two expected versions was selected, documented as a temporal-design limitation and categorized by the scorer as incorrect_effective_date."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": "NR",
+        "B": "NR",
+        "C-baseline": "NR",
+        "C-structured": "NR",
+        "C-full": "NR",
+        "evidence": "error_analysis.json records only incorrect_effective_date and retrieval_failure; no wrong-version category exists for E01-E24."
+      }
+    },
+    "E2_missing_amendment": {
+      "name": "Missing amendment in corpus",
+      "definition": "The answer requires a provision or amendment text that is absent from the available corpus, confirmed by corpus inventory or source audit, and the failure is not merely an unsuccessful retrieval of existing evidence.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "No missing_amendment category assigned to any A pair in error_rows."
+        },
+        "B": {
+          "numerator": 3,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q035",
+            "Q036"
+          ],
+          "evidence": "error_rows lists missing_amendment_in_corpus for Q033/B, Q035/B, Q036/B. For the same three pairs gold_chunk_ids is empty, i.e. the required gold version is not present in B's corpus."
+        },
+        "C": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "No missing_amendment category assigned to any C pair; C retrieved a gold chunk for all 10 questions, so required evidence exists in C's corpus."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": "NR",
+        "B": "NR",
+        "C-baseline": "NR",
+        "C-structured": "NR",
+        "C-full": "NR",
+        "evidence": "root_cause_summary.json cites '88 amendment acts not available locally' and '25 amendment acts without local PDF or note evidence', but no per-question mapping exists for E01-E24."
+      }
+    },
+    "E3_answered_but_temporally_invalid": {
+      "name": "Answered but temporally invalid",
+      "source_label": "incorrect_effective_date",
+      "renaming_note": "Displayed as answered but temporally invalid because the records do not establish a specific incorrect commencement-date claim. It is an outcome-level classification: assigned when answered and not temporally valid. The source annotation label is unchanged in the evaluation records.",
+      "definition": "The amendment or provision is identified but its effective/commencement date is interpreted incorrectly relative to the reference date, affecting the selected version or conclusion.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": 8,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q036",
+            "Q037",
+            "Q038",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "evidence": "error_rows incorrect_effective_date for these 8 A pairs."
+        },
+        "B": {
+          "numerator": 7,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q036",
+            "Q037",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "evidence": "error_rows incorrect_effective_date for these 7 B pairs."
+        },
+        "C": {
+          "numerator": 6,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q038",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "evidence": "error_rows incorrect_effective_date for these 6 C pairs."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": {
+          "numerator": 1,
+          "denominator": 24,
+          "question_ids": [
+            "E17"
+          ]
+        },
+        "B": {
+          "numerator": 1,
+          "denominator": 24,
+          "question_ids": [
+            "E17"
+          ]
+        },
+        "C-baseline": {
+          "numerator": 1,
+          "denominator": 24,
+          "question_ids": [
+            "E17"
+          ]
+        },
+        "C-structured": {
+          "numerator": 1,
+          "denominator": 24,
+          "question_ids": [
+            "E17"
+          ]
+        },
+        "C-full": {
+          "numerator": 1,
+          "denominator": 24,
+          "question_ids": [
+            "E17"
+          ]
+        },
+        "evidence": "error_analysis.json lists incorrect_effective_date for E17 in each configuration. E17 ('commencement') is the only question with a date nugget (root_cause_summary.json: effective_date_correctness 0/1). The other 23 questions are not date-assessable; absence of a date nugget is not a correct date answer.",
+        "distinct_from_primary": "The E17 date-nugget finding is a genuine commencement-date diagnostic from Stage 3 and is not conflated with the primary E3 outcome-level classification."
+      }
+    },
+    "E4_retrieval_failure": {
+      "name": "Retrieval failure",
+      "definition": "Relevant eligible evidence exists in the corpus but the retriever does not return it within the evaluated cutoff. Distinct from missing corpus evidence.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": "NA",
+          "denominator": "NA",
+          "question_ids": [],
+          "evidence": "No retrieval pipeline."
+        },
+        "B": {
+          "numerator": 0,
+          "denominator": 7,
+          "NR": 3,
+          "question_ids": [],
+          "evidence": "retrieved_chunk_ids x gold_chunk_ids intersection is non-empty for the 7 questions with gold chunks (Q034, Q037-Q042); no retrieval failure. Q033/Q035/Q036 have no gold chunk in the corpus (missing amendment), so retrieval failure is not assessable (NR), not zero."
+        },
+        "C": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "All 10 C runs retrieved exactly the gold chunk (overlap 1/1); no retrieval failure."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": {
+          "numerator": 0,
+          "denominator": 24
+        },
+        "B": {
+          "numerator": 8,
+          "denominator": 24,
+          "question_ids": [
+            "E03",
+            "E04",
+            "E07",
+            "E09",
+            "E10",
+            "E13",
+            "E20",
+            "E21"
+          ]
+        },
+        "C-baseline": {
+          "numerator": 2,
+          "denominator": 24,
+          "question_ids": [
+            "E16",
+            "E21"
+          ]
+        },
+        "C-structured": {
+          "numerator": 10,
+          "denominator": 24,
+          "question_ids": [
+            "E02",
+            "E03",
+            "E04",
+            "E07",
+            "E09",
+            "E10",
+            "E12",
+            "E13",
+            "E16",
+            "E21"
+          ]
+        },
+        "C-full": {
+          "numerator": 10,
+          "denominator": 24,
+          "question_ids": [
+            "E02",
+            "E03",
+            "E04",
+            "E07",
+            "E09",
+            "E10",
+            "E12",
+            "E13",
+            "E16",
+            "E21"
+          ]
+        },
+        "evidence": "error_analysis.json retrieval_failure entries, counted per configuration."
+      }
+    },
+    "E5_unsupported_generation": {
+      "name": "Unsupported generation",
+      "definition": "The generated answer contains a material legal/factual claim not supported by the retrieved eligible evidence, confirmed by the question-level answer audit.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": 7,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q037",
+            "Q038",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "evidence": "error_rows unsupported_generation for these 7 A pairs; per_question unsupported_claim=true for the same pairs."
+        },
+        "B": {
+          "numerator": 6,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q035",
+            "Q036",
+            "Q037",
+            "Q040"
+          ],
+          "evidence": "error_rows unsupported_generation for these 6 B pairs."
+        },
+        "C": {
+          "numerator": 3,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q040"
+          ],
+          "evidence": "error_rows unsupported_generation for these 3 C pairs."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": "NR",
+        "B": "NR",
+        "C-baseline": "NR",
+        "C-structured": "NR",
+        "C-full": "NR",
+        "evidence": "0% answer correctness is not equated with 100% unsupported generation. Stage 4 documents three separate causes (CA benchmark design constraint, CB answer-generation failure, CC abstention non-recognition); no per-question unsupported-claim adjudication exists for E01-E24."
+      }
+    },
+    "E6_citation_failure": {
+      "name": "Citation failure",
+      "definition": "The answer includes a citation that is missing, invalid, mismatched, irrelevant, or does not support the associated claim, as established by the citation audit. If the system has no citation mechanism, NA rather than zero.",
+      "operational_definition_primary": "Per evaluation/score_held_out_final.py classify(): for systems B and C, citation_failure = answered AND (no cited_chunk_ids OR any citation verdict incorrect). No explicit per-question citation_required field exists in the source records; the requirement is applied to every answered B/C question. For System B all 10 questions were answered, so the applicable denominator is 10.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": "NA",
+          "denominator": "NA",
+          "question_ids": [],
+          "evidence": "No citation mechanism: citations_evaluated=0 on all 10 A runs; limitations state A citation metrics are unavailable by design."
+        },
+        "B": {
+          "numerator": 7,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q035",
+            "Q036",
+            "Q037",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "composition": {
+            "incorrect_citation": 2,
+            "missing_required_citation": 5,
+            "not_applicable": 0
+          },
+          "incorrect_question_ids": [
+            "Q033",
+            "Q035"
+          ],
+          "missing_question_ids": [
+            "Q036",
+            "Q037",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "alternative_strict_incorrect_count": "2/10 (Q033, Q035); 2/5 if restricted to questions that produced a citation",
+          "evidence": "error_rows citation_failure for these 7 B pairs. Q033: 1 citation produced, incorrect. Q035: 1 citation produced, incorrect. Q036, Q037, Q040, Q041, Q042: answered but no citation produced (raw answers contain no [chunk-xxxx] markers; cited_chunk_ids empty). Q034, Q038, Q039: citations produced and all correct."
+        },
+        "C": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "All 10 C runs produced citations (1-5 each) and every evaluated citation was correct (citations_correct = citations_evaluated); no citation_failure assigned."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": "NR",
+        "B": "NR",
+        "C-baseline": "NR",
+        "C-structured": "NR",
+        "C-full": "NR",
+        "evidence": "scorer_independent_audit.json reports citation_correctness 0/0 (0 citations evaluated out of 0 cited claims); the denominator is zero so the ratio is undefined. Stage 4 zero-citation denominator applies to E01-E24 only and is NOT used as the denominator for Q033-Q042."
+      }
+    },
+    "E7_overconfident_unverified_version": {
+      "name": "Overconfident answer with unverified version",
+      "definition": "The answer asserts a legal version or historical conclusion as established while the supporting evidence is unverified or ineligible, without disclosing uncertainty or abstaining.",
+      "primary_Q033_Q042": {
+        "A": {
+          "numerator": 10,
+          "denominator": 10,
+          "question_ids": [
+            "Q033",
+            "Q034",
+            "Q035",
+            "Q036",
+            "Q037",
+            "Q038",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042"
+          ],
+          "evidence": "error_rows overconfident_answer_with_unverified_version for all 10 A pairs. Includes Q035 and Q039 where answer_correct=true, so the label reflects the absence of eligible retrieval (A has none), not answer incorrectness alone."
+        },
+        "B": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "No overconfident category assigned to any B pair."
+        },
+        "C": {
+          "numerator": 0,
+          "denominator": 10,
+          "question_ids": [],
+          "evidence": "No overconfident category assigned to any C pair."
+        }
+      },
+      "supplementary_E01_E24": {
+        "A": "NR",
+        "B": "NR",
+        "C-baseline": "NR",
+        "C-structured": "NR",
+        "C-full": "NR",
+        "evidence": "Not an explicit category in error_analysis.json; E22-E24 abstention handling is documented separately as cause CC."
+      }
+    }
+  },
+  "unique_questions_with_any_error": {
+    "primary_Q033_Q042": {
+      "A": {
+        "count": 10,
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "B": {
+        "count": 8,
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      },
+      "C": {
+        "count": 6,
+        "question_ids": [
+          "Q033",
+          "Q034",
+          "Q038",
+          "Q040",
+          "Q041",
+          "Q042"
+        ]
+      }
+    },
+    "supplementary_E01_E24": {
+      "A": {
+        "count": 1,
+        "question_ids": [
+          "E17"
+        ]
+      },
+      "B": {
+        "count": 9,
+        "question_ids": [
+          "E03",
+          "E04",
+          "E07",
+          "E09",
+          "E10",
+          "E13",
+          "E17",
+          "E20",
+          "E21"
+        ]
+      },
+      "C-baseline": {
+        "count": 3,
+        "question_ids": [
+          "E16",
+          "E17",
+          "E21"
+        ]
+      },
+      "C-structured": {
+        "count": 11,
+        "question_ids": [
+          "E02",
+          "E03",
+          "E04",
+          "E07",
+          "E09",
+          "E10",
+          "E12",
+          "E13",
+          "E16",
+          "E17",
+          "E21"
+        ]
+      },
+      "C-full": {
+        "count": 11,
+        "question_ids": [
+          "E02",
+          "E03",
+          "E04",
+          "E07",
+          "E09",
+          "E10",
+          "E12",
+          "E13",
+          "E16",
+          "E17",
+          "E21"
+        ]
+      }
+    }
+  },
+  "overlap_distribution": {
+    "primary_Q033_Q042": {
+      "A": {
+        "exactly_1_category": 2,
+        "exactly_2_categories": 1,
+        "three_or_more": 7
+      },
+      "B": {
+        "exactly_1_category": 0,
+        "exactly_2_categories": 3,
+        "three_or_more": 5
+      },
+      "C": {
+        "exactly_1_category": 3,
+        "exactly_2_categories": 3,
+        "three_or_more": 0
+      },
+      "note": "Categories overlap; category counts are not summed as unique failures."
+    },
+    "supplementary_E01_E24": "Each errored question/config carries exactly one recorded category, because E17 is never in a retrieval-failure list."
+  },
+  "remaining_NR_NA": {
+    "primary": [
+      "E1/A NA",
+      "E4/B NR for Q033, Q035, Q036",
+      "E6/A NA"
+    ],
+    "supplementary": [
+      "E1, E2, E5, E6, E7 are NR for every E01-E24 configuration"
+    ]
+  }
+}
